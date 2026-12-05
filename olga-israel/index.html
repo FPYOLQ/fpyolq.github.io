@@ -381,6 +381,7 @@ button,input,textarea{font:inherit;color:inherit}
 .ripple{transform-box:fill-box;transform-origin:50% 50%;animation:rip 2.6s ease-out infinite}
 @keyframes rip{0%,20%{transform:scale(.2);opacity:.8}100%{transform:scale(2.6);opacity:0}}
 .map-badge{position:absolute;left:18px;top:18px;z-index:3;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,252,247,.94);box-shadow:0 6px 16px rgba(0,0,0,.15);font:600 12px/1 var(--sans);letter-spacing:.06em;color:var(--ink);pointer-events:none}
+#mapFrame~.map-badge{display:none}
 .map-badge i{width:10px;height:10px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 0 rgba(176,90,106,.6);animation:live 1.8s infinite}
 @keyframes live{to{box-shadow:0 0 0 10px rgba(176,90,106,0)}}
 </style>
