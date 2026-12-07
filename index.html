@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0B0616">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chispa · Tu negocio, en tendencia">
-<meta property="og:description" content="Posts, reels, TikToks y manejo de redes desde $1,490 MXN o $99 USD al mes. Tu primer video de muestra es gratis.">
+<meta property="og:description" content="Posts, reels, TikToks y manejo de redes desde $990 MXN o $69 USD al mes. Tu primer video de muestra es gratis.">
 <meta property="og:image" content="https://fpyolq.github.io/og-chispa.png">
 <meta property="og:url" content="https://fpyolq.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -90,6 +90,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,6,22,.78);backdrop-fi
 .note{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px 18px;border-radius:18px;background:var(--surface);border:1px dashed rgba(46,230,255,.5);color:var(--muted);font-size:15px;max-width:760px}
 .note svg{flex:none;width:22px;height:22px;margin-top:2px}
 .reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.reel:has(> .card:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,340px))}
 @media (max-width:900px){.reel{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-22px;padding:0 22px 10px}.reel .card{flex:0 0 78%;scroll-snap-align:center}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
@@ -129,7 +130,11 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,6,22,.78);backdrop-fi
 .plan{position:relative;padding:32px 28px;border-radius:var(--r);background:var(--surface);border:2px solid var(--line);display:flex;flex-direction:column}
 .plan .name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;letter-spacing:.02em}
 .plan .for{color:var(--muted2);font-size:15px;margin-top:2px}
-.plan .price{margin:22px 0 4px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:58px;line-height:1;letter-spacing:-.03em}
+.plan .was{margin-top:22px;display:flex;align-items:center;gap:8px;color:var(--muted2);font-weight:700;font-size:15px}
+.plan .was s{font-family:'Space Grotesk',sans-serif;font-size:22px;text-decoration-thickness:2px;text-decoration-color:var(--pink)}
+.plan .off{background:var(--pink);color:#fff;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;padding:4px 9px;border-radius:999px}
+.plan.hot .was{color:#2A2638}
+.plan .price{margin:6px 0 4px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:58px;line-height:1;letter-spacing:-.03em}
 .plan .per{color:var(--muted);font-weight:700;font-size:15px}
 .plan ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:11px}
 .plan li{display:flex;gap:10px;font-weight:600}
@@ -144,7 +149,12 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,6,22,.78);backdrop-fi
 @media (max-width:700px){.extras{grid-template-columns:1fr}}
 .extra{padding:18px 22px;border-radius:20px;background:var(--surface);border:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
 .extra span{color:var(--muted)}
+.extra b span{color:inherit}
 .extra b{font-family:'Space Grotesk',sans-serif;font-size:22px;white-space:nowrap}
+.extra s,.chip s.old{color:var(--muted2);font-weight:600;text-decoration-thickness:2px;text-decoration-color:var(--pink)}
+.extra s{font-size:16px;margin-right:6px}
+.newp{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 14px;border-radius:999px;background:rgba(255,46,147,.14);border:1px solid rgba(255,46,147,.5);color:#fff;font-weight:700;font-size:14px}
+.newp i{font-style:normal;color:var(--pink)}
 .fine{color:var(--muted2);font-size:14px;margin-top:16px;max-width:820px}
 
 /* proceso */
@@ -210,15 +220,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
         <a class="btn btn-ghost" href="#paquetes">Ver paquetes</a>
       </div>
       <div class="specs">
-        <span class="chip"><b>Desde $1,490</b> MXN al mes</span>
+        <span class="chip"><s class="old">$1,490</s> <b>Desde $990</b> MXN al mes</span>
         <span class="chip">Entrega en <b>48–72 h</b></span>
         <span class="chip">México · EE. UU. · Latinoamérica</span>
       </div>
     </div>
     <div class="phones" aria-hidden="true">
-      <div class="phone p2"><img src="videos/velura.jpg" alt="" loading="lazy"></div>
-      <div class="phone p3"><img src="videos/pulso.jpg" alt="" loading="lazy"></div>
-      <div class="phone p1"><video src="videos/brasa-hero.mp4" poster="videos/brasa.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+      <div class="phone p2"><img src="videos/reales/jimena.jpg" alt="" loading="lazy"></div>
+      <div class="phone p3"><img src="videos/reales/jimena-2.jpg" alt="" loading="lazy"></div>
+      <div class="phone p1"><video src="videos/reales/missfit-hero.mp4" poster="videos/reales/missfit.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
     </div>
   </div>
 </section>
@@ -232,37 +242,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 
 <section id="trabajos">
   <div class="wrap">
-    <span class="mono eyebrow">Nuestro estilo</span>
+    <span class="mono eyebrow">Trabajos reales</span>
     <h2>Videos que <span class="serif" style="color:var(--pink)">detienen el scroll</span></h2>
-    <p class="lead" style="margin-top:18px">Así se ve un video de Chispa: gancho en el primer segundo, voz, música, subtítulos y tu oferta bien clara.</p>
+    <p class="lead" style="margin-top:18px">Videos que hicimos para negocios reales, con su gente, sus clientes y sus resultados: gancho en el primer segundo, música, subtítulos y una oferta bien clara.</p>
     <div class="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="#2EE6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
-      <span>Estas son <b style="color:#fff">marcas de ejemplo creadas por Chispa</b> para mostrar lo que podemos hacer. Tu video se hace con tu logo, tus colores y tus productos.</span>
+      <span>Personas reales, nada de animaciones. <b style="color:#fff">Tu video se hace con tu gente, tu logo y tus productos.</b></span>
     </div>
     <div class="reel">
       <article class="card">
-        <div class="vid"><video src="videos/brasa.mp4" poster="videos/brasa.jpg" preload="none" playsinline controls aria-label="Video de ejemplo: Brasa Burger Lab"></video><button class="play" type="button" aria-label="Reproducir video de Brasa Burger Lab"><span><svg viewBox="0 0 24 24" fill="#0B0616" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span></button></div>
-        <div class="meta"><h3>Brasa Burger Lab</h3><p>Hamburguesería · promo de combo</p><div class="tags"><span>Voz</span><span>Promo</span><span>Precio en pantalla</span></div></div>
+        <div class="vid"><video src="missfit.mp4" poster="videos/reales/missfit.jpg" preload="none" playsinline controls aria-label="Video para MissFit Studio"></video><button class="play" type="button" aria-label="Reproducir video de MissFit Studio"><span><svg viewBox="0 0 24 24" fill="#0B0616" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span></button></div>
+        <div class="meta"><h3>MissFit Studio</h3><p>Yoga y pilates · clases y comunidad</p><div class="tags"><span>Gente real</span><span>Subtítulos</span><span>Agenda por WhatsApp</span></div></div>
       </article>
       <article class="card">
-        <div class="vid"><video src="videos/velura.mp4" poster="videos/velura.jpg" preload="none" playsinline controls aria-label="Video de ejemplo: Velura Lash Studio"></video><button class="play" type="button" aria-label="Reproducir video de Velura Lash Studio"><span><svg viewBox="0 0 24 24" fill="#0B0616" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span></button></div>
-        <div class="meta"><h3>Velura Lash Studio</h3><p>Pestañas y cejas · agenda de citas</p><div class="tags"><span>Voz</span><span>Estilo elegante</span><span>Oferta del mes</span></div></div>
-      </article>
-      <article class="card">
-        <div class="vid"><video src="videos/pulso.mp4" poster="videos/pulso.jpg" preload="none" playsinline controls aria-label="Video de ejemplo: Pulso Gym"></video><button class="play" type="button" aria-label="Reproducir video de Pulso Gym"><span><svg viewBox="0 0 24 24" fill="#0B0616" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span></button></div>
-        <div class="meta"><h3>Pulso Gym</h3><p>Gimnasio · semana gratis</p><div class="tags"><span>Voz</span><span>Ritmo rápido</span><span>Captación</span></div></div>
-      </article>
-      <article class="card">
-        <div class="vid"><video src="videos/kora.mp4" poster="videos/kora.jpg" preload="none" playsinline controls aria-label="Video de ejemplo: Kōra Café"></video><button class="play" type="button" aria-label="Reproducir video de Kōra Café"><span><svg viewBox="0 0 24 24" fill="#0B0616" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span></button></div>
-        <div class="meta"><h3>Kōra Café</h3><p>Cafetería · 2x1 de temporada</p><div class="tags"><span>Voz</span><span>Estilo aesthetic</span><span>Promo</span></div></div>
-      </article>
-      <article class="card">
-        <div class="vid"><video src="videos/mirra.mp4" poster="videos/mirra.jpg" preload="none" playsinline controls aria-label="Video de ejemplo: Mirra Boutique"></video><button class="play" type="button" aria-label="Reproducir video de Mirra Boutique"><span><svg viewBox="0 0 24 24" fill="#0B0616" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span></button></div>
-        <div class="meta"><h3>Mirra Boutique</h3><p>Moda · lanzamiento de colección</p><div class="tags"><span>Voz</span><span>Editorial</span><span>Piezas limitadas</span></div></div>
-      </article>
-      <article class="card">
-        <div class="vid"><video src="videos/navaja.mp4" poster="videos/navaja.jpg" preload="none" playsinline controls aria-label="Video de ejemplo: Navaja Club"></video><button class="play" type="button" aria-label="Reproducir video de Navaja Club"><span><svg viewBox="0 0 24 24" fill="#0B0616" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span></button></div>
-        <div class="meta"><h3>Navaja Club</h3><p>Barbería · agenda por WhatsApp</p><div class="tags"><span>Voz</span><span>Estilo clásico</span><span>Citas</span></div></div>
+        <div class="vid"><video src="jimena-portillo.mp4" poster="videos/reales/jimena.jpg" preload="none" playsinline controls aria-label="Video para Jimena Portillo Beauty Studio"></video><button class="play" type="button" aria-label="Reproducir video de Jimena Portillo Beauty Studio"><span><svg viewBox="0 0 24 24" fill="#0B0616" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span></button></div>
+        <div class="meta"><h3>Jimena Portillo Beauty Studio</h3><p>Pestañas, cejas y labios · resultados reales</p><div class="tags"><span>Trabajo real</span><span>Estilo elegante</span><span>Citas</span></div></div>
       </article>
     </div>
   </div>
@@ -326,6 +320,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
     <span class="mono eyebrow">Paquetes mensuales</span>
     <h2>Elige tu <span class="serif" style="color:var(--lime)">paquete</span></h2>
     <p class="lead" style="margin-top:18px">Mucho menos de lo que cobra una agencia. Todos incluyen diseño en tendencia, edición profesional y tu primer video de muestra gratis.</p>
+    <div><span class="newp"><i>✦</i> Bajamos nuestros precios: mismos paquetes, ahora más accesibles</span></div>
     <div class="toggle" role="group" aria-label="País o región de los precios">
       <button type="button" data-r="mx" aria-pressed="true">México · MXN</button>
       <button type="button" data-r="us" aria-pressed="false">EE. UU. · USD</button>
@@ -335,7 +330,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
       <article class="plan" style="border-color:rgba(46,230,255,.6)">
         <div class="name" style="color:var(--cyan)">IMPULSO</div>
         <div class="for">Para empezar a tener presencia</div>
-        <div class="price" data-p="0">$1,490</div>
+        <div class="was">Antes <s data-w="0">$1,490</s><span class="off" data-o="0">-34%</span></div>
+        <div class="price" data-p="0">$990</div>
         <div class="per" data-c>MXN al mes</div>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>8 posts con diseño</li>
@@ -349,7 +345,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
         <span class="badge">MÁS ELEGIDO</span>
         <div class="name">CRECE</div>
         <div class="for">El favorito para crecer</div>
-        <div class="price" data-p="1">$2,490</div>
+        <div class="was">Antes <s data-w="1">$2,490</s><span class="off" data-o="1">-32%</span></div>
+        <div class="price" data-p="1">$1,690</div>
         <div class="per" data-c>MXN al mes</div>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#0B0616" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>12 posts con diseño</li>
@@ -364,7 +361,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
       <article class="plan" style="border-color:rgba(255,46,147,.6)">
         <div class="name" style="color:var(--pink)">DOMINA</div>
         <div class="for">Para dominar tu ciudad</div>
-        <div class="price" data-p="2">$3,990</div>
+        <div class="was">Antes <s data-w="2">$3,990</s><span class="off" data-o="2">-33%</span></div>
+        <div class="price" data-p="2">$2,690</div>
         <div class="per" data-c>MXN al mes</div>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#FF2E93" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>16 posts con diseño</li>
@@ -378,8 +376,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
       </article>
     </div>
     <div class="extras">
-      <div class="extra"><span>Reel o TikTok suelto</span><b data-x="0">$350 MXN</b></div>
-      <div class="extra"><span>Post suelto</span><b data-x="1">$120 MXN</b></div>
+      <div class="extra"><span>Reel o TikTok suelto</span><b><s data-xw="0">$350</s><span data-x="0">$149 MXN</span></b></div>
+      <div class="extra"><span>Post suelto</span><b><s data-xw="1">$120</s><span data-x="1">$79 MXN</span></b></div>
       <div class="extra"><span data-xl>Grabación en tu local (Cd. Obregón)</span><b data-x="2">+$300 MXN</b></div>
     </div>
     <p class="fine" data-note>Precios por mes en pesos mexicanos. Pago mes a mes por transferencia, depósito en OXXO o efectivo. *La inversión en anuncios se paga aparte, directo a la red social.</p>
@@ -442,11 +440,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <script>
 (function(){
   var R = {
-    mx:    {p:["$1,490","$2,490","$3,990"], c:"MXN al mes", x:["$350 MXN","$120 MXN","+$300 MXN"], xl:"Grabación en tu local (Cd. Obregón)",
+    mx:    {p:["$990","$1,690","$2,690"], w:["$1,490","$2,490","$3,990"], o:["-34%","-32%","-33%"], c:"MXN al mes",
+            x:["$149 MXN","$79 MXN","+$300 MXN"], xw:["$350","$120"], xl:"Grabación en tu local (Cd. Obregón)",
             n:"Precios por mes en pesos mexicanos. Pago mes a mes por transferencia, depósito en OXXO o efectivo. *La inversión en anuncios se paga aparte, directo a la red social."},
-    us:    {p:["$149","$249","$399"], c:"USD al mes", x:["$35 USD","$12 USD","+$15 USD"], xl:"Entrega urgente (24 h)",
+    us:    {p:["$99","$169","$269"], w:["$149","$249","$399"], o:["-34%","-32%","-33%"], c:"USD al mes",
+            x:["$19 USD","$7 USD","+$15 USD"], xw:["$35","$12"], xl:"Entrega urgente (24 h)",
             n:"Precios por mes en dólares. Pago mes a mes con tarjeta por link de pago seguro. Trabajo 100% en línea. *La inversión en anuncios se paga aparte, directo a la red social."},
-    latam: {p:["$99","$169","$269"], c:"USD al mes", x:["$20 USD","$7 USD","+$10 USD"], xl:"Entrega urgente (24 h)",
+    latam: {p:["$69","$119","$189"], w:["$99","$169","$269"], o:["-30%","-30%","-30%"], c:"USD al mes",
+            x:["$12 USD","$5 USD","+$10 USD"], xw:["$20","$7"], xl:"Entrega urgente (24 h)",
             n:"Precios por mes en dólares. Pago mes a mes con tarjeta por link de pago seguro. Trabajo 100% en línea. *La inversión en anuncios se paga aparte, directo a la red social."}
   };
   var btns = document.querySelectorAll('.toggle button');
@@ -454,6 +455,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
     var d = R[r];
     btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-r') === r ? 'true' : 'false'); });
     document.querySelectorAll('[data-p]').forEach(function(e){ e.textContent = d.p[+e.getAttribute('data-p')]; });
+    document.querySelectorAll('[data-w]').forEach(function(e){ e.textContent = d.w[+e.getAttribute('data-w')]; });
+    document.querySelectorAll('[data-o]').forEach(function(e){ e.textContent = d.o[+e.getAttribute('data-o')]; });
+    document.querySelectorAll('[data-xw]').forEach(function(e){ e.textContent = d.xw[+e.getAttribute('data-xw')]; });
     document.querySelectorAll('[data-c]').forEach(function(e){ e.textContent = d.c; });
     document.querySelectorAll('[data-x]').forEach(function(e){ e.textContent = d.x[+e.getAttribute('data-x')]; });
     document.querySelectorAll('[data-xl]').forEach(function(e){ e.textContent = d.xl; });
