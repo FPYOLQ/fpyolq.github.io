@@ -1828,6 +1828,9 @@ const MAPS_KEY = '';
 const CFG0 = {base:20, porPieza:3, margen:10, kmMin:4, tarifas:[[3,30],[6,45],[10,60]], kmExtra:7};
 let CFG = Object.assign({}, CFG0, store.get('tw3-cfg', {}));
 const OBR = [27.4900, -109.9330], BBOX = {west:-110.05, north:27.60, east:-109.82, south:27.40};
+// Fuera de Obregón: si el cliente escribe su pueblo o ciudad después de una coma, se busca en todo el sur de Sonora (no hay límite de distancia).
+const SUR = {west:-111.3, north:29.3, east:-108.3, south:25.5};
+const PUEBLOS = /(?:^|[\s,.])(navojoa|esperanza|pueblo yaqui|c[oó]corit|b[aá]cum|quetchehueca|huatabampo|etchojoa|empalme|guaymas|san carlos|san ignacio|providencia|tobarito|marte r|villa ju[aá]rez|[aá]lamos|hornos|tesopaco|rosario|bacobampo|potam|v[ií]cam|hermosillo|los mochis)(?=$|[\s,.])/i;
 const round5 = n => Math.ceil(n / 5) * 5;
 // Distancia en línea recta convertida a "por calle" (estimado mientras llega la ruta real)
 function kmFrom(g){ if (!g || F.lat == null) return null; const R = 6371, r = x => x * Math.PI / 180, dA = r(F.lat - g[0]), dO = r(F.lng - g[1]); const a = Math.sin(dA/2)**2 + Math.cos(r(g[0])) * Math.cos(r(F.lat)) * Math.sin(dO/2)**2; const d = 2 * R * Math.asin(Math.sqrt(a)); return d <= 5 ? d * 1.3 : 6.5 + (d - 5) * 1.1; }
@@ -1978,18 +1981,20 @@ async function searchAddr(q){
       await gmLoad();
       const {AutocompleteSessionToken, AutocompleteSuggestion} = await google.maps.importLibrary('places');
       adrTok = adrTok || new AutocompleteSessionToken();
-      const {suggestions} = await AutocompleteSuggestion.fetchAutocompleteSuggestions({input:q, sessionToken:adrTok, language:'es-MX', region:'mx', includedRegionCodes:['mx'], locationRestriction:BBOX});
+      const {suggestions} = await AutocompleteSuggestion.fetchAutocompleteSuggestions({input:q, sessionToken:adrTok, language:'es-MX', region:'mx', includedRegionCodes:['mx'], locationBias:BBOX, origin:{lat:OBR[0], lng:OBR[1]}});
       return suggestions.filter(s => s.placePrediction).slice(0, 5).map(s => { const p = s.placePrediction; return {label: p.mainText ? p.mainText.toString() : p.text.toString(), sub: p.secondaryText ? shortAdr(p.secondaryText.toString()) : '', pred:p}; });
     }catch(e){ MAP.gFail = true; }
   }
   const {street, num} = splitNum(q);
-  const nom = async s => (await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=mx&bounded=1&addressdetails=1&accept-language=es&viewbox=${BBOX.west},${BBOX.north},${BBOX.east},${BBOX.south}&q=${encodeURIComponent(s + ', Ciudad Obregón')}`)).json();
+  const far = PUEBLOS.test(q.split(',').slice(1).join(',')), B = far ? SUR : BBOX; // el pueblo va después de la coma
+  const nom = async s => (await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=mx&bounded=1&addressdetails=1&accept-language=es&viewbox=${B.west},${B.north},${B.east},${B.south}&q=${encodeURIComponent(s + (far ? '' : ', Ciudad Obregón'))}`)).json();
   let j = await nom(street);
   if (!j.length && street !== q){ await new Promise(r => setTimeout(r, 1100)); j = await nom(q); }
   const seen = new Set();
   return j.map(x => {
     const a = x.address || {}, name = a.road || shortAdr(x.display_name).split(',')[0].trim();
-    const sub = [a.neighbourhood || a.suburb || a.quarter || a.residential, a.postcode ? 'C.P. ' + a.postcode : ''].filter(Boolean).join(' · ') || 'Ciudad Obregón';
+    const town = a.city || a.town || a.village || a.hamlet || '';
+    const sub = [a.neighbourhood || a.suburb || a.quarter || a.residential, /obreg/i.test(town) ? '' : town, a.postcode ? 'C.P. ' + a.postcode : ''].filter(Boolean).join(' · ') || 'Ciudad Obregón';
     return {label: name + (num ? ' ' + num : ''), sub, lat:+x.lat, lng:+x.lon, num};
   }).filter(r => { const k = r.label + r.sub; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 5);
 }
@@ -2035,7 +2040,7 @@ async function adrRun(){
   if (seq !== adrSeq) return;
   adrRes = res || [];
   l.innerHTML = res === null ? '<li class="adrm">No se pudo buscar. Usa tu ubicación o toca el mapa.</li>'
-    : !res.length ? '<li class="adrm">No la encontramos. Prueba solo con la calle o la colonia, o toca el mapa donde vives.</li>'
+    : !res.length ? '<li class="adrm">No la encontramos. Prueba solo con la calle o la colonia, o toca el mapa donde vives. ¿Fuera de Obregón? Agrega tu ciudad: <i>Juárez 10, Navojoa</i>.</li>'
     : res.map((r, i) => `<li role="option"><button type="button" data-adr="${i}">${PIN}<span><b>${esc(r.label)}</b>${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</span></button></li>`).join('') + (useG() ? '<li class="adrg lab">Resultados de Google Maps</li>' : '');
 }
 document.addEventListener('input', e => {
