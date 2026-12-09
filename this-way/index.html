@@ -1986,11 +1986,13 @@ async function searchAddr(q){
     }catch(e){ MAP.gFail = true; }
   }
   const {street, num} = splitNum(q);
-  const far = PUEBLOS.test(q.split(',').slice(1).join(',')), B = far ? SUR : BBOX; // el pueblo va después de la coma
+  const fm = PUEBLOS.exec(q.split(',').slice(1).join(',')), far = !!fm, B = far ? SUR : BBOX; // el pueblo va después de la coma
+  const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), tw = far ? norm(fm[1]) : '';
   const nom = async s => (await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=mx&bounded=1&addressdetails=1&accept-language=es&viewbox=${B.west},${B.north},${B.east},${B.south}&q=${encodeURIComponent(s + (far ? '' : ', Ciudad Obregón'))}`)).json();
   let j = await nom(street);
   if (!j.length && street !== q){ await new Promise(r => setTimeout(r, 1100)); j = await nom(q); }
   const seen = new Set();
+  if (tw) j.sort((a, b) => norm(b.display_name).includes(tw) - norm(a.display_name).includes(tw)); // primero los del pueblo que escribió
   return j.map(x => {
     const a = x.address || {}, name = a.road || shortAdr(x.display_name).split(',')[0].trim();
     const town = a.city || a.town || a.village || a.hamlet || '';
