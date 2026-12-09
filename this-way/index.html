@@ -1025,6 +1025,8 @@ body.sheet .toast{bottom:auto;top:18px}
 <div id="fx" aria-hidden="true"></div>
 <style>
 #fx{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.mods{display:flex;flex-wrap:wrap;gap:8px}
+.mods .chip{height:38px}
 .scr .ldi img{width:100%;height:100%;object-fit:cover}
 </style>
 
@@ -1055,7 +1057,7 @@ const CATS = [
  ['bebidas','Bebidas','',0]
 ];
 const g = (t, c) => ({t, c});
-const ESTILO = g('Elige tu estilo', ['Empanizado','Alga','Natural','Combinado']);
+const ESTILO = g('¿Cómo lo quieres?', ['Empanizado con alga','Empanizado sin alga','Natural con alga','Natural sin alga','Combinado con alga','Combinado sin alga','Alga por fuera']);
 const SAL = g('Elige tu salsa', ['This Way','BBQ','Búfalo','Mixta']);
 const ING = g('Elige tu ingrediente', ['Res','Pollo','Camarón']);
 const D = 'Por dentro: ', F_ = 'Por fuera: ';
@@ -1852,7 +1854,13 @@ function closeSheet(){
   if (step === 'ok'){ cart = {}; saveCart(); }
   step = 'cart'; upd(); if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
-function openItem(id){ const it = byId[id]; if (!it) return; cur = {id, s:it.o.map(() => 0), n:'', q:1}; openSheet('item'); }
+function openItem(id){ const it = byId[id]; if (!it) return; cur = {id, s:it.o.map(() => 0), n:'', q:1, x:[]}; openSheet('item'); }
+function modsFor(it){
+  const t = (it.n + ' ' + it.d.join(' ')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), m = [];
+  [[/pepino/,'Sin pepino'],[/aguacate/,'Sin aguacate'],[/philadelphia|phila\b/,'Sin Philadelphia'],[/chile|serrano|tatemado|caribe/,'Sin chile'],[/cebollin/,'Sin cebollín'],[/tocino/,'Sin tocino'],[/surimi/,'Sin surimi']].forEach(([r, l]) => { if (r.test(t)) m.push(l); });
+  if (isRoll(it) || /salsa|aderezo/.test(t)) m.push('Salsas aparte');
+  return m;
+}
 function msg(){
   const s = sucObj(), L = [], pc = promoCount();
   if (DEMO) L.push('PRUEBA DE PÁGINA (demo de Chispa Estudio). Este pedido NO está pagado.');
@@ -1891,7 +1899,8 @@ function render(){
       <h4 class="iname">${esc(it.n)}</h4>${it.d.length ? `<p class="ids">${esc(it.d.join(' '))}</p>` : '<div style="height:10px"></div>'}
       ${promoFor(it) ? `<p class="info">Hoy es ${DIAS[TODAY]}: este rollo va a <b>$89</b> en ${esc(sucObj().n)} (precio regular ${money(it.p)}).</p>` : ''}
       ${it.o.map((gr, gi) => `<div class="fld"><span class="lab" id="lg-${gi}">${esc(gr.t)}</span><div class="seg" role="radiogroup" aria-labelledby="lg-${gi}">${gr.c.map((c, ci) => `<button type="button" class="opt" role="radio" aria-checked="${cur.s[gi]===ci}" data-pick="${gi},${ci}">${esc(c)}</button>`).join('')}</div></div>`).join('')}
-      <div class="fld"><label class="lab" for="f-inote">Indicaciones (opcional)</label><input id="f-inote" value="${esc(cur.n)}" placeholder="Sin pepino, salsa aparte…"></div>
+      ${modsFor(it).length ? `<div class="fld"><span class="lab">¿Le quitamos algo? (opcional)</span><div class="mods">${modsFor(it).map(m => `<button type="button" class="chip lab" data-mod="${esc(m)}" aria-pressed="${(cur.x || []).includes(m)}">${esc(m)}</button>`).join('')}</div></div>` : ''}
+      <div class="fld"><label class="lab" for="f-inote">Otra indicación (opcional)</label><input id="f-inote" value="${esc(cur.n)}" placeholder="Bien dorado, poco arroz…"></div>
       <div class="qrow"><span class="lab mut">Cantidad</span><span class="stp"><button type="button" data-iq="-1" aria-label="Uno menos">−</button><b id="iq">${cur.q}</b><button type="button" data-iq="1" aria-label="Uno más">+</button></span></div>`;
     itemFoot();
   } else if (step === 'cart'){
@@ -1997,6 +2006,7 @@ function handle(t, e){
   if (ds.inc){ quickAdd(ds.inc, t); return; }
   if (ds.inck){ incKey(ds.inck); return; }
   if (ds.deck){ decKey(ds.deck); return; }
+  if (ds.mod && cur){ const m = ds.mod, x = cur.x || (cur.x = []), i = x.indexOf(m); if (i < 0) x.push(m); else x.splice(i, 1); t.setAttribute('aria-pressed', String(i < 0)); sfx.pop(); return; }
   if (ds.pick){ const [gi, ci] = ds.pick.split(',').map(Number); cur.s[gi] = ci; t.parentNode.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-checked', String(x === t))); itemFoot(); return; }
   if (ds.iq){ cur.q = Math.max(1, Math.min(30, cur.q + Number(ds.iq))); $('#iq').textContent = cur.q; itemFoot(); return; }
   if (ds.sopt){ F.suc = ds.sopt; saveF(); t.parentNode.querySelectorAll('[data-sopt]').forEach(x => x.setAttribute('aria-checked', String(x === t))); const pn = $('#pnote'); if (pn) pn.innerHTML = promoNote(); paintTotFoot(); paintPrices(); upd(); return; }
@@ -2004,7 +2014,7 @@ function handle(t, e){
   if (ds.suc){ F.suc = ds.suc; saveF(); paintPrices(); upd(); toast('Tu pedido se mandará a This Way ' + sucObj().n); document.getElementById('barra').scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); return; }
   const a = ds.act;
   if (a === 'menu'){ e.preventDefault(); closeSheet(); document.getElementById('barra').scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); }
-  else if (a === 'additem'){ const l = cur, n = byId[l.id].n, ih = document.querySelector('.ihero'), it = byId[l.id]; closeSheet(); addLine(l); fly(ih, it); toast('Agregado: ' + n); }
+  else if (a === 'additem'){ const l = cur, n = byId[l.id].n, ih = document.querySelector('.ihero'), it = byId[l.id]; l.n = [...(l.x || []), (l.n || '').trim()].filter(Boolean).join(', '); closeSheet(); addLine(l); fly(ih, it); toast('Agregado: ' + n); }
   else if (a === 'datos'){ if (count()){ step = 'datos'; render(); } }
   else if (a === 'pagar'){ if (valid()){ step = 'pago'; render(); } }
   else if (a === 'apple'){ pay('apple'); }
