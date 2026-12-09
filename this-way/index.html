@@ -1052,6 +1052,34 @@ body.sheet .toast{bottom:auto;top:18px}
 .cfgt input{width:78px;font:15px Archivo,sans-serif;padding:9px 10px;border:1px solid var(--hl);border-radius:8px;background:var(--white)}
 .cfgg input{font:16px Archivo,sans-serif;padding:11px 12px;border:1px solid var(--hl);border-radius:10px;background:var(--white);width:100%}
 </style>
+<style>
+.adr{position:relative}
+.adrw{position:relative;display:flex}
+.adrw input{flex:1;padding-right:52px}
+.adrb{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);display:grid;place-items:center;cursor:pointer}
+.adrb svg{width:17px;height:17px}
+.adrl{position:absolute;left:0;right:0;top:calc(100% - 22px);z-index:1200;list-style:none;margin:0;padding:6px;background:var(--white);border:1px solid var(--hl);border-radius:14px;box-shadow:0 18px 40px rgba(20,17,16,.2);max-height:280px;overflow:auto}
+.adrl button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:10px;border-radius:10px;cursor:pointer;font:inherit;color:var(--ink)}
+.adrl button:hover,.adrl button:focus{background:var(--paper);outline:none}
+.adrl button svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--acc)}
+.adrl b{display:block;font-weight:600;font-size:15px}
+.adrl small{display:block;color:var(--mut);font-size:12.5px;margin-top:1px}
+.adrm{padding:10px;font-size:13.5px;color:var(--mut)}
+.adrg{padding:6px 10px 2px;text-align:right;color:var(--mut);font-size:10px}
+.lnk.geo{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:none;border:0;padding:0;cursor:pointer;font:600 14px Archivo,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.lnk.geo svg{width:16px;height:16px;color:var(--acc)}
+.lnk.geo:disabled{opacity:.6}
+.mapw{margin:0 0 12px}
+.envmap{position:relative;z-index:0;height:240px;border-radius:14px;overflow:hidden;border:1px solid var(--hl);background:#E8E2D8}
+.maph{display:block;margin-top:6px;color:var(--mut);font-size:10.5px}
+.mpin{position:relative;width:34px;height:36px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));cursor:grab}
+.mpin i{position:absolute;left:50%;top:2px;width:26px;height:26px;margin-left:-13px;border-radius:50% 50% 50% 0;background:#F26A0F;border:3px solid #fff;transform:rotate(-45deg)}
+.mpin i::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff}
+.mbr{background:#141110;color:#fff;font:500 10px 'Geist Mono',monospace;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;white-space:nowrap;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.mbr.on{background:#F26A0F}
+.leaflet-marker-icon .mbr{transform:translate(-50%,-50%);display:inline-block}
+#envFee{margin-bottom:4px}
+</style>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1172,7 +1200,7 @@ MENU.forEach(it => { const o = OWN[it.id]; if (o){ if (typeof o.p === 'number' &
 let promoOn = store.get('tw3-promo', true);
 let cart = store.get('tw3-cart', {});
 Object.keys(cart).forEach(k => { const l = cart[k]; if (!l || !byId[l.id] || byId[l.id].out || !(l.q > 0)) delete cart[k]; });
-const F0 = {nombre:'', tel:'', suc:'centro', modo:'recoger', dir:'', ref:'', notas:'', promo:false, lat:null, lng:null, zona:null, geoErr:false};
+const F0 = {nombre:'', tel:'', suc:'centro', modo:'recoger', dir:'', ref:'', notas:'', promo:false, lat:null, lng:null, geoErr:false, dirAuto:false};
 let F = Object.assign({}, F0, store.get('tw3-datos', {}));
 if (!SUC.some(s => s.id === F.suc)) F.suc = 'centro';
 let step = 'cart', folio = '', paidWith = '', cur = null;
@@ -1788,25 +1816,27 @@ if ('IntersectionObserver' in window && !RM){
 }
 paintUser();
 
-/* ================= Envío y tiempos ================= */
-// Ubicación de cada sucursal (de Google Maps) para calcular la distancia al cliente.
+/* ================= Envío, mapa y tiempos ================= */
+// Ubicación de cada sucursal (de Google Maps) para medir la distancia al cliente.
 const SUC_GEO = {centro:[27.48464,-109.93254], sendero:[27.46732,-109.91339], norte:[27.51433,-109.93088]};
+// Para usar el buscador y el mapa de Google: pega aquí la clave de Google Maps Platform
+// (APIs: Maps JavaScript, Places (New) y Geocoding; restringida a fpyolq.github.io). Vacío = mapa y buscador gratuitos de OpenStreetMap.
+const MAPS_KEY = '';
 // Valores de ejemplo: This Way los cambia en Modo dueño > Envío y tiempos.
-// base: minutos de cocina · porPieza: minutos extra por cada pieza después de 2 · margen: minutos de colchón · kmMin: minutos de camino por km
-// tarifas: [hasta km, costo]
+// base: minutos de cocina · porPieza: minutos extra por pieza después de 2 · margen: colchón · kmMin: minutos de camino por km · tarifas: [hasta km, costo]
 const CFG0 = {base:20, porPieza:3, margen:10, kmMin:4, tarifas:[[3,30],[6,45],[10,60]]};
 let CFG = Object.assign({}, CFG0, store.get('tw3-cfg', {}));
+const OBR = [27.4900, -109.9330], BBOX = {west:-110.05, north:27.60, east:-109.82, south:27.40};
 const round5 = n => Math.ceil(n / 5) * 5;
 function kmFrom(g){ if (!g || F.lat == null) return null; const R = 6371, r = x => x * Math.PI / 180, dA = r(F.lat - g[0]), dO = r(F.lng - g[1]); const a = Math.sin(dA/2)**2 + Math.cos(r(g[0])) * Math.cos(r(F.lat)) * Math.sin(dO/2)**2; return 2 * R * Math.asin(Math.sqrt(a)) * 1.3; } // ×1.3: por calles, no en línea recta
 const kmTo = id => kmFrom(SUC_GEO[id]);
 function feeFor(km){ if (km == null) return null; for (const [k, p] of CFG.tarifas) if (km <= k) return p; return -1; }
-const zoneFee = () => F.zona != null && CFG.tarifas[F.zona] ? CFG.tarifas[F.zona][1] : null;
-function envio(){ if (F.modo !== 'domicilio') return 0; const f = feeFor(kmTo(F.suc)); if (f != null) return f > 0 ? f : 0; return zoneFee() || 0; }
+function envio(){ if (F.modo !== 'domicilio') return 0; const f = feeFor(kmTo(F.suc)); return f > 0 ? f : 0; }
 const grand = () => total() + envio();
 function etaFor(modo){
   const prep = CFG.base + Math.max(0, count() - 2) * CFG.porPieza;
   if (modo !== 'domicilio') return [round5(prep), round5(prep + CFG.margen)];
-  const k = kmTo(F.suc), km = k != null ? k : (F.zona != null && CFG.tarifas[F.zona] ? CFG.tarifas[F.zona][0] : CFG.tarifas[1] ? CFG.tarifas[1][0] : 5);
+  const k = kmTo(F.suc), km = k != null ? k : (CFG.tarifas[1] ? CFG.tarifas[1][0] : 5);
   const ride = Math.max(8, km * CFG.kmMin);
   return [round5(prep + ride), round5(prep + ride + CFG.margen + 5)];
 }
@@ -1815,56 +1845,194 @@ const hhmm = m => { const d = new Date(Date.now() + m * 60000), h = d.getHours()
 const etaTxt = () => { const [a, b] = eta(); return `${a}–${b} min, entre ${hhmm(a)} y ${hhmm(b)}`; };
 function nearest(){ let best = null; Object.keys(SUC_GEO).forEach(id => { const k = kmTo(id); if (k != null && (!best || k < best.k)) best = {id, k}; }); return best; }
 const PIN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8z"/><circle cx="8" cy="6.5" r="1.6"/></svg>';
+const LUPA = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.2"/><path d="M12 12l4 4"/></svg>';
+
+/* ---------- tiempos y costo ---------- */
 function paintEta(){
   const el = $('#etaBox'); if (!el) return;
-  const [a, b] = eta();
-  el.innerHTML = `<div class="etac"><span class="lab">${F.modo === 'domicilio' ? 'Llegaría en' : 'Listo para recoger en'}</span><b>${a}–${b} min</b><span>Entre ${hhmm(a)} y ${hhmm(b)}, calculado con margen. La sucursal te confirma por WhatsApp.</span></div>`;
-  const r = $('[data-modo="recoger"] small'), d = $('[data-modo="domicilio"] small'), er = etaFor('recoger'), ed = etaFor('domicilio');
+  const [a, b] = eta(), wait = F.modo === 'domicilio' && F.lat == null;
+  el.innerHTML = `<div class="etac"><span class="lab">${F.modo === 'domicilio' ? 'Llegaría en' : 'Listo para recoger en'}</span><b>${wait ? 'Pon tu dirección' : `${a}–${b} min`}</b><span>${wait ? 'Con tu ubicación calculamos el envío y la hora de llegada.' : `Entre ${hhmm(a)} y ${hhmm(b)}, calculado con margen. La sucursal te confirma por WhatsApp.`}</span></div>`;
+  const r = $('[data-modo="recoger"] small'), d = $('[data-modo="domicilio"] small'), er = etaFor('recoger');
   if (r) r.textContent = `Sin costo · ${er[0]}–${er[1]} min`;
-  if (d) d.textContent = `Envío desde ${money(CFG.tarifas[0][1])} · ${ed[0]}–${ed[1]} min`;
+  if (d) d.textContent = 'Envío según tu ubicación';
 }
-function paintEnv(){
-  paintEta();
-  const el = $('#envBox'); if (!el) return;
-  if (F.modo !== 'domicilio'){ el.innerHTML = ''; return; }
-  const s = sucObj(), km = kmTo(F.suc);
-  if (km != null){
-    const fee = feeFor(km), nb = nearest(), better = nb && nb.id !== F.suc && feeFor(nb.k) > 0 && nb.k < km - .4 ? SUC.find(x => x.id === nb.id) : null;
-    el.innerHTML = fee === -1
-      ? `<div class="envc bad"><span class="lab">${PIN} Tu ubicación</span><p>Estás a unos <b>${km.toFixed(1)} km</b> de This Way ${esc(s.n)}: queda fuera de la zona de entrega (hasta ${CFG.tarifas[CFG.tarifas.length - 1][0]} km).</p>${better ? `<button class="btn dark" type="button" data-sopt2="${better.id}">Mandarlo a ${esc(better.n)} (${nb.k.toFixed(1)} km)</button>` : '<p class="mut">Puedes pasar a recoger o elegir otra sucursal.</p>'}<button class="lnk" type="button" data-act="geoclr">Cambiar ubicación</button></div><span class="err" id="e-env"></span>`
-      : `<div class="envc"><span class="lab">${PIN} Envío a tu ubicación</span><div class="envr"><div><b>${money(fee)}</b><small>Envío</small></div><div><b>${km.toFixed(1)} km</b><small>De This Way ${esc(s.n)}</small></div></div>${better ? `<p class="mut" style="font-size:13.5px">La sucursal más cercana es ${esc(better.n)} (${nb.k.toFixed(1)} km). <button class="lnk" type="button" data-sopt2="${better.id}">Cambiar a ${esc(better.n)}</button></p>` : ''}<button class="lnk" type="button" data-act="geoclr">Cambiar ubicación</button></div><span class="err" id="e-env"></span>`;
-    return;
-  }
-  el.innerHTML = `<div class="envc"><span class="lab">${PIN} Costo de envío</span>
-    <button class="btn dark full" type="button" data-act="geo">${PIN} Usar mi ubicación para calcularlo</button>
-    ${F.geoErr ? '<p class="err" style="margin-top:8px">No pudimos ver tu ubicación. Revisa el permiso del navegador o elige la distancia:</p>' : '<p class="mut" style="font-size:13.5px;margin:10px 0 8px">O elige qué tan lejos estás de la sucursal:</p>'}
-    <div class="seg c3" role="radiogroup" aria-label="Distancia">${CFG.tarifas.map(([k, p], i) => `<button type="button" class="opt" role="radio" aria-checked="${F.zona === i}" data-zona="${i}">${money(p)}<small>${i === 0 ? 'Hasta' : (CFG.tarifas[i - 1][0] + ' a')} ${k} km</small></button>`).join('')}</div>
-    ${F.zona != null ? '<p class="mut" style="font-size:13px;margin-top:8px">La sucursal confirma el costo por WhatsApp.</p>' : ''}</div><span class="err" id="e-env"></span>`;
+function paintFee(){
+  const el = $('#envFee'); if (!el) return;
+  if (F.lat == null){ el.innerHTML = '<p class="mut" style="font-size:13.5px">Busca tu dirección o usa tu ubicación: el costo del envío se calcula solo.</p>'; return; }
+  const s = sucObj(), km = kmTo(F.suc), fee = feeFor(km), nb = nearest();
+  const better = nb && nb.id !== F.suc && feeFor(nb.k) > 0 && nb.k < km - .4 ? SUC.find(x => x.id === nb.id) : null;
+  el.innerHTML = fee === -1
+    ? `<div class="envc bad"><p>Tu ubicación queda a unos <b>${km.toFixed(1)} km</b> de This Way ${esc(s.n)}, fuera de la zona de entrega (hasta ${CFG.tarifas[CFG.tarifas.length - 1][0]} km).</p>${better ? `<button class="btn dark" type="button" data-sopt2="${better.id}">Mandarlo a ${esc(better.n)} (${nb.k.toFixed(1)} km)</button>` : '<p class="mut" style="font-size:13.5px">Puedes pasar a recoger o elegir otra sucursal.</p>'}</div>`
+    : `<div class="envc"><div class="envr"><div><b>${money(fee)}</b><small>Envío</small></div><div><b>${km.toFixed(1)} km</b><small>De This Way ${esc(s.n)}</small></div></div>${better ? `<p class="mut" style="font-size:13.5px">Te queda más cerca ${esc(better.n)} (${nb.k.toFixed(1)} km). <button class="lnk" type="button" data-sopt2="${better.id}">Cambiar a ${esc(better.n)}</button></p>` : ''}</div>`;
 }
-function askGeo(){
-  if (!navigator.geolocation){ F.geoErr = true; paintEnv(); return; }
-  const el = $('#envBox .btn'); if (el){ el.disabled = true; el.innerHTML = 'Buscando tu ubicación…'; }
-  navigator.geolocation.getCurrentPosition(p => {
-    F.lat = +p.coords.latitude.toFixed(5); F.lng = +p.coords.longitude.toFixed(5); F.geoErr = false; F.zona = null;
-    if (feeFor(kmTo(F.suc)) === -1){ const nb = nearest(); if (nb && feeFor(nb.k) > 0){ F.suc = nb.id; toast('Te lo manda This Way ' + sucObj().n + ', la más cercana'); $$('[data-sopt]').forEach(x => x.setAttribute('aria-checked', String(x.dataset.sopt === F.suc))); const pn = $('#pnote'); if (pn) pn.innerHTML = promoNote(); paintPrices(); upd(); } }
-    saveF(); sfx.chime(); paintEnv(); paintTotFoot();
-  }, () => { F.geoErr = true; saveF(); paintEnv(); }, {enableHighAccuracy:true, timeout:12000, maximumAge:300000});
+function paintEnv(){ paintEta(); if (F.modo !== 'domicilio') return; paintFee(); mapEnsure(); }
+function setPin(lat, lng, from){
+  F.lat = +(+lat).toFixed(6); F.lng = +(+lng).toFixed(6); F.geoErr = false;
+  const nb = nearest(), cur = kmTo(F.suc);
+  if (nb && nb.id !== F.suc && feeFor(nb.k) > 0 && (feeFor(cur) === -1 || (!F.sucFix && nb.k < cur - .4))) setSuc(nb.id, true);
+  saveF(); paintEta(); paintFee(); paintTotFoot(); mapPin(from !== 'drag');
+  const e = $('#e-env'); if (e) e.textContent = '';
+  if (from !== 'search' && (!F.dir.trim() || F.dirAuto)) reverseAddr(F.lat, F.lng);
 }
-function setSuc(id){
+function setSuc(id, quiet){
   F.suc = id; saveF();
   $$('[data-sopt]').forEach(x => x.setAttribute('aria-checked', String(x.dataset.sopt === id)));
   const pn = $('#pnote'); if (pn) pn.innerHTML = promoNote();
-  paintPrices(); upd(); paintEnv(); paintTotFoot(); toast('Tu pedido se mandará a This Way ' + sucObj().n);
+  paintPrices(); upd(); paintEta(); paintFee(); paintTotFoot(); mapBranches();
+  toast((quiet ? 'Te lo manda ' : 'Tu pedido se mandará a ') + 'This Way ' + sucObj().n + (quiet ? ', la más cercana' : ''));
+}
+
+/* ---------- mapa (Google si hay clave; si no, OpenStreetMap) ---------- */
+const MAP = {kind:'', map:null, pin:null, br:[], el:null, gFail:false, mk:null};
+const useG = () => !!MAPS_KEY && !MAP.gFail;
+let lfP = null, gmP = null;
+function lfLoad(){
+  if (window.L) return Promise.resolve();
+  return lfP || (lfP = new Promise((res, rej) => {
+    const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(c);
+    const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s);
+  }));
+}
+function gmLoad(){
+  if (window.google && google.maps && google.maps.importLibrary) return Promise.resolve();
+  return gmP || (gmP = new Promise((res, rej) => {
+    window.__gmInit = res;
+    const s = document.createElement('script'); s.async = true; s.onerror = rej;
+    s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(MAPS_KEY)}&v=weekly&loading=async&language=es&region=MX&callback=__gmInit`;
+    document.head.appendChild(s); setTimeout(() => rej(new Error('timeout')), 12000);
+  }));
+}
+const pinEl = () => { const d = document.createElement('div'); d.className = 'mpin'; d.innerHTML = '<i></i>'; return d; };
+const brEl = s => { const d = document.createElement('div'); d.className = 'mbr' + (s.id === F.suc ? ' on' : ''); d.textContent = s.n; return d; };
+async function mapEnsure(){
+  const el = $('#envMap'); if (!el) return;
+  if (MAP.el === el && MAP.map){ mapPin(true); return; }
+  MAP.el = el; MAP.map = null; MAP.pin = null; MAP.br = [];
+  const c = F.lat != null ? [F.lat, F.lng] : OBR, z = F.lat != null ? 16 : 12;
+  if (useG()){
+    try{
+      await gmLoad();
+      const {Map} = await google.maps.importLibrary('maps'), {AdvancedMarkerElement} = await google.maps.importLibrary('marker');
+      if (MAP.el !== el) return;
+      const m = new Map(el, {center:{lat:c[0], lng:c[1]}, zoom:z, mapId:'DEMO_MAP_ID', disableDefaultUI:true, zoomControl:true, clickableIcons:false, gestureHandling:'greedy'});
+      MAP.kind = 'g'; MAP.map = m; MAP.mk = AdvancedMarkerElement;
+      m.addListener('click', e => setPin(e.latLng.lat(), e.latLng.lng(), 'drag'));
+      mapBranches(); mapPin(true); return;
+    }catch(e){ MAP.gFail = true; }
+  }
+  try{ await lfLoad(); }catch(e){ el.innerHTML = '<p class="mut" style="padding:14px;font-size:13px">No se pudo cargar el mapa. Usa el botón de tu ubicación.</p>'; return; }
+  if (MAP.el !== el) return;
+  const m = L.map(el, {zoomControl:true, attributionControl:true, scrollWheelZoom:false}).setView(c, z);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(m);
+  m.on('click', e => setPin(e.latlng.lat, e.latlng.lng, 'drag'));
+  MAP.kind = 'l'; MAP.map = m; mapBranches(); mapPin(true);
+  setTimeout(() => m.invalidateSize(), 250);
+}
+function mapBranches(){
+  if (!MAP.map) return;
+  MAP.br.forEach(b => { if (MAP.kind === 'g') b.map = null; else b.remove(); }); MAP.br = [];
+  SUC.forEach(s => { const g = SUC_GEO[s.id]; if (!g) return;
+    MAP.br.push(MAP.kind === 'g' ? new MAP.mk({map:MAP.map, position:{lat:g[0], lng:g[1]}, content:brEl(s), title:'This Way ' + s.n})
+                                 : L.marker(g, {icon:L.divIcon({className:'', html:brEl(s).outerHTML, iconSize:null}), keyboard:false, interactive:false}).addTo(MAP.map)); });
+}
+function mapPin(pan){
+  if (!MAP.map || F.lat == null) return;
+  const p = [F.lat, F.lng];
+  if (MAP.kind === 'g'){
+    if (!MAP.pin){ MAP.pin = new MAP.mk({map:MAP.map, position:{lat:p[0], lng:p[1]}, content:pinEl(), gmpDraggable:true, title:'Tu entrega'}); MAP.pin.addListener('dragend', () => { const q = MAP.pin.position; setPin(typeof q.lat === 'function' ? q.lat() : q.lat, typeof q.lng === 'function' ? q.lng() : q.lng, 'drag'); }); }
+    else MAP.pin.position = {lat:p[0], lng:p[1]};
+    if (pan){ MAP.map.panTo({lat:p[0], lng:p[1]}); if (MAP.map.getZoom() < 15) MAP.map.setZoom(16); }
+  } else {
+    if (!MAP.pin){ MAP.pin = L.marker(p, {draggable:true, autoPan:true, icon:L.divIcon({className:'', html:pinEl().outerHTML, iconSize:[34,36], iconAnchor:[17,35]})}).addTo(MAP.map); MAP.pin.on('dragend', () => { const q = MAP.pin.getLatLng(); setPin(q.lat, q.lng, 'drag'); }); }
+    else MAP.pin.setLatLng(p);
+    if (pan) MAP.map.setView(p, Math.max(MAP.map.getZoom(), 16));
+  }
+  const h = $('#envMapH'); if (h) h.hidden = false;
+}
+
+/* ---------- buscador de direcciones ---------- */
+let adrRes = [], adrTok = null, adrTm = null, adrSeq = 0;
+const shortAdr = s => s.replace(/,\s*(Cajeme|Sonora|México|Mexico|Son\.|\d{5})(?=,|$)/g, '').replace(/\s+,/g, ',').trim();
+async function searchAddr(q){
+  q = q.trim(); if (q.length < 3) return [];
+  if (useG()){
+    try{
+      await gmLoad();
+      const {AutocompleteSessionToken, AutocompleteSuggestion} = await google.maps.importLibrary('places');
+      adrTok = adrTok || new AutocompleteSessionToken();
+      const {suggestions} = await AutocompleteSuggestion.fetchAutocompleteSuggestions({input:q, sessionToken:adrTok, language:'es-MX', region:'mx', includedRegionCodes:['mx'], locationRestriction:BBOX});
+      return suggestions.filter(s => s.placePrediction).slice(0, 5).map(s => { const p = s.placePrediction; return {label: p.mainText ? p.mainText.toString() : p.text.toString(), sub: p.secondaryText ? shortAdr(p.secondaryText.toString()) : '', pred:p}; });
+    }catch(e){ MAP.gFail = true; }
+  }
+  const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=mx&bounded=1&accept-language=es&viewbox=${BBOX.west},${BBOX.north},${BBOX.east},${BBOX.south}&q=${encodeURIComponent(q + ', Ciudad Obregón')}`);
+  const j = await r.json();
+  return j.map(x => { const parts = shortAdr(x.display_name).split(','); return {label: parts[0].trim(), sub: parts.slice(1).join(',').trim(), lat:+x.lat, lng:+x.lon}; });
+}
+async function pickAddr(i){
+  const r = adrRes[i]; if (!r) return;
+  let lat = r.lat, lng = r.lng, label = r.label + (r.sub ? ', ' + r.sub : '');
+  if (r.pred){ try{ const pl = r.pred.toPlace(); await pl.fetchFields({fields:['location', 'formattedAddress']}); lat = pl.location.lat(); lng = pl.location.lng(); label = shortAdr(pl.formattedAddress || label); }catch(e){ toast('No pudimos abrir esa dirección'); return; } adrTok = null; }
+  F.dir = label; F.dirAuto = true; const inp = $('#f-dir'); if (inp) inp.value = label;
+  adrClose(); sfx.pop(); setPin(lat, lng, 'search');
+  toast('Revisa el pin del mapa y muévelo a tu puerta si hace falta');
+}
+async function reverseAddr(lat, lng){
+  let label = '';
+  try{
+    if (useG()){ const {Geocoder} = await google.maps.importLibrary('geocoding'); const {results} = await new Geocoder().geocode({location:{lat, lng}}); label = results && results[0] ? shortAdr(results[0].formatted_address) : ''; }
+    else { const j = await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=es&lat=${lat}&lon=${lng}`)).json(); const a = j.address || {}; label = [[a.road, a.house_number].filter(Boolean).join(' '), a.neighbourhood || a.suburb || a.quarter, a.city || a.town].filter(Boolean).join(', '); }
+  }catch(e){}
+  if (!label) return;
+  F.dir = label; F.dirAuto = true; saveF(); const inp = $('#f-dir'); if (inp && document.activeElement !== inp) inp.value = label;
+  const er = $('#e-dir'); if (er) er.textContent = '';
+}
+function adrClose(){ const l = $('#adrL'); if (l){ l.hidden = true; l.innerHTML = ''; } const i = $('#f-dir'); if (i) i.setAttribute('aria-expanded', 'false'); }
+async function adrRun(){
+  const inp = $('#f-dir'), l = $('#adrL'); if (!inp || !l) return;
+  const q = inp.value, seq = ++adrSeq;
+  l.hidden = false; inp.setAttribute('aria-expanded', 'true');
+  if (q.trim().length < 3){ l.innerHTML = '<li class="adrm">Escribe calle y número, o la colonia.</li>'; return; }
+  l.innerHTML = '<li class="adrm">Buscando…</li>';
+  let res = [];
+  try{ res = await searchAddr(q); }catch(e){ res = null; }
+  if (seq !== adrSeq) return;
+  adrRes = res || [];
+  l.innerHTML = res === null ? '<li class="adrm">No se pudo buscar. Usa tu ubicación o toca el mapa.</li>'
+    : !res.length ? '<li class="adrm">No la encontramos. Prueba solo con la calle o la colonia, o toca el mapa donde vives.</li>'
+    : res.map((r, i) => `<li role="option"><button type="button" data-adr="${i}">${PIN}<span><b>${esc(r.label)}</b>${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</span></button></li>`).join('') + (useG() ? '<li class="adrg lab">Resultados de Google Maps</li>' : '');
+}
+document.addEventListener('input', e => {
+  if (e.target.id !== 'f-dir') return;
+  F.dirAuto = false;
+  if (useG()){ clearTimeout(adrTm); adrTm = setTimeout(adrRun, 280); }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.id !== 'f-dir') return;
+  if (e.key === 'Enter'){ e.preventDefault(); adrRun(); }
+  if (e.key === 'ArrowDown'){ const b = $('#adrL button'); if (b){ e.preventDefault(); b.focus(); } }
+  if (e.key === 'Escape') adrClose();
+});
+document.addEventListener('click', e => { if (!e.target.closest('.adr')) adrClose(); });
+
+/* ---------- ubicación del celular ---------- */
+function askGeo(){
+  if (!navigator.geolocation){ toast('Tu navegador no comparte la ubicación. Busca tu dirección.'); return; }
+  const b = $('[data-act="geo"]'), reset = () => { if (b){ b.disabled = false; b.innerHTML = PIN + ' Usar mi ubicación actual'; } };
+  if (b){ b.disabled = true; b.innerHTML = PIN + ' Buscando tu ubicación…'; }
+  navigator.geolocation.getCurrentPosition(p => { reset(); sfx.chime(); if (!F.dir.trim()) F.dirAuto = true; setPin(p.coords.latitude, p.coords.longitude, 'gps'); },
+    () => { reset(); F.geoErr = true; toast('No pudimos ver tu ubicación. Busca tu dirección o toca el mapa.'); }, {enableHighAccuracy:true, timeout:12000, maximumAge:120000});
 }
 function envAction(t){
   const ds = t.dataset;
   if (ds.act === 'geo'){ askGeo(); return true; }
-  if (ds.act === 'geoclr'){ F.lat = null; F.lng = null; F.zona = null; F.geoErr = false; saveF(); paintEnv(); paintTotFoot(); return true; }
-  if (ds.zona != null){ F.zona = Number(ds.zona); saveF(); sfx.pop(); paintEnv(); paintTotFoot(); return true; }
-  if (ds.sopt2){ setSuc(ds.sopt2); return true; }
+  if (ds.act === 'adrq'){ adrRun(); return true; }
+  if (ds.adr != null){ pickAddr(Number(ds.adr)); return true; }
+  if (ds.sopt2){ F.sucFix = true; setSuc(ds.sopt2); return true; }
   if (t.id === 'cfgOpen'){ $('#am').classList.add('on'); document.body.classList.add('amon'); cfgView(); return true; }
   return false;
 }
+
+/* ---------- modo dueño: envío y tiempos ---------- */
 function cfgView(){
   const T = CFG.tarifas;
   $('#amB').innerHTML = `<div class="amh"><span class="sl"><img src="${LOGO}" alt=""></span><h3 id="amT">Envío y <em>tiempos</em></h3><p>Modo dueño: así calcula la página el tiempo y el costo. Se guarda en este dispositivo.</p></div>
@@ -1872,10 +2040,10 @@ function cfgView(){
       <div class="cfgg"><label class="fld"><span class="lab">Minutos de cocina</span><input type="number" inputmode="numeric" min="5" max="120" id="c-base" value="${CFG.base}"></label>
       <label class="fld"><span class="lab">Extra por pieza</span><input type="number" inputmode="numeric" min="0" max="20" id="c-pp" value="${CFG.porPieza}"></label>
       <label class="fld"><span class="lab">Margen de colchón</span><input type="number" inputmode="numeric" min="0" max="60" id="c-mg" value="${CFG.margen}"></label>
-      <label class="fld"><span class="lab">Minutos de camino por km</span><input type="number" inputmode="numeric" min="1" max="15" id="c-km" value="${CFG.kmMin}"></label></div>
+      <label class="fld"><span class="lab">Minutos por km</span><input type="number" inputmode="numeric" min="1" max="15" id="c-km" value="${CFG.kmMin}"></label></div>
       <span class="lab mut" style="display:block;margin:6px 0 8px">Tarifas de envío</span>
       ${T.map(([k, p], i) => `<div class="cfgt"><label>Hasta <input type="number" inputmode="decimal" min="1" max="40" step=".5" id="c-k${i}" value="${k}"> km</label><label>$ <input type="number" inputmode="numeric" min="0" max="500" id="c-p${i}" value="${p}"></label></div>`).join('')}
-      <p class="mut" style="font-size:13px;margin:8px 0 14px">Más lejos de ${T[T.length - 1][0]} km la página no ofrece envío. Los valores de ejemplo se cambian aquí.</p>
+      <p class="mut" style="font-size:13px;margin:8px 0 14px">Más lejos de ${T[T.length - 1][0]} km la página no ofrece envío.</p>
       <div class="two"><button class="btn line" type="button" data-cfg="reset">Restablecer</button><button class="btn dark" type="submit">Guardar</button></div>
     </form>`;
 }
@@ -1884,7 +2052,7 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   const n = (id, d) => { const v = Number($('#' + id).value); return isFinite(v) && v >= 0 ? v : d; };
   CFG = {base:n('c-base', 20), porPieza:n('c-pp', 3), margen:n('c-mg', 10), kmMin:Math.max(1, n('c-km', 4)), tarifas: CFG.tarifas.map(([k, p], i) => [n('c-k' + i, k), Math.round(n('c-p' + i, p))]).sort((a, b) => a[0] - b[0])};
-  store.set('tw3-cfg', CFG); closeAcct(); toast('Envío y tiempos guardados'); paintEnv(); if (step === 'datos') paintTotFoot();
+  store.set('tw3-cfg', CFG); closeAcct(); toast('Envío y tiempos guardados'); if (step === 'datos'){ paintEnv(); paintTotFoot(); }
 });
 document.addEventListener('click', e => { const b = e.target.closest('[data-cfg="reset"]'); if (!b) return; CFG = Object.assign({}, CFG0); try{ localStorage.removeItem('tw3-cfg'); }catch(err){} cfgView(); toast('Valores de ejemplo restablecidos'); });
 
@@ -1993,7 +2161,7 @@ function msg(){
   L.push(F.modo === 'domicilio' ? `A domicilio: ${F.dir.trim()}${F.ref.trim() ? ' (' + F.ref.trim() + ')' : ''}` : 'Pasa a recoger a la sucursal');
   L.push('');
   lines().forEach(l => { const d = lineDesc(l), pr = full(l) > unit(l) ? ' [promo $89]' : ''; L.push(`${l.q} x ${byId[l.id].n}${d ? ' (' + d + ')' : ''}${pr} — ${money(unit(l)*l.q)}`); if (l.n) L.push(`   Nota: ${l.n}`); });
-  if (F.modo === 'domicilio'){ const km = kmTo(F.suc); L.push(`Envío: ${money(envio())}${km != null ? ` (aprox. ${km.toFixed(1)} km)` : (F.zona != null ? ' (distancia que eligió el cliente)' : '')}`); if (F.lat != null) L.push(`Ubicación: https://maps.google.com/?q=${F.lat},${F.lng}`); }
+  if (F.modo === 'domicilio'){ const km = kmTo(F.suc); L.push(`Envío: ${money(envio())}${km != null ? ` (aprox. ${km.toFixed(1)} km)` : ''}`); if (F.lat != null) L.push(`Ubicación: https://maps.google.com/?q=${F.lat},${F.lng}`); }
   L.push('', `Total: ${money(grand())}`);
   { const [a, b] = eta(); L.push(`Tiempo que vio el cliente: ${F.modo === 'domicilio' ? 'llega' : 'listo'} en ${a}–${b} min (${hhmm(a)} a ${hhmm(b)})`); }
   if (pc) L.push(`Promo $89 L–J aplicada en ${pc} ${pc === 1 ? 'rollo' : 'rollos'}`);
@@ -2049,8 +2217,9 @@ function render(){
       <div class="fld"><span class="lab" id="l-modo">Entrega</span><div class="seg" role="radiogroup" aria-labelledby="l-modo"><button type="button" class="opt" role="radio" aria-checked="${F.modo==='recoger'}" data-modo="recoger">Paso a recoger<small>Sin costo</small></button><button type="button" class="opt" role="radio" aria-checked="${F.modo==='domicilio'}" data-modo="domicilio">A domicilio<small>Envío según la distancia</small></button></div></div>
       <div id="etaBox"></div>
       <div id="dirBox"${F.modo==='domicilio' ? '' : ' hidden'}>
-        <div id="envBox"></div>
-        <div class="fld"><label class="lab" for="f-dir">Dirección de entrega</label><input id="f-dir" name="dir" autocomplete="street-address" value="${esc(F.dir)}" placeholder="Calle, número y colonia"><span class="err" id="e-dir"></span></div>
+        <div class="fld adr"><label class="lab" for="f-dir">Dirección de entrega</label><div class="adrw"><input id="f-dir" name="dir" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="adrL" aria-expanded="false" value="${esc(F.dir)}" placeholder="Calle, número y colonia"><button class="adrb" type="button" data-act="adrq" aria-label="Buscar dirección">${LUPA}</button></div><ul class="adrl" id="adrL" role="listbox" hidden></ul><span class="err" id="e-dir"></span><button class="lnk geo" type="button" data-act="geo">${PIN} Usar mi ubicación actual</button></div>
+        <div class="mapw"><div id="envMap" class="envmap" role="application" aria-label="Mapa de entrega: toca o arrastra el pin hasta tu puerta"></div><span class="maph lab">Toca el mapa o arrastra el pin hasta tu puerta</span></div>
+        <div id="envFee"></div><span class="err" id="e-env"></span>
         <div class="fld"><label class="lab" for="f-ref">Referencia (opcional)</label><input id="f-ref" name="ref" value="${esc(F.ref)}" placeholder="Casa blanca con portón negro"></div>
       </div>
       <div class="fld"><label class="lab" for="f-notas">Notas para la cocina (opcional)</label><textarea id="f-notas" name="notas" rows="2" placeholder="Salsas aparte, sin cebolla">${esc(F.notas)}</textarea></div>
@@ -2090,7 +2259,7 @@ function valid(){
   set('nombre', F.nombre.trim().length < 2 ? 'Escribe tu nombre.' : '');
   set('tel', F.tel.replace(/\D/g,'').length !== 10 ? 'Escribe un teléfono de 10 dígitos.' : '');
   set('dir', F.modo === 'domicilio' && F.dir.trim().length < 6 ? 'Escribe la dirección de entrega.' : '');
-  if (F.modo === 'domicilio'){ const fe = feeFor(kmTo(F.suc)); set('env', fe == null && F.zona == null ? 'Calcula tu envío: usa tu ubicación o elige la distancia.' : (fe === -1 ? 'Esa sucursal no llega hasta tu ubicación.' : '')); }
+  if (F.modo === 'domicilio'){ const fe = feeFor(kmTo(F.suc)); set('env', fe == null ? 'Pon tu dirección en el mapa para calcular el envío.' : (fe === -1 ? 'Esa sucursal no llega hasta tu ubicación.' : '')); }
   if (!ok){ const e = document.querySelector('#fm .err:not(:empty)'); const inp = e && e.parentNode.querySelector('input'); if (inp) inp.focus(); else if (e) e.scrollIntoView({block:'center', behavior: RM ? 'auto' : 'smooth'}); }
   return ok;
 }
@@ -2139,7 +2308,7 @@ function handle(t, e){
   if (ds.mod && cur){ const m = ds.mod, x = cur.x || (cur.x = []), i = x.indexOf(m); if (i < 0) x.push(m); else x.splice(i, 1); t.setAttribute('aria-pressed', String(i < 0)); sfx.pop(); return; }
   if (ds.pick){ const [gi, ci] = ds.pick.split(',').map(Number); cur.s[gi] = ci; t.parentNode.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-checked', String(x === t))); itemFoot(); return; }
   if (ds.iq){ cur.q = Math.max(1, Math.min(30, cur.q + Number(ds.iq))); $('#iq').textContent = cur.q; itemFoot(); return; }
-  if (ds.sopt){ F.suc = ds.sopt; saveF(); t.parentNode.querySelectorAll('[data-sopt]').forEach(x => x.setAttribute('aria-checked', String(x === t))); const pn = $('#pnote'); if (pn) pn.innerHTML = promoNote(); paintEnv(); paintTotFoot(); paintPrices(); upd(); return; }
+  if (ds.sopt){ F.suc = ds.sopt; saveF(); t.parentNode.querySelectorAll('[data-sopt]').forEach(x => x.setAttribute('aria-checked', String(x === t))); const pn = $('#pnote'); if (pn) pn.innerHTML = promoNote(); if (F.lat != null) F.sucFix = true; paintEnv(); paintTotFoot(); paintPrices(); upd(); return; }
   if (ds.modo){ F.modo = ds.modo; saveF(); t.parentNode.querySelectorAll('[data-modo]').forEach(x => x.setAttribute('aria-checked', String(x === t))); const db = $('#dirBox'); if (db) db.hidden = F.modo !== 'domicilio'; paintEnv(); paintTotFoot(); return; }
   if (ds.suc){ F.suc = ds.suc; saveF(); paintPrices(); upd(); toast('Tu pedido se mandará a This Way ' + sucObj().n); document.getElementById('barra').scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); return; }
   const a = ds.act;
