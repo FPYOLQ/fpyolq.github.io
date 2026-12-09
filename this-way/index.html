@@ -944,9 +944,9 @@ body.sheet .toast{bottom:auto;top:18px}
   <div class="shb" id="shb"></div>
   <div class="shf" id="shf"></div>
 </aside>
-<div class="ownbar lab" id="ownbar"><span>Modo dueño (demo): cambia precios o marca agotados. Solo se guarda en este dispositivo.</span><label><input type="checkbox" id="promoOn"> Promo $89 activa</label><button class="btn lt" id="ownOff" type="button" style="min-height:36px">Listo</button></div>
+<div class="ownbar lab" id="ownbar"><span>Modo dueño (demo): cambia precios o marca agotados. Solo se guarda en este dispositivo.</span><label><input type="checkbox" id="promoOn"> Promo $89 activa</label><button class="btn lt" type="button" id="cfgOpen">Envío y tiempos</button><button class="btn lt" id="ownOff" type="button" style="min-height:36px">Listo</button></div>
 <style>
-.am{position:fixed;inset:0;z-index:66;display:none;align-items:flex-end;justify-content:center;background:rgba(20,17,16,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.am{position:fixed;inset:0;z-index:75;display:none;align-items:flex-end;justify-content:center;background:rgba(20,17,16,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .am.on{display:flex}
 .amc{position:relative;width:min(100%,460px);max-height:92vh;max-height:92dvh;overflow:auto;background:var(--paper);border-radius:26px 26px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom,0px));animation:amUp .45s cubic-bezier(.2,.9,.2,1);overscroll-behavior:contain}
 @keyframes amUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
@@ -1028,6 +1028,29 @@ body.sheet .toast{bottom:auto;top:18px}
 .mods{display:flex;flex-wrap:wrap;gap:8px}
 .mods .chip{height:38px}
 .scr .ldi img{width:100%;height:100%;object-fit:cover}
+</style>
+<style>
+.etac{display:grid;gap:2px;border-left:2px solid var(--or);background:var(--white);padding:12px 14px;margin:-6px 0 18px}
+.etac .lab{color:var(--mut)}
+.etac b{font:400 30px/1 'Instrument Serif',serif}
+.etac span:last-child{font-size:13px;color:var(--ink2)}
+.envc{border:1px solid var(--hl);border-radius:14px;background:var(--white);padding:14px;margin:0 0 8px;display:grid;gap:8px}
+.envc .lab{display:flex;align-items:center;gap:6px;color:var(--mut)}
+.envc .lab svg,.envc .btn svg{width:15px;height:15px}
+.envc.bad{border-color:#E8B4AE;background:#FFF5F3}
+.envc .lnk{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:13.5px;justify-self:start}
+.envr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.envr b{display:block;font:400 30px/1 'Instrument Serif',serif}
+.envr small{color:var(--mut);font-size:12.5px}
+#envBox{margin-bottom:18px}
+#envBox .err{display:block;margin-top:4px}
+.cfgg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.cfgg .fld{margin-bottom:12px}
+.cfgg .fld .lab{color:var(--mut);font-size:10.5px}
+.cfgt{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--hl);font-size:14px}
+.cfgt label{display:flex;align-items:center;gap:6px}
+.cfgt input{width:78px;font:15px Archivo,sans-serif;padding:9px 10px;border:1px solid var(--hl);border-radius:8px;background:var(--white)}
+.cfgg input{font:16px Archivo,sans-serif;padding:11px 12px;border:1px solid var(--hl);border-radius:10px;background:var(--white);width:100%}
 </style>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1149,7 +1172,7 @@ MENU.forEach(it => { const o = OWN[it.id]; if (o){ if (typeof o.p === 'number' &
 let promoOn = store.get('tw3-promo', true);
 let cart = store.get('tw3-cart', {});
 Object.keys(cart).forEach(k => { const l = cart[k]; if (!l || !byId[l.id] || byId[l.id].out || !(l.q > 0)) delete cart[k]; });
-const F0 = {nombre:'', tel:'', suc:'centro', modo:'recoger', dir:'', ref:'', notas:'', promo:false};
+const F0 = {nombre:'', tel:'', suc:'centro', modo:'recoger', dir:'', ref:'', notas:'', promo:false, lat:null, lng:null, zona:null, geoErr:false};
 let F = Object.assign({}, F0, store.get('tw3-datos', {}));
 if (!SUC.some(s => s.id === F.suc)) F.suc = 'centro';
 let step = 'cart', folio = '', paidWith = '', cur = null;
@@ -1765,6 +1788,106 @@ if ('IntersectionObserver' in window && !RM){
 }
 paintUser();
 
+/* ================= Envío y tiempos ================= */
+// Ubicación de cada sucursal (de Google Maps) para calcular la distancia al cliente.
+const SUC_GEO = {centro:[27.48464,-109.93254], sendero:[27.46732,-109.91339], norte:[27.51433,-109.93088]};
+// Valores de ejemplo: This Way los cambia en Modo dueño > Envío y tiempos.
+// base: minutos de cocina · porPieza: minutos extra por cada pieza después de 2 · margen: minutos de colchón · kmMin: minutos de camino por km
+// tarifas: [hasta km, costo]
+const CFG0 = {base:20, porPieza:3, margen:10, kmMin:4, tarifas:[[3,30],[6,45],[10,60]]};
+let CFG = Object.assign({}, CFG0, store.get('tw3-cfg', {}));
+const round5 = n => Math.ceil(n / 5) * 5;
+function kmFrom(g){ if (!g || F.lat == null) return null; const R = 6371, r = x => x * Math.PI / 180, dA = r(F.lat - g[0]), dO = r(F.lng - g[1]); const a = Math.sin(dA/2)**2 + Math.cos(r(g[0])) * Math.cos(r(F.lat)) * Math.sin(dO/2)**2; return 2 * R * Math.asin(Math.sqrt(a)) * 1.3; } // ×1.3: por calles, no en línea recta
+const kmTo = id => kmFrom(SUC_GEO[id]);
+function feeFor(km){ if (km == null) return null; for (const [k, p] of CFG.tarifas) if (km <= k) return p; return -1; }
+const zoneFee = () => F.zona != null && CFG.tarifas[F.zona] ? CFG.tarifas[F.zona][1] : null;
+function envio(){ if (F.modo !== 'domicilio') return 0; const f = feeFor(kmTo(F.suc)); if (f != null) return f > 0 ? f : 0; return zoneFee() || 0; }
+const grand = () => total() + envio();
+function etaFor(modo){
+  const prep = CFG.base + Math.max(0, count() - 2) * CFG.porPieza;
+  if (modo !== 'domicilio') return [round5(prep), round5(prep + CFG.margen)];
+  const k = kmTo(F.suc), km = k != null ? k : (F.zona != null && CFG.tarifas[F.zona] ? CFG.tarifas[F.zona][0] : CFG.tarifas[1] ? CFG.tarifas[1][0] : 5);
+  const ride = Math.max(8, km * CFG.kmMin);
+  return [round5(prep + ride), round5(prep + ride + CFG.margen + 5)];
+}
+const eta = () => etaFor(F.modo);
+const hhmm = m => { const d = new Date(Date.now() + m * 60000), h = d.getHours(); return `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'a. m.' : 'p. m.'}`; };
+const etaTxt = () => { const [a, b] = eta(); return `${a}–${b} min, entre ${hhmm(a)} y ${hhmm(b)}`; };
+function nearest(){ let best = null; Object.keys(SUC_GEO).forEach(id => { const k = kmTo(id); if (k != null && (!best || k < best.k)) best = {id, k}; }); return best; }
+const PIN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8z"/><circle cx="8" cy="6.5" r="1.6"/></svg>';
+function paintEta(){
+  const el = $('#etaBox'); if (!el) return;
+  const [a, b] = eta();
+  el.innerHTML = `<div class="etac"><span class="lab">${F.modo === 'domicilio' ? 'Llegaría en' : 'Listo para recoger en'}</span><b>${a}–${b} min</b><span>Entre ${hhmm(a)} y ${hhmm(b)}, calculado con margen. La sucursal te confirma por WhatsApp.</span></div>`;
+  const r = $('[data-modo="recoger"] small'), d = $('[data-modo="domicilio"] small'), er = etaFor('recoger'), ed = etaFor('domicilio');
+  if (r) r.textContent = `Sin costo · ${er[0]}–${er[1]} min`;
+  if (d) d.textContent = `Envío desde ${money(CFG.tarifas[0][1])} · ${ed[0]}–${ed[1]} min`;
+}
+function paintEnv(){
+  paintEta();
+  const el = $('#envBox'); if (!el) return;
+  if (F.modo !== 'domicilio'){ el.innerHTML = ''; return; }
+  const s = sucObj(), km = kmTo(F.suc);
+  if (km != null){
+    const fee = feeFor(km), nb = nearest(), better = nb && nb.id !== F.suc && feeFor(nb.k) > 0 && nb.k < km - .4 ? SUC.find(x => x.id === nb.id) : null;
+    el.innerHTML = fee === -1
+      ? `<div class="envc bad"><span class="lab">${PIN} Tu ubicación</span><p>Estás a unos <b>${km.toFixed(1)} km</b> de This Way ${esc(s.n)}: queda fuera de la zona de entrega (hasta ${CFG.tarifas[CFG.tarifas.length - 1][0]} km).</p>${better ? `<button class="btn dark" type="button" data-sopt2="${better.id}">Mandarlo a ${esc(better.n)} (${nb.k.toFixed(1)} km)</button>` : '<p class="mut">Puedes pasar a recoger o elegir otra sucursal.</p>'}<button class="lnk" type="button" data-act="geoclr">Cambiar ubicación</button></div><span class="err" id="e-env"></span>`
+      : `<div class="envc"><span class="lab">${PIN} Envío a tu ubicación</span><div class="envr"><div><b>${money(fee)}</b><small>Envío</small></div><div><b>${km.toFixed(1)} km</b><small>De This Way ${esc(s.n)}</small></div></div>${better ? `<p class="mut" style="font-size:13.5px">La sucursal más cercana es ${esc(better.n)} (${nb.k.toFixed(1)} km). <button class="lnk" type="button" data-sopt2="${better.id}">Cambiar a ${esc(better.n)}</button></p>` : ''}<button class="lnk" type="button" data-act="geoclr">Cambiar ubicación</button></div><span class="err" id="e-env"></span>`;
+    return;
+  }
+  el.innerHTML = `<div class="envc"><span class="lab">${PIN} Costo de envío</span>
+    <button class="btn dark full" type="button" data-act="geo">${PIN} Usar mi ubicación para calcularlo</button>
+    ${F.geoErr ? '<p class="err" style="margin-top:8px">No pudimos ver tu ubicación. Revisa el permiso del navegador o elige la distancia:</p>' : '<p class="mut" style="font-size:13.5px;margin:10px 0 8px">O elige qué tan lejos estás de la sucursal:</p>'}
+    <div class="seg c3" role="radiogroup" aria-label="Distancia">${CFG.tarifas.map(([k, p], i) => `<button type="button" class="opt" role="radio" aria-checked="${F.zona === i}" data-zona="${i}">${money(p)}<small>${i === 0 ? 'Hasta' : (CFG.tarifas[i - 1][0] + ' a')} ${k} km</small></button>`).join('')}</div>
+    ${F.zona != null ? '<p class="mut" style="font-size:13px;margin-top:8px">La sucursal confirma el costo por WhatsApp.</p>' : ''}</div><span class="err" id="e-env"></span>`;
+}
+function askGeo(){
+  if (!navigator.geolocation){ F.geoErr = true; paintEnv(); return; }
+  const el = $('#envBox .btn'); if (el){ el.disabled = true; el.innerHTML = 'Buscando tu ubicación…'; }
+  navigator.geolocation.getCurrentPosition(p => {
+    F.lat = +p.coords.latitude.toFixed(5); F.lng = +p.coords.longitude.toFixed(5); F.geoErr = false; F.zona = null;
+    if (feeFor(kmTo(F.suc)) === -1){ const nb = nearest(); if (nb && feeFor(nb.k) > 0){ F.suc = nb.id; toast('Te lo manda This Way ' + sucObj().n + ', la más cercana'); $$('[data-sopt]').forEach(x => x.setAttribute('aria-checked', String(x.dataset.sopt === F.suc))); const pn = $('#pnote'); if (pn) pn.innerHTML = promoNote(); paintPrices(); upd(); } }
+    saveF(); sfx.chime(); paintEnv(); paintTotFoot();
+  }, () => { F.geoErr = true; saveF(); paintEnv(); }, {enableHighAccuracy:true, timeout:12000, maximumAge:300000});
+}
+function setSuc(id){
+  F.suc = id; saveF();
+  $$('[data-sopt]').forEach(x => x.setAttribute('aria-checked', String(x.dataset.sopt === id)));
+  const pn = $('#pnote'); if (pn) pn.innerHTML = promoNote();
+  paintPrices(); upd(); paintEnv(); paintTotFoot(); toast('Tu pedido se mandará a This Way ' + sucObj().n);
+}
+function envAction(t){
+  const ds = t.dataset;
+  if (ds.act === 'geo'){ askGeo(); return true; }
+  if (ds.act === 'geoclr'){ F.lat = null; F.lng = null; F.zona = null; F.geoErr = false; saveF(); paintEnv(); paintTotFoot(); return true; }
+  if (ds.zona != null){ F.zona = Number(ds.zona); saveF(); sfx.pop(); paintEnv(); paintTotFoot(); return true; }
+  if (ds.sopt2){ setSuc(ds.sopt2); return true; }
+  if (t.id === 'cfgOpen'){ $('#am').classList.add('on'); document.body.classList.add('amon'); cfgView(); return true; }
+  return false;
+}
+function cfgView(){
+  const T = CFG.tarifas;
+  $('#amB').innerHTML = `<div class="amh"><span class="sl"><img src="${LOGO}" alt=""></span><h3 id="amT">Envío y <em>tiempos</em></h3><p>Modo dueño: así calcula la página el tiempo y el costo. Se guarda en este dispositivo.</p></div>
+    <form id="cfgF" novalidate>
+      <div class="cfgg"><label class="fld"><span class="lab">Minutos de cocina</span><input type="number" inputmode="numeric" min="5" max="120" id="c-base" value="${CFG.base}"></label>
+      <label class="fld"><span class="lab">Extra por pieza</span><input type="number" inputmode="numeric" min="0" max="20" id="c-pp" value="${CFG.porPieza}"></label>
+      <label class="fld"><span class="lab">Margen de colchón</span><input type="number" inputmode="numeric" min="0" max="60" id="c-mg" value="${CFG.margen}"></label>
+      <label class="fld"><span class="lab">Minutos de camino por km</span><input type="number" inputmode="numeric" min="1" max="15" id="c-km" value="${CFG.kmMin}"></label></div>
+      <span class="lab mut" style="display:block;margin:6px 0 8px">Tarifas de envío</span>
+      ${T.map(([k, p], i) => `<div class="cfgt"><label>Hasta <input type="number" inputmode="decimal" min="1" max="40" step=".5" id="c-k${i}" value="${k}"> km</label><label>$ <input type="number" inputmode="numeric" min="0" max="500" id="c-p${i}" value="${p}"></label></div>`).join('')}
+      <p class="mut" style="font-size:13px;margin:8px 0 14px">Más lejos de ${T[T.length - 1][0]} km la página no ofrece envío. Los valores de ejemplo se cambian aquí.</p>
+      <div class="two"><button class="btn line" type="button" data-cfg="reset">Restablecer</button><button class="btn dark" type="submit">Guardar</button></div>
+    </form>`;
+}
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'cfgF') return;
+  e.preventDefault();
+  const n = (id, d) => { const v = Number($('#' + id).value); return isFinite(v) && v >= 0 ? v : d; };
+  CFG = {base:n('c-base', 20), porPieza:n('c-pp', 3), margen:n('c-mg', 10), kmMin:Math.max(1, n('c-km', 4)), tarifas: CFG.tarifas.map(([k, p], i) => [n('c-k' + i, k), Math.round(n('c-p' + i, p))]).sort((a, b) => a[0] - b[0])};
+  store.set('tw3-cfg', CFG); closeAcct(); toast('Envío y tiempos guardados'); paintEnv(); if (step === 'datos') paintTotFoot();
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-cfg="reset"]'); if (!b) return; CFG = Object.assign({}, CFG0); try{ localStorage.removeItem('tw3-cfg'); }catch(err){} cfgView(); toast('Valores de ejemplo restablecidos'); });
+
 /* ================= Casa ================= */
 { const it = byName('This Way Chicken'); $('#cbuy').innerHTML = `<span class="pr" data-pr="${it.id}">${priceHTML(it)}</span><button class="btn dark" type="button" data-inc="${it.id}">Agregar al pedido ${ARR}</button>`;
   $('#mini').innerHTML = ['Everest','Steak Mongolia','Teriyaki de 1 ingrediente','Consomé Thai'].map(byName).map(x => `<div class="mrow"><b data-open="${x.id}">${esc(x.n)}</b><span class="pr" data-pr="${x.id}">${priceHTML(x)}</span><span data-a="${x.id}">${act(x)}</span></div>`).join(''); }
@@ -1870,7 +1993,9 @@ function msg(){
   L.push(F.modo === 'domicilio' ? `A domicilio: ${F.dir.trim()}${F.ref.trim() ? ' (' + F.ref.trim() + ')' : ''}` : 'Pasa a recoger a la sucursal');
   L.push('');
   lines().forEach(l => { const d = lineDesc(l), pr = full(l) > unit(l) ? ' [promo $89]' : ''; L.push(`${l.q} x ${byId[l.id].n}${d ? ' (' + d + ')' : ''}${pr} — ${money(unit(l)*l.q)}`); if (l.n) L.push(`   Nota: ${l.n}`); });
-  L.push('', `Total: ${money(total())}`);
+  if (F.modo === 'domicilio'){ const km = kmTo(F.suc); L.push(`Envío: ${money(envio())}${km != null ? ` (aprox. ${km.toFixed(1)} km)` : (F.zona != null ? ' (distancia que eligió el cliente)' : '')}`); if (F.lat != null) L.push(`Ubicación: https://maps.google.com/?q=${F.lat},${F.lng}`); }
+  L.push('', `Total: ${money(grand())}`);
+  { const [a, b] = eta(); L.push(`Tiempo que vio el cliente: ${F.modo === 'domicilio' ? 'llega' : 'listo'} en ${a}–${b} min (${hhmm(a)} a ${hhmm(b)})`); }
   if (pc) L.push(`Promo $89 L–J aplicada en ${pc} ${pc === 1 ? 'rollo' : 'rollos'}`);
   if (F.notas.trim()) L.push(`Notas: ${F.notas.trim()}`);
   if (F.promo) L.push('Acepta recibir promos por WhatsApp: sí');
@@ -1886,7 +2011,7 @@ function paintSteps(){
   const st = $('#steps'); st.hidden = !['cart','datos','pago'].includes(step);
   st.querySelectorAll('span').forEach(s => s.classList.toggle('on', s.dataset.s === step));
 }
-function paintTotFoot(){ $('#shf').innerHTML = `${saved() ? `<div class="save lab"><span>Ahorras con la promo</span><span>${money(saved())}</span></div>` : ''}<div class="tot"><span class="lab">Total · ${esc(sucObj().n)}</span><b>${money(total())}</b></div><button class="btn dark full" type="button" data-act="pagar">Ir a pagar ${ARR}</button>`; }
+function paintTotFoot(){ if (step !== 'datos') return; const ev = envio(); $('#shf').innerHTML = `${saved() ? `<div class="save lab"><span>Ahorras con la promo</span><span>${money(saved())}</span></div>` : ''}${F.modo === 'domicilio' ? `<div class="save lab" style="color:var(--ink)"><span>Envío</span><span>${ev ? money(ev) : 'Por calcular'}</span></div>` : ''}<div class="tot"><span class="lab">Total · ${esc(sucObj().n)}</span><b>${money(grand())}</b></div><button class="btn dark full" type="button" data-act="pagar">Ir a pagar ${ARR}</button>`; }
 function render(){
   const b = $('#shb'), f = $('#shf'), T = $('#shT');
   $('#back').hidden = !(step === 'datos' || step === 'pago');
@@ -1921,8 +2046,10 @@ function render(){
       <div class="fld"><label class="lab" for="f-tel">Teléfono con WhatsApp</label><input id="f-tel" name="tel" inputmode="tel" autocomplete="tel" value="${esc(F.tel)}" placeholder="644 123 4567"><span class="err" id="e-tel"></span></div>
       <div class="fld"><span class="lab" id="l-suc">Sucursal que prepara tu pedido</span><div class="seg c3" role="radiogroup" aria-labelledby="l-suc">${SUC.map(s => `<button type="button" class="opt" role="radio" aria-checked="${F.suc===s.id}" data-sopt="${s.id}">${esc(s.n)}<small>${esc(s.k)}</small></button>`).join('')}</div></div>
       <div id="pnote">${promoNote()}</div>
-      <div class="fld"><span class="lab" id="l-modo">Entrega</span><div class="seg" role="radiogroup" aria-labelledby="l-modo"><button type="button" class="opt" role="radio" aria-checked="${F.modo==='recoger'}" data-modo="recoger">Paso a recoger<small>Sin costo de envío</small></button><button type="button" class="opt" role="radio" aria-checked="${F.modo==='domicilio'}" data-modo="domicilio">A domicilio<small>La sucursal confirma el envío</small></button></div></div>
+      <div class="fld"><span class="lab" id="l-modo">Entrega</span><div class="seg" role="radiogroup" aria-labelledby="l-modo"><button type="button" class="opt" role="radio" aria-checked="${F.modo==='recoger'}" data-modo="recoger">Paso a recoger<small>Sin costo</small></button><button type="button" class="opt" role="radio" aria-checked="${F.modo==='domicilio'}" data-modo="domicilio">A domicilio<small>Envío según la distancia</small></button></div></div>
+      <div id="etaBox"></div>
       <div id="dirBox"${F.modo==='domicilio' ? '' : ' hidden'}>
+        <div id="envBox"></div>
         <div class="fld"><label class="lab" for="f-dir">Dirección de entrega</label><input id="f-dir" name="dir" autocomplete="street-address" value="${esc(F.dir)}" placeholder="Calle, número y colonia"><span class="err" id="e-dir"></span></div>
         <div class="fld"><label class="lab" for="f-ref">Referencia (opcional)</label><input id="f-ref" name="ref" value="${esc(F.ref)}" placeholder="Casa blanca con portón negro"></div>
       </div>
@@ -1930,10 +2057,10 @@ function render(){
       <label class="ck"><input type="checkbox" id="f-promo"${F.promo ? ' checked' : ''}><span>Quiero recibir promos y recordatorios de This Way por WhatsApp.<small>Opcional. Me doy de baja cuando quiera respondiendo BAJA.</small></span></label>
       <p class="mut" style="font-size:13px">Al pagar aceptas los <a class="lnk" style="font-weight:500" href="privacidad.html#terminos">Términos</a> y el <a class="lnk" style="font-weight:500" href="privacidad.html">Aviso de privacidad</a>.</p>
     </form>`;
-    paintTotFoot();
+    paintEnv(); paintTotFoot();
   } else if (step === 'pago'){
     T.textContent = 'Pago';
-    b.innerHTML = `<div class="paybox"><p class="lab mut">Total a pagar</p><p class="big2">${money(total())}</p><p class="lab mut">${count()} ${count()===1?'producto':'productos'} · ${esc(sucObj().n)} · ${F.modo==='domicilio' ? 'A domicilio' : 'Para recoger'}</p>${saved() ? `<p class="lab" style="color:var(--ok);margin-top:6px">Incluye promo $89 · ahorras ${money(saved())}</p>` : ''}</div>
+    b.innerHTML = `<div class="paybox"><p class="lab mut">Total a pagar</p><p class="big2">${money(grand())}</p><p class="lab mut">${count()} ${count()===1?'producto':'productos'} · ${esc(sucObj().n)} · ${F.modo==='domicilio' ? 'A domicilio · envío ' + money(envio()) : 'Para recoger'}</p><p class="lab mut" style="margin-top:6px">${F.modo==='domicilio' ? 'Llegaría' : 'Listo'} en ${eta()[0]}–${eta()[1]} min</p>${saved() ? `<p class="lab" style="color:var(--ok);margin-top:6px">Incluye promo $89 · ahorras ${money(saved())}</p>` : ''}</div>
       <p class="mut" style="font-size:14px">Apple Pay aparece en iPhone, iPad y Mac con Safari. En otros celulares puedes pagar con tarjeta.</p>
       ${DEMO ? '<div class="demo"><b>Simulación.</b> Aquí nadie paga nada. En la versión final el cobro lo hace Stripe y el dinero llega directo a la cuenta de This Way.</div>' : ''}<p class="err" id="payErr"></p>`;
     f.innerHTML = `<button class="apay" type="button" data-act="apple" aria-label="Pagar con Apple Pay">Pagar con Apple Pay</button><div class="payor lab">o</div><button class="btn dark full" type="button" data-act="card">Pagar con tarjeta</button>`;
@@ -1942,6 +2069,7 @@ function render(){
     const s = sucObj(), m = msg(), nm = F.nombre.trim().split(/\s+/)[0];
     b.innerHTML = `<div class="okh"><p class="serif">Gracias, <em>${esc(nm)}.</em></p><span class="lab">Folio ${esc(folio)} · ${DEMO ? 'Pago simulado' : 'Pagado'} con ${paidWith === 'Apple Pay' ? 'Apple Pay' : 'tarjeta'}</span></div>
       <p style="margin-top:14px">Falta un paso: manda tu pedido a This Way ${esc(s.n)} para que empiecen a prepararlo.</p>
+      <p class="info" style="margin-top:12px">${F.modo === 'domicilio' ? 'Llegaría' : 'Estaría listo para recoger'} en ${etaTxt()} (calculado con margen).</p>
       <ol class="trk" id="trk"></ol>
       <p class="bubl lab">Así le va a llegar a la sucursal</p><div class="bub" id="bub"></div>
       ${user ? `<p class="info" style="margin-top:18px">Guardamos este pedido en tu cuenta, ${esc(first())}. La próxima vez te lo ofrecemos de nuevo.</p>` : `<div class="mcard" style="margin-top:18px"><b style="font:400 26px/1 'Instrument Serif',serif">¿Te lo recordamos para la próxima?</b><p class="mut" style="font-size:14px;margin:6px 0 12px">Entra con Google o WhatsApp y repítelo en dos toques.</p><button class="btn dark" type="button" data-acct="open">Guardar mi pedido</button></div>`}`;
@@ -1962,7 +2090,8 @@ function valid(){
   set('nombre', F.nombre.trim().length < 2 ? 'Escribe tu nombre.' : '');
   set('tel', F.tel.replace(/\D/g,'').length !== 10 ? 'Escribe un teléfono de 10 dígitos.' : '');
   set('dir', F.modo === 'domicilio' && F.dir.trim().length < 6 ? 'Escribe la dirección de entrega.' : '');
-  if (!ok){ const e = document.querySelector('#fm .err:not(:empty)'); const inp = e && e.parentNode.querySelector('input'); if (inp) inp.focus(); }
+  if (F.modo === 'domicilio'){ const fe = feeFor(kmTo(F.suc)); set('env', fe == null && F.zona == null ? 'Calcula tu envío: usa tu ubicación o elige la distancia.' : (fe === -1 ? 'Esa sucursal no llega hasta tu ubicación.' : '')); }
+  if (!ok){ const e = document.querySelector('#fm .err:not(:empty)'); const inp = e && e.parentNode.querySelector('input'); if (inp) inp.focus(); else if (e) e.scrollIntoView({block:'center', behavior: RM ? 'auto' : 'smooth'}); }
   return ok;
 }
 const newFolio = () => 'TW-' + String(Math.floor(1000 + Math.random()*9000));
@@ -1976,7 +2105,7 @@ function pay(method){
     return;
   }
   store.set('tw3-pend', {cart, F, folio, paidWith});
-  fetch(PAY_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({folio, sucursal:F.suc, metodo:method, items: lines().map(l => ({id:l.id, opciones:l.s, cantidad:l.q})), regreso: location.origin + location.pathname})})
+  fetch(PAY_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({folio, sucursal:F.suc, metodo:method, modo:F.modo, envio:envio(), ubicacion: F.lat != null ? [F.lat, F.lng] : null, items: lines().map(l => ({id:l.id, opciones:l.s, cantidad:l.q})), regreso: location.origin + location.pathname})})
     .then(r => r.json()).then(d => { if (d && d.url) location.href = d.url; else throw new Error('sin liga'); })
     .catch(() => { render(); const e = $('#payErr'); if (e) e.textContent = 'No se pudo abrir el pago. Intenta de nuevo.'; });
 }
@@ -2006,11 +2135,12 @@ function handle(t, e){
   if (ds.inc){ quickAdd(ds.inc, t); return; }
   if (ds.inck){ incKey(ds.inck); return; }
   if (ds.deck){ decKey(ds.deck); return; }
+  if (envAction(t)) return;
   if (ds.mod && cur){ const m = ds.mod, x = cur.x || (cur.x = []), i = x.indexOf(m); if (i < 0) x.push(m); else x.splice(i, 1); t.setAttribute('aria-pressed', String(i < 0)); sfx.pop(); return; }
   if (ds.pick){ const [gi, ci] = ds.pick.split(',').map(Number); cur.s[gi] = ci; t.parentNode.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-checked', String(x === t))); itemFoot(); return; }
   if (ds.iq){ cur.q = Math.max(1, Math.min(30, cur.q + Number(ds.iq))); $('#iq').textContent = cur.q; itemFoot(); return; }
-  if (ds.sopt){ F.suc = ds.sopt; saveF(); t.parentNode.querySelectorAll('[data-sopt]').forEach(x => x.setAttribute('aria-checked', String(x === t))); const pn = $('#pnote'); if (pn) pn.innerHTML = promoNote(); paintTotFoot(); paintPrices(); upd(); return; }
-  if (ds.modo){ F.modo = ds.modo; saveF(); t.parentNode.querySelectorAll('[data-modo]').forEach(x => x.setAttribute('aria-checked', String(x === t))); const db = $('#dirBox'); if (db) db.hidden = F.modo !== 'domicilio'; return; }
+  if (ds.sopt){ F.suc = ds.sopt; saveF(); t.parentNode.querySelectorAll('[data-sopt]').forEach(x => x.setAttribute('aria-checked', String(x === t))); const pn = $('#pnote'); if (pn) pn.innerHTML = promoNote(); paintEnv(); paintTotFoot(); paintPrices(); upd(); return; }
+  if (ds.modo){ F.modo = ds.modo; saveF(); t.parentNode.querySelectorAll('[data-modo]').forEach(x => x.setAttribute('aria-checked', String(x === t))); const db = $('#dirBox'); if (db) db.hidden = F.modo !== 'domicilio'; paintEnv(); paintTotFoot(); return; }
   if (ds.suc){ F.suc = ds.suc; saveF(); paintPrices(); upd(); toast('Tu pedido se mandará a This Way ' + sucObj().n); document.getElementById('barra').scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); return; }
   const a = ds.act;
   if (a === 'menu'){ e.preventDefault(); closeSheet(); document.getElementById('barra').scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); }
