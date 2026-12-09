@@ -1823,21 +1823,41 @@ const SUC_GEO = {centro:[27.48464,-109.93254], sendero:[27.46732,-109.91339], no
 // (APIs: Maps JavaScript, Places (New) y Geocoding; restringida a fpyolq.github.io). Vacío = mapa y buscador gratuitos de OpenStreetMap.
 const MAPS_KEY = '';
 // Valores de ejemplo: This Way los cambia en Modo dueño > Envío y tiempos.
-// base: minutos de cocina · porPieza: minutos extra por pieza después de 2 · margen: colchón · kmMin: minutos de camino por km · tarifas: [hasta km, costo]
-const CFG0 = {base:20, porPieza:3, margen:10, kmMin:4, tarifas:[[3,30],[6,45],[10,60]]};
+// base: minutos de cocina · porPieza: minutos extra por pieza después de 2 · margen: colchón · kmMin: minutos de camino por km en la ciudad
+// tarifas: [hasta km, costo] · kmExtra: costo por cada km después de la última tarifa (envíos foráneos, sin límite de distancia)
+const CFG0 = {base:20, porPieza:3, margen:10, kmMin:4, tarifas:[[3,30],[6,45],[10,60]], kmExtra:7};
 let CFG = Object.assign({}, CFG0, store.get('tw3-cfg', {}));
 const OBR = [27.4900, -109.9330], BBOX = {west:-110.05, north:27.60, east:-109.82, south:27.40};
 const round5 = n => Math.ceil(n / 5) * 5;
-function kmFrom(g){ if (!g || F.lat == null) return null; const R = 6371, r = x => x * Math.PI / 180, dA = r(F.lat - g[0]), dO = r(F.lng - g[1]); const a = Math.sin(dA/2)**2 + Math.cos(r(g[0])) * Math.cos(r(F.lat)) * Math.sin(dO/2)**2; return 2 * R * Math.asin(Math.sqrt(a)) * 1.3; } // ×1.3: por calles, no en línea recta
-const kmTo = id => kmFrom(SUC_GEO[id]);
-function feeFor(km){ if (km == null) return null; for (const [k, p] of CFG.tarifas) if (km <= k) return p; return -1; }
-function envio(){ if (F.modo !== 'domicilio') return 0; const f = feeFor(kmTo(F.suc)); return f > 0 ? f : 0; }
+// Distancia en línea recta convertida a "por calle" (estimado mientras llega la ruta real)
+function kmFrom(g){ if (!g || F.lat == null) return null; const R = 6371, r = x => x * Math.PI / 180, dA = r(F.lat - g[0]), dO = r(F.lng - g[1]); const a = Math.sin(dA/2)**2 + Math.cos(r(g[0])) * Math.cos(r(F.lat)) * Math.sin(dO/2)**2; const d = 2 * R * Math.asin(Math.sqrt(a)); return d <= 5 ? d * 1.3 : 6.5 + (d - 5) * 1.1; }
+// Distancia real manejando (OSRM, datos de OpenStreetMap) desde cada sucursal hasta el pin
+const ROUTE = {key:'', d:null}; let routeTm = null;
+const pinKey = () => F.lat == null ? '' : F.lat.toFixed(5) + ',' + F.lng.toFixed(5);
+const kmReal = () => !!ROUTE.d && ROUTE.key === pinKey();
+const kmTo = id => { if (F.lat == null) return null; if (kmReal() && ROUTE.d[id] != null) return ROUTE.d[id]; return kmFrom(SUC_GEO[id]); };
+async function routeFetch(){
+  const key = pinKey(); if (!key || kmReal()) return;
+  const ids = Object.keys(SUC_GEO), pts = ids.map(id => SUC_GEO[id][1] + ',' + SUC_GEO[id][0]).concat(F.lng + ',' + F.lat).join(';');
+  try{
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 7000);
+    const j = await (await fetch(`https://router.project-osrm.org/table/v1/driving/${pts}?sources=${ids.map((_, i) => i).join(';')}&destinations=${ids.length}&annotations=distance`, {signal:ctl.signal})).json();
+    clearTimeout(tm);
+    if (j.code !== 'Ok' || key !== pinKey()) return;
+    const d = {}; ids.forEach((id, i) => { const m = j.distances && j.distances[i] && j.distances[i][0]; if (m != null) d[id] = Math.max(.3, m / 1000); });
+    ROUTE.key = key; ROUTE.d = d;
+    autoSuc(); paintEta(); paintFee(); paintTotFoot();
+  }catch(e){}
+}
+const CIUDAD = 10; // km "de ciudad"; después se cuenta como carretera
+function feeFor(km){ if (km == null) return null; const T = CFG.tarifas; for (const [k, p] of T) if (km <= k) return p; const [lk, lp] = T[T.length - 1]; return lp + Math.ceil(km - lk) * (CFG.kmExtra || 0); }
+function envio(){ if (F.modo !== 'domicilio') return 0; return feeFor(kmTo(F.suc)) || 0; }
 const grand = () => total() + envio();
 function etaFor(modo){
   const prep = CFG.base + Math.max(0, count() - 2) * CFG.porPieza;
   if (modo !== 'domicilio') return [round5(prep), round5(prep + CFG.margen)];
   const k = kmTo(F.suc), km = k != null ? k : (CFG.tarifas[1] ? CFG.tarifas[1][0] : 5);
-  const ride = Math.max(8, km * CFG.kmMin);
+  const ride = km <= CIUDAD ? Math.max(8, km * CFG.kmMin) : CIUDAD * CFG.kmMin + (km - CIUDAD) * 1.1;
   return [round5(prep + ride), round5(prep + ride + CFG.margen + 5)];
 }
 const eta = () => etaFor(F.modo);
@@ -1859,21 +1879,19 @@ function paintEta(){
 function paintFee(){
   const el = $('#envFee'); if (!el) return;
   if (F.lat == null){ el.innerHTML = '<p class="mut" style="font-size:13.5px">Busca tu dirección o usa tu ubicación: el costo del envío se calcula solo.</p>'; return; }
-  const s = sucObj(), km = kmTo(F.suc), fee = feeFor(km), nb = nearest();
-  const better = nb && nb.id !== F.suc && feeFor(nb.k) > 0 && nb.k < km - .4 ? SUC.find(x => x.id === nb.id) : null;
-  el.innerHTML = fee === -1
-    ? `<div class="envc bad"><p>Tu ubicación queda a unos <b>${km.toFixed(1)} km</b> de This Way ${esc(s.n)}, fuera de la zona de entrega (hasta ${CFG.tarifas[CFG.tarifas.length - 1][0]} km).</p>${better ? `<button class="btn dark" type="button" data-sopt2="${better.id}">Mandarlo a ${esc(better.n)} (${nb.k.toFixed(1)} km)</button>` : '<p class="mut" style="font-size:13.5px">Puedes pasar a recoger o elegir otra sucursal.</p>'}</div>`
-    : `<div class="envc"><div class="envr"><div><b>${money(fee)}</b><small>Envío</small></div><div><b>${km.toFixed(1)} km</b><small>De This Way ${esc(s.n)}</small></div></div>${better ? `<p class="mut" style="font-size:13.5px">Te queda más cerca ${esc(better.n)} (${nb.k.toFixed(1)} km). <button class="lnk" type="button" data-sopt2="${better.id}">Cambiar a ${esc(better.n)}</button></p>` : ''}</div>`;
+  const s = sucObj(), km = kmTo(F.suc), fee = feeFor(km), nb = nearest(), T = CFG.tarifas, [lk, lp] = T[T.length - 1];
+  const better = nb && nb.id !== F.suc && nb.k < km - .4 ? SUC.find(x => x.id === nb.id) : null;
+  el.innerHTML = `<div class="envc"><div class="envr"><div><b>${money(fee)}</b><small>Envío</small></div><div><b>${km.toFixed(1)} km</b><small>${kmReal() ? 'Por calle desde' : 'Aprox. desde'} This Way ${esc(s.n)}</small></div></div>${km > lk ? `<p class="mut" style="font-size:13.5px">Envío foráneo: ${money(lp)} hasta ${lk} km, más ${money(CFG.kmExtra)} por cada km extra.</p>` : ''}${better ? `<p class="mut" style="font-size:13.5px">Te queda más cerca ${esc(better.n)} (${nb.k.toFixed(1)} km). <button class="lnk" type="button" data-sopt2="${better.id}">Cambiar a ${esc(better.n)}</button></p>` : ''}</div>`;
 }
 function paintEnv(){ paintEta(); if (F.modo !== 'domicilio') return; paintFee(); mapEnsure(); }
 function setPin(lat, lng, from){
   F.lat = +(+lat).toFixed(6); F.lng = +(+lng).toFixed(6); F.geoErr = false;
-  const nb = nearest(), cur = kmTo(F.suc);
-  if (nb && nb.id !== F.suc && feeFor(nb.k) > 0 && (feeFor(cur) === -1 || (!F.sucFix && nb.k < cur - .4))) setSuc(nb.id, true);
+  autoSuc(); clearTimeout(routeTm); routeTm = setTimeout(routeFetch, 450);
   saveF(); paintEta(); paintFee(); paintTotFoot(); mapPin(from !== 'drag');
   const e = $('#e-env'); if (e) e.textContent = '';
   if (from !== 'search' && (!F.dir.trim() || F.dirAuto)) reverseAddr(F.lat, F.lng);
 }
+function autoSuc(){ const nb = nearest(), cur = kmTo(F.suc); if (nb && nb.id !== F.suc && !F.sucFix && nb.k < cur - .4) setSuc(nb.id, true); }
 function setSuc(id, quiet){
   F.suc = id; saveF();
   $$('[data-sopt]').forEach(x => x.setAttribute('aria-checked', String(x.dataset.sopt === id)));
@@ -1964,17 +1982,36 @@ async function searchAddr(q){
       return suggestions.filter(s => s.placePrediction).slice(0, 5).map(s => { const p = s.placePrediction; return {label: p.mainText ? p.mainText.toString() : p.text.toString(), sub: p.secondaryText ? shortAdr(p.secondaryText.toString()) : '', pred:p}; });
     }catch(e){ MAP.gFail = true; }
   }
-  const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=mx&bounded=1&accept-language=es&viewbox=${BBOX.west},${BBOX.north},${BBOX.east},${BBOX.south}&q=${encodeURIComponent(q + ', Ciudad Obregón')}`);
-  const j = await r.json();
-  return j.map(x => { const parts = shortAdr(x.display_name).split(','); return {label: parts[0].trim(), sub: parts.slice(1).join(',').trim(), lat:+x.lat, lng:+x.lon}; });
+  const {street, num} = splitNum(q);
+  const nom = async s => (await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=mx&bounded=1&addressdetails=1&accept-language=es&viewbox=${BBOX.west},${BBOX.north},${BBOX.east},${BBOX.south}&q=${encodeURIComponent(s + ', Ciudad Obregón')}`)).json();
+  let j = await nom(street);
+  if (!j.length && street !== q){ await new Promise(r => setTimeout(r, 1100)); j = await nom(q); }
+  const seen = new Set();
+  return j.map(x => {
+    const a = x.address || {}, name = a.road || shortAdr(x.display_name).split(',')[0].trim();
+    const sub = [a.neighbourhood || a.suburb || a.quarter || a.residential, a.postcode ? 'C.P. ' + a.postcode : ''].filter(Boolean).join(' · ') || 'Ciudad Obregón';
+    return {label: name + (num ? ' ' + num : ''), sub, lat:+x.lat, lng:+x.lon, num};
+  }).filter(r => { const k = r.label + r.sub; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 5);
+}
+// Separa el número de casa ("Guerrero 512", "Calle 200 #45") para buscar la calle y conservar el número.
+function splitNum(q){
+  const parts = q.split(','), toks = parts[0].trim().split(/\s+/);
+  for (let i = toks.length - 1; i > 0; i--){
+    const t = toks[i].replace(/^#/, '');
+    if (/^\d{1,5}[a-zA-Z]?$/.test(t) && !/^(calle|av\.?|avenida|blvd\.?|boulevard|privada|priv\.?|callejón|callejon|cjon\.?|carretera|km)$/i.test(toks[i - 1]) && !/^de$/i.test(toks[i + 1] || '')){
+      const st = toks.slice(0, i).concat(toks.slice(i + 1)).join(' ').replace(/\s*(#|no\.?|núm\.?|num\.?|número|numero)\s*$/i, '');
+      return {street: [st].concat(parts.slice(1)).join(','), num: t};
+    }
+  }
+  return {street: q, num: ''};
 }
 async function pickAddr(i){
   const r = adrRes[i]; if (!r) return;
-  let lat = r.lat, lng = r.lng, label = r.label + (r.sub ? ', ' + r.sub : '');
+  let lat = r.lat, lng = r.lng, label = r.label + (r.sub ? ', ' + r.sub.replace(/ · /g, ', ') : '');
   if (r.pred){ try{ const pl = r.pred.toPlace(); await pl.fetchFields({fields:['location', 'formattedAddress']}); lat = pl.location.lat(); lng = pl.location.lng(); label = shortAdr(pl.formattedAddress || label); }catch(e){ toast('No pudimos abrir esa dirección'); return; } adrTok = null; }
-  F.dir = label; F.dirAuto = true; const inp = $('#f-dir'); if (inp) inp.value = label;
+  F.dir = label; F.dirAuto = !r.num && !r.pred; const inp = $('#f-dir'); if (inp) inp.value = label;
   adrClose(); sfx.pop(); setPin(lat, lng, 'search');
-  toast('Revisa el pin del mapa y muévelo a tu puerta si hace falta');
+  toast(r.num ? `Ya está tu calle con el número ${r.num}. Si el pin no quedó en tu casa, tócala en el mapa.` : 'Revisa el pin del mapa y muévelo a tu puerta si hace falta');
 }
 async function reverseAddr(lat, lng){
   let label = '';
@@ -2043,7 +2080,8 @@ function cfgView(){
       <label class="fld"><span class="lab">Minutos por km</span><input type="number" inputmode="numeric" min="1" max="15" id="c-km" value="${CFG.kmMin}"></label></div>
       <span class="lab mut" style="display:block;margin:6px 0 8px">Tarifas de envío</span>
       ${T.map(([k, p], i) => `<div class="cfgt"><label>Hasta <input type="number" inputmode="decimal" min="1" max="40" step=".5" id="c-k${i}" value="${k}"> km</label><label>$ <input type="number" inputmode="numeric" min="0" max="500" id="c-p${i}" value="${p}"></label></div>`).join('')}
-      <p class="mut" style="font-size:13px;margin:8px 0 14px">Más lejos de ${T[T.length - 1][0]} km la página no ofrece envío.</p>
+      <div class="cfgt"><label>Después de ${T[T.length - 1][0]} km</label><label>$ <input type="number" inputmode="numeric" min="0" max="100" id="c-ke" value="${CFG.kmExtra}"> por km</label></div>
+      <p class="mut" style="font-size:13px;margin:8px 0 14px">No hay límite de distancia: los envíos foráneos se cobran con la última tarifa más el costo por km extra.</p>
       <div class="two"><button class="btn line" type="button" data-cfg="reset">Restablecer</button><button class="btn dark" type="submit">Guardar</button></div>
     </form>`;
 }
@@ -2051,7 +2089,7 @@ document.addEventListener('submit', e => {
   if (e.target.id !== 'cfgF') return;
   e.preventDefault();
   const n = (id, d) => { const v = Number($('#' + id).value); return isFinite(v) && v >= 0 ? v : d; };
-  CFG = {base:n('c-base', 20), porPieza:n('c-pp', 3), margen:n('c-mg', 10), kmMin:Math.max(1, n('c-km', 4)), tarifas: CFG.tarifas.map(([k, p], i) => [n('c-k' + i, k), Math.round(n('c-p' + i, p))]).sort((a, b) => a[0] - b[0])};
+  CFG = {base:n('c-base', 20), porPieza:n('c-pp', 3), margen:n('c-mg', 10), kmMin:Math.max(1, n('c-km', 4)), tarifas: CFG.tarifas.map(([k, p], i) => [n('c-k' + i, k), Math.round(n('c-p' + i, p))]).sort((a, b) => a[0] - b[0]), kmExtra:n('c-ke', 7)};
   store.set('tw3-cfg', CFG); closeAcct(); toast('Envío y tiempos guardados'); if (step === 'datos'){ paintEnv(); paintTotFoot(); }
 });
 document.addEventListener('click', e => { const b = e.target.closest('[data-cfg="reset"]'); if (!b) return; CFG = Object.assign({}, CFG0); try{ localStorage.removeItem('tw3-cfg'); }catch(err){} cfgView(); toast('Valores de ejemplo restablecidos'); });
@@ -2161,7 +2199,7 @@ function msg(){
   L.push(F.modo === 'domicilio' ? `A domicilio: ${F.dir.trim()}${F.ref.trim() ? ' (' + F.ref.trim() + ')' : ''}` : 'Pasa a recoger a la sucursal');
   L.push('');
   lines().forEach(l => { const d = lineDesc(l), pr = full(l) > unit(l) ? ' [promo $89]' : ''; L.push(`${l.q} x ${byId[l.id].n}${d ? ' (' + d + ')' : ''}${pr} — ${money(unit(l)*l.q)}`); if (l.n) L.push(`   Nota: ${l.n}`); });
-  if (F.modo === 'domicilio'){ const km = kmTo(F.suc); L.push(`Envío: ${money(envio())}${km != null ? ` (aprox. ${km.toFixed(1)} km)` : ''}`); if (F.lat != null) L.push(`Ubicación: https://maps.google.com/?q=${F.lat},${F.lng}`); }
+  if (F.modo === 'domicilio'){ const km = kmTo(F.suc); L.push(`Envío: ${money(envio())}${km != null ? ` (${km.toFixed(1)} km${kmReal() ? ' por calle' : ' aprox.'})` : ''}`); if (F.lat != null) L.push(`Ubicación: https://maps.google.com/?q=${F.lat},${F.lng}`); }
   L.push('', `Total: ${money(grand())}`);
   { const [a, b] = eta(); L.push(`Tiempo que vio el cliente: ${F.modo === 'domicilio' ? 'llega' : 'listo'} en ${a}–${b} min (${hhmm(a)} a ${hhmm(b)})`); }
   if (pc) L.push(`Promo $89 L–J aplicada en ${pc} ${pc === 1 ? 'rollo' : 'rollos'}`);
@@ -2259,7 +2297,7 @@ function valid(){
   set('nombre', F.nombre.trim().length < 2 ? 'Escribe tu nombre.' : '');
   set('tel', F.tel.replace(/\D/g,'').length !== 10 ? 'Escribe un teléfono de 10 dígitos.' : '');
   set('dir', F.modo === 'domicilio' && F.dir.trim().length < 6 ? 'Escribe la dirección de entrega.' : '');
-  if (F.modo === 'domicilio'){ const fe = feeFor(kmTo(F.suc)); set('env', fe == null ? 'Pon tu dirección en el mapa para calcular el envío.' : (fe === -1 ? 'Esa sucursal no llega hasta tu ubicación.' : '')); }
+  if (F.modo === 'domicilio'){ const fe = feeFor(kmTo(F.suc)); set('env', fe == null ? 'Pon tu dirección en el mapa para calcular el envío.' : ''); }
   if (!ok){ const e = document.querySelector('#fm .err:not(:empty)'); const inp = e && e.parentNode.querySelector('input'); if (inp) inp.focus(); else if (e) e.scrollIntoView({block:'center', behavior: RM ? 'auto' : 'smooth'}); }
   return ok;
 }
