@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obra Norte · Demo por Chispa Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101216);--ink:light-dark(#15171b,#eef1f4);--soft:light-dark(#f2f4f6,#181b21);--mute:light-dark(#5a626d,#a7afb9);--line:light-dark(#dde1e6,#2a2f37);--y:#ffc21a;--dark:#15171b;--alu:#c9d0d8;--pink:#e8317a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.demo{background:var(--pink);color:#fff;font-size:14px;font-weight:600;text-align:center;padding:8px 16px}
+.demo b{font-weight:800}
+header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Space Grotesk",sans-serif}
+.logo i{width:30px;height:30px;background:var(--y);clip-path:polygon(0 100%,50% 0,100% 100%,72% 100%,50% 45%,28% 100%)}
+nav{display:flex;gap:22px;font-size:15px}nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1}
+@media(max-width:720px){nav{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.y{background:var(--y);color:#15171b}.btn.g{background:transparent;color:#fff;border:2px solid #ffffff55}
+.btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:56px 64px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(36px,6vw,58px)}
+.hero h1 span{color:var(--y)}
+.hero p{color:#c4cad2;font-size:18px;max-width:34em;margin:18px 0 26px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px;font-size:14px;color:#aab2bc}
+.stats b{display:block;font:700 30px "Space Grotesk";color:#fff}
+.art{width:100%;height:auto;display:block}
+.anim .win{animation:slide 4s ease-in-out infinite alternate}
+@keyframes slide{to{transform:translateX(-70px)}}
+.anim .crane{transform-origin:330px 40px;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){.anim .win,.anim .crane{animation:none}}
+section{padding:72px 0}
+.kicker{color:var(--mute);font-weight:600;margin-bottom:10px}
+h2{font-size:clamp(30px,4.5vw,44px);max-width:18em}
+.tabs{display:flex;gap:10px;margin:28px 0 22px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 16px Inter;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--soft);border-radius:18px;padding:24px}
+.card h3{font-size:22px;margin:14px 0 8px}.card p{margin:0;color:var(--mute)}
+.ico{width:52px;height:52px;border-radius:14px;background:var(--y);display:grid;place-items:center}
+.band{background:var(--y);color:#15171b}
+.band h2{max-width:none}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:#15171b;color:#fff;border-radius:18px;padding:22px}
+.step b{display:block;font:700 40px "Space Grotesk";color:var(--y)}
+.step h3{font-size:20px;margin:6px 0}.step p{margin:0;color:#c4cad2;font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:720px){.gal{grid-template-columns:minmax(0,1fr)}}
+.ph{border-radius:18px;overflow:hidden;background:var(--dark);position:relative}
+.ph svg{display:block;width:100%;height:auto}
+.ph span{position:absolute;left:14px;bottom:12px;background:#000a;color:#fff;font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.cta{background:var(--dark);color:#fff;text-align:center}
+.cta h2{margin:0 auto 14px}.cta p{color:#c4cad2;margin:0 auto 26px;max-width:36em}
+.wa{background:#25d366;color:#fff}
+#msg{margin-top:16px;font-weight:600;color:var(--y);min-height:24px}
+footer{background:#0b0c0f;color:#aab2bc;font-size:14px;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.chispa{font-weight:700;color:#fff}.chispa em{color:#d8f54c;font-style:normal}
+</style>
+</head>
+<body>
+<div class="demo"><b>DEMO</b> · Página de prueba hecha por Chispa Studio · El negocio, los datos y las fotos son de ejemplo</div>
+<header><div class="wrap">
+  <div class="logo"><i></i>Obra Norte</div>
+  <nav><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#trabajos">Trabajos</a><a href="#contacto">Contacto</a></nav>
+  <a class="btn y" href="#contacto">Cotizar</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Construimos tu obra y la cerramos con <span>aluminio a tu medida</span></h1>
+    <p>Construcción, remodelación y taller de aluminio en un solo lugar. Un solo equipo, un solo presupuesto y entrega puntual.</p>
+    <div class="ctas"><a class="btn y" href="#contacto">Agenda tu visita</a><a class="btn g" href="#trabajos">Ver trabajos</a></div>
+    <div class="stats"><div><b>2 en 1</b>Obra + aluminio</div><div><b>A tu medida</b>Medimos en sitio</div><div><b>Por escrito</b>Presupuesto claro</div></div>
+  </div>
+  <svg class="art anim" viewBox="0 0 560 460" role="img" aria-label="Ilustración de una casa en construcción con grúa y ventana de aluminio corrediza">
+    <defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0ef"/><stop offset="1" stop-color="#4d8ab8"/></linearGradient>
+    <linearGradient id="al" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e98a5"/><stop offset=".5" stop-color="#e7ecf1"/><stop offset="1" stop-color="#8e98a5"/></linearGradient></defs>
+    <rect x="0" y="400" width="560" height="60" fill="#2a2f37"/>
+    <g class="crane"><rect x="320" y="40" width="14" height="360" fill="#ffc21a"/><rect x="150" y="34" width="330" height="14" fill="#ffc21a"/><line x1="200" y1="48" x2="200" y2="150" stroke="#c9d0d8" stroke-width="3"/><rect x="180" y="150" width="40" height="26" fill="#e8317a"/></g>
+    <rect x="70" y="200" width="300" height="200" fill="#3a404a"/>
+    <polygon points="55,205 220,110 385,205" fill="#4a515c"/>
+    <g fill="#2f343c"><rect x="70" y="250" width="300" height="4"/><rect x="70" y="300" width="300" height="4"/><rect x="70" y="350" width="300" height="4"/></g>
+    <rect x="110" y="235" width="210" height="140" fill="url(#al)" rx="4"/>
+    <rect x="120" y="245" width="190" height="120" fill="url(#gl)"/>
+    <rect class="win" x="212" y="245" width="98" height="120" fill="url(#gl)" stroke="url(#al)" stroke-width="8"/>
+    <polygon points="135,245 160,245 125,330 120,330 120,280" fill="#ffffff44"/>
+    <rect x="405" y="330" width="110" height="70" fill="#c9d0d8"/><rect x="405" y="345" width="110" height="6" fill="#8e98a5"/><rect x="405" y="365" width="110" height="6" fill="#8e98a5"/>
+  </svg>
+</div></div>
+
+<section id="servicios"><div class="wrap">
+  <div class="kicker">Servicios</div>
+  <h2>Todo lo de tu obra, del cimiento a la última ventana</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-obra" aria-selected="true">Construcción</button>
+    <button class="tab" role="tab" id="t-alu" aria-selected="false">Taller de aluminio</button>
+  </div>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<section class="band" id="proceso"><div class="wrap">
+  <div class="kicker" style="color:#15171b99">Cómo trabajamos</div>
+  <h2>Cuatro pasos, sin sorpresas</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section id="trabajos"><div class="wrap">
+  <div class="kicker">Trabajos</div>
+  <h2>Así se verían tus proyectos en la página</h2>
+  <div class="gal" id="gal"></div>
+  <p class="note">Imágenes ilustrativas de ejemplo. En la página real van las fotos de tus trabajos.</p>
+</div></section>
+
+<section class="cta" id="contacto"><div class="wrap">
+  <h2>¿Tienes una obra o necesitas ventanas?</h2>
+  <p>Escríbenos por WhatsApp y te asesoramos. En la página real, este botón abre el chat de tu negocio.</p>
+  <button class="btn wa" id="wa">Escribir por WhatsApp</button>
+  <div id="msg" aria-live="polite"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>Obra Norte es un negocio ficticio para esta demostración.</div>
+  <div>Página de muestra por <span class="chispa">chispa <em>✦</em> studio</span> · @chispa.estudioo</div>
+</div></footer>
+
+<script>
+{
+const ico = p => `<div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#15171b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></div>`;
+const I = {
+  casa:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  rem:'<path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/>',
+  obra:'<path d="M3 20h18"/><path d="M6 20V9h12v11"/><path d="M9 9V5h6v4"/>',
+  plano:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',
+  vent:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18"/><path d="M15 11v2"/>',
+  puerta:'<rect x="6" y="3" width="12" height="18"/><path d="M12 3v18"/><path d="M14 12h1"/>',
+  cancel:'<path d="M5 21V3h14v18"/><path d="M5 9h14"/><path d="M12 9v12"/>',
+  sello:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>'
+};
+const S = {
+  obra:[[I.casa,'Casas y ampliaciones','Construcción desde el terreno, segundo piso o un cuarto más.'],[I.rem,'Remodelación','Pisos, baños, fachadas y acabados con fechas claras.'],[I.obra,'Obra negra y gris','Cimentación, muros, losas y enjarre.'],[I.plano,'Presupuesto por escrito','Te decimos qué incluye cada etapa antes de empezar.']],
+  alu:[[I.vent,'Ventanas corredizas','Perfil reforzado, sellado y vidrio a elegir.'],[I.puerta,'Puertas y canceles','Para entrada, patio y baño, hechos a la medida.'],[I.cancel,'Mosquiteros y protecciones','Instalación limpia en ventanas nuevas o existentes.'],[I.sello,'Medición en sitio','Medimos en tu obra para que todo cierre bien.']]
+};
+const cards = document.getElementById('cards');
+const show = k => {
+  cards.innerHTML = S[k].map(([i,t,d]) => `<div class="card">${ico(i)}<h3>${t}</h3><p>${d}</p></div>`).join('');
+  document.getElementById('t-obra').setAttribute('aria-selected', k==='obra');
+  document.getElementById('t-alu').setAttribute('aria-selected', k==='alu');
+};
+document.getElementById('t-obra').onclick = () => show('obra');
+document.getElementById('t-alu').onclick = () => show('alu');
+show('obra');
+
+document.getElementById('steps').innerHTML = [
+  ['Visita','Vamos a tu obra, escuchamos lo que necesitas y medimos.'],
+  ['Presupuesto','Te mandamos el costo por escrito, etapa por etapa.'],
+  ['Obra','Construimos y fabricamos el aluminio en nuestro taller.'],
+  ['Entrega','Revisamos contigo cada detalle antes de cerrar.']
+].map(([t,d],i) => `<div class="step"><b>${i+1}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const scene = (sky, body, label) => `<div class="ph"><svg viewBox="0 0 400 280">${sky}${body}</svg><span>${label}</span></div>`;
+const sky = c => `<rect width="400" height="280" fill="${c}"/>`;
+document.getElementById('gal').innerHTML = [
+  scene(sky('#2b3a4f'), '<rect y="220" width="400" height="60" fill="#3a3f47"/><rect x="80" y="110" width="240" height="110" fill="#d9d2c4"/><polygon points="70,115 200,50 330,115" fill="#8a5a3b"/><rect x="110" y="140" width="70" height="55" fill="#7fb3d8" stroke="#c9d0d8" stroke-width="6"/><rect x="220" y="140" width="70" height="80" fill="#5a3b2a"/>', 'Casa terminada'),
+  scene(sky('#1d2430'), '<rect x="60" y="30" width="280" height="220" fill="#c9d0d8"/><rect x="72" y="42" width="256" height="196" fill="#79aed4"/><rect x="196" y="42" width="8" height="196" fill="#c9d0d8"/><polygon points="90,42 120,42 80,140 72,140 72,90" fill="#ffffff55"/>', 'Ventana corrediza'),
+  scene(sky('#ffc21a'), '<rect y="220" width="400" height="60" fill="#15171b"/><rect x="60" y="120" width="120" height="100" fill="#555c66"/><rect x="220" y="80" width="120" height="140" fill="#3a404a"/><rect x="240" y="100" width="80" height="50" fill="#79aed4" stroke="#c9d0d8" stroke-width="5"/><rect x="80" y="140" width="80" height="40" fill="#79aed4" stroke="#c9d0d8" stroke-width="5"/>', 'Ampliación con aluminio')
+].join('');
+
+const msg = document.getElementById('msg');
+document.getElementById('wa').onclick = () => { msg.textContent = 'Esta es una demo: en tu página, aquí se abre tu WhatsApp.'; };
+}
+</script>
+</body>
+</html>
