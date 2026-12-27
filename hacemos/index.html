@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chispa en movimiento</title>
-<meta name="claude:search" content="Página animada de Chispa Studio con todo lo que hace: videos, fotos y posts, planes mensuales, invitaciones web, páginas y logos, con precios. Cada servicio tiene su propia tipografía en movimiento. Quien la visita puede escribir el nombre de su negocio, verlo animado y mandar un WhatsApp. Rosa, negro y verde limón.">
+<meta name="claude:search" content="Página animada de Chispa Studio con todo lo que hace: videos, fotos y posts, planes mensuales, invitaciones web, páginas y logos, con precios. Cada servicio tiene su propia tipografía en movimiento. Quien la visita escribe el nombre de su negocio, ve un anuncio animado con ese nombre y puede mandar un WhatsApp. Rosa, negro y verde limón.">
 <meta name="description" content="Videos, fotos, posts, planes mensuales, invitaciones web y páginas. Mira cómo se mueve cada cosa y escribe el nombre de tu negocio para verlo animado.">
 <meta name="theme-color" content="#FF2E93">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 108 108'%3E%3Crect x='-4' y='-4' width='108' height='108' rx='26' fill='%23120E12'/%3E%3Cg stroke='%23D4FF3A' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26'/%3E%3C/g%3E%3C/svg%3E">
@@ -23,8 +23,8 @@
 <section class="hero" id="inicio"><canvas id="chispas" aria-hidden="true"></canvas><div class="in">
   <h1><span class="hac" id="hac" data-l>Hacemos</span><span class="vh"> videos, fotos, posts, planes, invitaciones y páginas web</span></h1>
   <div class="lienzo" aria-hidden="true"><div class="sel" id="sel"><div class="pal est" id="pal">VIDEOS</div><b></b><b></b><b></b><b></b><span class="cur"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 3-8 8-3z" fill="#120E12" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><em>Chispa</em></span></div></div>
-  <div class="pie"><p>Para que tu negocio o tu fiesta no se vea como todos. Lo diseñamos, lo animamos y te llega listo para publicar.</p>
-  <div class="acts"><a class="btn" href="#tunombre">Anima tu nombre</a><a class="btn line" href="#planes">Ver planes</a></div></div>
+  <form class="pie" id="gancho"><p>¿Cómo se llama tu negocio? Escríbelo y mira tu anuncio ahora mismo.</p>
+  <div class="pide"><input id="neg" maxlength="22" autocomplete="off" placeholder="Nombre de tu negocio" aria-label="Nombre de tu negocio"><select id="giro" aria-label="Qué tipo de negocio es"></select><button class="btn" type="submit">Ver mi anuncio</button></div></form>
 </div></section>
 
 <div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
@@ -97,9 +97,9 @@
 
 <section class="dark band" id="tambien"><div class="in">
   <div class="otros">
-    <div class="o"><h2 class="web" id="web">Páginas web</h2><div class="pz tel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><em>Pedir</em></div><p>Desde $2,490. Con tus productos, tu mapa y pedidos a tu WhatsApp.</p></div>
-    <div class="o"><h2 class="log" data-l>Logos</h2><div class="pz marca" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="guia"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="22"/><path d="M50 0V100M0 50H100M15 15L85 85M85 15L15 85"/></g><path class="tz" pathLength="1" d="M72 50H96"/><path class="tz" pathLength="1" d="M64 64L74 74"/><path class="tz" pathLength="1" d="M50 72V96"/><path class="tz" pathLength="1" d="M36 64L26 74"/><path class="tz" pathLength="1" d="M28 50H4"/><path class="tz" pathLength="1" d="M36 36L26 26"/><path class="tz" pathLength="1" d="M50 28V4"/><path class="tz" pathLength="1" d="M64 36L74 26"/></svg></div><p>Tu marca desde cero, o tu logo de siempre con movimiento. Se cotiza.</p></div>
-    <div class="o"><h2 class="eve" data-l>Eventos</h2><div class="pz visor" aria-hidden="true"><small>REC</small><em>Boda</em><em>XV años</em><em>Bautizo</em></div><p>El video de tu fiesta, editado para que lo vuelvan a ver. Se cotiza.</p></div>
+    <div class="o"><h2 class="web" id="web">Páginas web</h2><a class="pz tel" data-wa="Hola Chispa, quiero pedir una página web, de las que empiezan en $2,490. ¿Me cotizan?" href="https://wa.me/526442107795" target="_blank" rel="noopener" aria-label="Pedir mi página web por WhatsApp"><i id="telnom"></i><i></i><i></i><i></i><i></i><em>Pedir</em></a><p>Desde $2,490. Con tus productos, tu mapa y pedidos a tu WhatsApp.</p></div>
+    <div class="o"><h2 class="log" data-l>Logos</h2><a class="pz marca" data-wa="Hola Chispa, quiero un logo. ¿Me cotizan?" href="https://wa.me/526442107795" target="_blank" rel="noopener" aria-label="Pedir un logo por WhatsApp"><svg viewBox="0 0 100 100"><g class="guia"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="22"/><path d="M50 0V100M0 50H100M15 15L85 85M85 15L15 85"/></g><path class="tz" pathLength="1" d="M72 50H96"/><path class="tz" pathLength="1" d="M64 64L74 74"/><path class="tz" pathLength="1" d="M50 72V96"/><path class="tz" pathLength="1" d="M36 64L26 74"/><path class="tz" pathLength="1" d="M28 50H4"/><path class="tz" pathLength="1" d="M36 36L26 26"/><path class="tz" pathLength="1" d="M50 28V4"/><path class="tz" pathLength="1" d="M64 36L74 26"/></svg></a><p>Tu marca desde cero, o tu logo de siempre con movimiento. Se cotiza.</p></div>
+    <div class="o"><h2 class="eve" data-l>Eventos</h2><a class="pz visor" data-wa="Hola Chispa, quiero el video de mi evento. ¿Me cotizan?" href="https://wa.me/526442107795" target="_blank" rel="noopener" aria-label="Pedir el video de mi evento por WhatsApp"><small>REC</small><em>Boda</em><em>XV años</em><em>Bautizo</em></a><p>El video de tu fiesta, editado para que lo vuelvan a ver. Se cotiza.</p></div>
   </div>
 </div></section>
 
@@ -116,6 +116,12 @@
 </div></section>
 </main>
 <footer><div class="in"><span>Chispa Studio, Ciudad Obregón, Sonora</span><a href="https://www.instagram.com/chispa.estudioo/" target="_blank" rel="noopener">@chispa.estudioo</a><span>WhatsApp 644 210 7795</span><a href="https://fpyolq.github.io/" target="_blank" rel="noopener">Precios para otros países</a></div></footer>
+<dialog id="anuncio" tabindex="-1" aria-label="Tu anuncio">
+  <div class="ad" id="ad"><div class="es e1"><p id="a1"></p></div><div class="es e2"><i class="rayos"></i><div id="a2"></div></div><div class="es e3"><p id="a3"></p></div><div class="es e4"><div id="a4"></div><span id="a5"></span></div><i class="avance"></i></div>
+  <div class="fin" id="fin"><h2>Esto salió en 7 segundos</h2><p>Imagina uno con tus productos, tu voz y tu historia.</p><a class="btn" id="quieroad" data-wa="Hola Chispa, vi mi anuncio en su página y quiero uno de verdad. ¿Me cotizan?" href="https://wa.me/526442107795" target="_blank" rel="noopener">Quiero el mío</a><button type="button" class="btn line" id="otra">Verlo otra vez</button></div>
+  <button type="button" class="rd" id="mudo" aria-pressed="false" aria-label="Quitar sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+  <button type="button" class="rd" id="cierra" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</dialog>
 <script src="mueve.js"></script>
 </body>
 </html>
