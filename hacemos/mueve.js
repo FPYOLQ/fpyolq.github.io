@@ -1,0 +1,122 @@
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
+const wa=t=>'https://wa.me/526442107795?text='+encodeURIComponent(t);
+$$('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
+const SIN=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(SIN){R.classList.add('sinmov');$('#pausa').hidden=true}
+let quieto=SIN;
+const lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+
+// Letras sueltas. --n es el turno de cada letra. Los textos van con textContent: el nombre lo escribe la visita.
+function letras(el,t){el.textContent='';[...t].forEach((c,n)=>{const i=document.createElement('i');i.textContent=c;i.style.setProperty('--n',n);el.append(i)})}
+function pinta(el,estilo,t){el.className='pal '+estilo;if(estilo==='fir')el.textContent=t;else letras(el,t);el.style.animationName='none';el.offsetWidth;el.style.animationName=''}
+$$('[data-l]').forEach(e=>{const t=e.textContent;e.setAttribute('aria-label',t);letras(e,t)});
+// Mide con todo quieto y deja la palabra lo más grande que quepa
+function cabe(el,W,H){el.style.fontSize='100px';el.style.setProperty('animation','none');
+ const w=el.offsetWidth,h=el.offsetHeight,k=Math.min(W/w,H/h);el.style.animation='';el.style.fontSize=100*k+'px';return[w*k,h*k]}
+
+// ===== Portada: cada servicio con su letra =====
+const SERV=[['est','VIDEOS'],['foc','Fotos'],['bri','Posts'],['sub1','PLANES'],['fir','Invitaciones'],['pix','Páginas']];
+let sn=0;
+function servicio(n){sn=n%SERV.length;const[e,t]=SERV[sn],p=$('#pal'),L=$('.lienzo');pinta(p,e,t);
+ const W=L.clientWidth-6,H=Math.min(innerHeight*(innerWidth<821?.3:.42),400);const[w,h]=cabe(p,W*(e==='est'?.88:.95),H);
+ const s=$('#sel').style;s.width=Math.min(W,w*(e==='est'?1.1:1)+W*.04)+'px';s.height=h+16+'px'}
+document.fonts.ready.then(()=>{servicio(0);demo();hoyo(-1)});
+// Las letras se piden desde el principio para que ninguna aparezca con otra fuente
+['900 20px Anybody','20px Abril','20px Bagel','20px Anton','20px Pinyon','20px Silk'].forEach(f=>document.fonts.load(f).then(()=>{servicio(sn);demo();hoyo(-1)}));
+let cerca=true;if(!SIN)setInterval(()=>{if(!quieto&&cerca&&!document.hidden)servicio(sn+1)},2700);
+
+// ===== Cinta: se acelera con el scroll =====
+const RAYO='<svg viewBox="0 0 100 100"><path d="M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></svg>';
+const vuelta=['Videos','Fotos','Posts','Planes','Invitaciones','Páginas'].map((t,n)=>`<span class="c${n}">${t}${RAYO}</span>`).join('');
+$('#cinta').innerHTML=vuelta.repeat(4);
+let cx=0,vel=0,ys=scrollY;
+function corre(){const d=scrollY-ys;ys=scrollY;vel+=(d-vel)*.12;
+ if(!quieto&&!document.hidden){const w=$('#cinta').scrollWidth/4;cx=(cx+1.3+Math.abs(vel)*.35)%w;$('#cinta').style.transform=`translateX(${-cx}px) skewX(${lim(vel*-.35,-16,16)}deg)`}
+ requestAnimationFrame(corre)}
+if(!SIN)corre();
+
+// ===== Video dentro de las letras: el lienzo negro lleva un hoyo con forma de palabra =====
+const cv=$('#hoyo'),cc=cv.getContext('2d');let pv=-2;
+const FR=[['que'],['se'],['detengan.',1],['Que'],['lo'],['vean'],['completo.',1],['Que'],['te'],['escriban.',1]];
+$('#sub').innerHTML=FR.map(([t,k])=>`<span${k?' class="k"':''}>${t==='que'?'Que':t}</span>`).join(' ');
+const GR=[[0,3],[3,7],[7,10]];
+function hoyo(p){if(p>=0&&p===pv)return;if(p<0)p=Math.max(0,pv);pv=p;
+ const W=cv.clientWidth,H=cv.clientHeight,dp=Math.min(devicePixelRatio||1,2);
+ if(cv.width!==Math.round(W*dp)||cv.height!==Math.round(H*dp)){cv.width=Math.round(W*dp);cv.height=Math.round(H*dp)}
+ const z=SIN?0:lim(p/.45);cc.setTransform(dp,0,0,dp,0,0);cc.globalCompositeOperation='source-over';cc.clearRect(0,0,W,H);
+ cv.style.visibility=z>=1?'hidden':'';
+ if(z<1){cc.fillStyle='#120E12';cc.fillRect(0,0,W,H);
+  const L=W<H*.9?['VI','DEO']:['VIDEO'];cc.font='400 100px Anton, Impact, sans-serif';cc.textBaseline='alphabetic';
+  const AL=87,m=Math.max(...L.map(t=>cc.measureText(t).width));let f=(W-40)/m*100;f=Math.min(f,(H-150)/(L.length*AL*1.08)*100);
+  const alto=f*AL/100,paso=alto*1.08,y0=(H-(paso*(L.length-1)+alto))/2+alto;
+  cc.font=`400 ${f}px Anton, Impact, sans-serif`;
+  // Se entra por el palo de la I, que es macizo
+  const x0=(W-cc.measureText(L[0]).width)/2,ix=x0+cc.measureText('V').width+cc.measureText('I').width/2,iy=y0-alto/2;
+  const k=Math.exp(z*z*Math.log(Math.max(W,H)*2.6/(f*.16))),q=lim(z*1.6);
+  cc.translate(ix+(W/2-ix)*q,iy+(H/2-iy)*q);cc.scale(k,k);cc.translate(-ix,-iy);
+  cc.globalCompositeOperation='destination-out';L.forEach((t,n)=>cc.fillText(t,(W-cc.measureText(t).width)/2,y0+paso*n))}
+ const s=lim((p-.5)/.42),g=p<.5?-1:Math.min(2,Math.floor(s*3)),u=s*3-g;
+ [...$('#sub').children].forEach((e,n)=>{const G=GR[g],en=G&&n>=G[0]&&n<G[1];e.style.display=en?'':'none';e.classList.toggle('on',!!en&&u>=(n-G[0])/(G[1]-G[0])*.55)});
+ $('#cab').style.transform=`scaleX(${p})`;$('#tc').textContent='00:'+String(Math.floor(p*14)).padStart(2,'0')}
+
+// ===== Todo lo que depende del scroll =====
+const X=[-190,-98,0,98,190];$$('#mazo img').forEach((e,n)=>{e.style.setProperty('--x',X[n]);e.style.setProperty('--r',X[n]*.085)});
+function escena(){const H=innerHeight,c=$('.cine').getBoundingClientRect();
+ if(c.top<H&&c.bottom>0)hoyo(SIN?0:lim(-c.top/(c.height-H)));
+ if(!SIN){const m=$('#mazo').getBoundingClientRect();$('#mazo').style.setProperty('--a',(lim((H-m.top)/(H*.75),.1)*Math.min(1,m.width/560)).toFixed(3));
+  const f=$('.foco').getBoundingClientRect();$('.foco').style.setProperty('--d',((1-lim((H-f.top)/(H*.62)))*70+3).toFixed(1)+'px')}
+ else $('#mazo').style.setProperty('--a',Math.min(1,$('#mazo').clientWidth/560));
+ // En celular no hay cursor: la fila que va por el centro se estira sola
+ if(matchMedia('(hover:none)').matches)$$('.fila').forEach(e=>{const r=e.getBoundingClientRect();e.classList.toggle('va',r.top<H*.62&&r.bottom>H*.38)})}
+let pend=0;const pide=()=>{if(!pend)pend=requestAnimationFrame(()=>{pend=0;escena()})};
+addEventListener('scroll',pide,{passive:true});
+let ancho=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ancho){ancho=innerWidth;servicio(sn);demo()}hoyo(-1);pide()});
+// Solo se descargan los videos que se ven: tres en computadora, uno en celular
+let enCine=false;const toca=()=>$$('.tres video').forEach(v=>{if(!enCine||quieto||!v.offsetWidth)return v.pause();if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})});
+const verV=new IntersectionObserver(([e])=>{enCine=e.isIntersecting;toca()},{rootMargin:'300px'});verV.observe($('.cine'));
+// Fuera de pantalla las letras se detienen, para no gastar batería
+const lejos=new IntersectionObserver(E=>E.forEach(e=>{e.target.classList.toggle('lejos',!e.isIntersecting);if(e.target.id==='inicio')cerca=e.isIntersecting}),{rootMargin:'80px'});
+$$('main>section').forEach(s=>lejos.observe(s));
+$('#pausa').onclick=()=>{quieto=!quieto;R.classList.toggle('quieto',quieto);$('#pausa').setAttribute('aria-pressed',quieto);$('#pausa').setAttribute('aria-label',quieto?'Reanudar animaciones':'Pausar animaciones');toca()};
+
+// ===== Trabajos =====
+$('#reels').innerHTML=[['Cocos Los Marces','cocos'],['Carnicería San Carlos','sancarlos'],['Cocinas y Más','cocinas']].map(([n,f])=>`<div class="reel"><video src="m/${f}.mp4" poster="m/${f}.jpg" preload="none" playsinline aria-label="Video de ${n}"></video><button type="button" aria-label="Ver el video de ${n}">${n}<svg viewBox="0 0 24 24" fill="#120E12" aria-hidden="true"><path d="M3 1.5v21L22 12z"/></svg></button></div>`).join('');
+$$('.reel').forEach(c=>{const v=c.querySelector('video');c.querySelector('button').onclick=()=>{$$('.reel video').forEach(o=>o!==v&&o.pause());v.controls=true;c.classList.add('on');v.play().catch(()=>{});v.focus()};v.onended=()=>{v.controls=false;c.classList.remove('on')}});
+// La promo se quita sola al terminar el 31 de diciembre, hora de Sonora
+$('#promo').hidden=new Date()>=new Date('2027-01-01T00:00:00-07:00');
+
+// ===== PLANES: los precios se cambian aquí =====
+const PLAN=[['Domina',3990,'Nos encargamos de todo. Tú atiendes tu negocio.',16,8,20,['Publicamos y contestamos comentarios y mensajes','Facebook, Instagram y TikTok','Configuramos tus anuncios (la inversión va aparte)','Reporte cada 15 días']],
+['Crece',2490,'Publicar cada semana sin que tú lo hagas.',12,4,12,['Publicamos y contestamos comentarios y mensajes','Facebook, Instagram y TikTok','Reporte mensual']],
+['Impulso',1490,'Tu contenido listo para que tú lo subas.',8,2,4,['Textos y hashtags para cada pieza','Facebook e Instagram']]];
+$('#seg').innerHTML=PLAN.map((p,n)=>`<button type="button" data-n="${n}">${p[0]}</button>`).join('');
+const col='<div><span>'+[...'0123456789'].map(d=>`<u>${d}</u>`).join('')+'</span></div>';
+$('#odo').innerHTML='<div>$</div>'+col+'<div>,</div>'+col+col+col;
+let actual=0;function plan(n){actual=n;const[a,c,t,p,r,h,inc]=PLAN[n];$$('#seg button').forEach((b,k)=>b.setAttribute('aria-pressed',k===n));$('#pt').textContent=t;
+ const d=String(c);$$('#odo span').forEach((e,k)=>e.style.transform=`translateY(${-d[k]*10}%)`);$('#odo').setAttribute('aria-label','$'+c.toLocaleString('en-US'));
+ $('#inc').innerHTML=inc.map(x=>`<li>${x}</li>`).join('');$('#pq').textContent='Quiero '+a;$('#pq').href=wa(`Hola Chispa, me interesa el plan ${a}`);
+ $('#cuenta').innerHTML=`<span><b>${p}</b>posts</span><span><b>${r}</b>reels</span><span><b>${h}</b>historias</span>`;
+ const F=[...'P'.repeat(p)+'R'.repeat(r)+'H'.repeat(h)];$('#fichas').innerHTML=F.map((x,k)=>`<i class="f${x}" style="--n:${k};--g:${k%2?70:-70}deg">${x}</i>`).join('')}
+$('#seg').onclick=e=>{const n=e.target.dataset.n;if(n)plan(+n)};plan(0);
+
+// ===== Invitación y entradas en pantalla =====
+const sobre=$('#sobre');const abre=v=>{sobre.classList.toggle('ab',v);sobre.setAttribute('aria-expanded',v);sobre.setAttribute('aria-label',v?'Cerrar la invitación de ejemplo':'Abrir la invitación de ejemplo')};
+sobre.onclick=()=>abre(!sobre.classList.contains('ab'));
+const entra=new IntersectionObserver(E=>E.forEach(e=>{if(!e.isIntersecting)return;entra.unobserve(e.target);
+ if(e.target===sobre)abre(true);else if(e.target.id==='fichas')plan(actual);else if(e.target.id==='web')teclea();else e.target.classList.add('ya')}),{threshold:.55});
+[sobre,$('.firma'),$('#fichas'),$('#web')].forEach(e=>entra.observe(e));
+function teclea(){if(SIN||quieto)return;const e=$('#web'),t='Páginas web';e.setAttribute('aria-label',t);let n=0;const k=setInterval(()=>{e.textContent=t.slice(0,++n);if(n>=t.length)clearInterval(k)},95)}
+
+// ===== Tu nombre en movimiento =====
+const MODO=[['Se estira','est'],['Brinca','bri'],['Se enfoca','foc'],['Se firma','fir'],['Se teclea','pix']],QUE=[['Un video','un video'],['Un plan','un plan mensual'],['Una invitación','una invitación web'],['Un logo','un logo animado']];
+let mo=0,qu=0;
+function demo(){const t=$('#nom').value.trim()||'Tu negocio',d=$('#demo'),T=$('#tab');pinta(d,MODO[mo][1],t);cabe(d,T.clientWidth*(mo?.9:.8),T.clientHeight*.7);
+ $('#modos').querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===mo));$('#quiero').querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===qu));
+ const v=$('#nom').value.trim(),m=`Hola Chispa, quiero ${QUE[qu][1]}${v?` para ${v}`:''}. Me gustó la letra que ${MODO[mo][0].toLowerCase()}. ¿Me cotizan?`;$('#msg').textContent=m;$('#send').href=wa(m)}
+$('#modos').innerHTML=MODO.map((m,n)=>`<button type="button" data-n="${n}">${m[0]}</button>`).join('');$('#quiero').innerHTML=QUE.map((m,n)=>`<button type="button" data-n="${n}">${m[0]}</button>`).join('');
+$('#modos').onclick=e=>{const n=e.target.dataset.n;if(n){mo=+n;demo()}};$('#quiero').onclick=e=>{const n=e.target.dataset.n;if(n){qu=+n;demo()}};
+$('#nom').oninput=demo;
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:$('#nom').value,mo,qu}));hot?.ready?.(d=>{if(d?.v!==undefined){$('#nom').value=d.v;mo=d.mo;qu=d.qu;demo()}});
+demo();escena();
+}
