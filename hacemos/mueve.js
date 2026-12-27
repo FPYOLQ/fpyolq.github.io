@@ -15,16 +15,33 @@ $$('[data-l]').forEach(e=>{const t=e.textContent;e.setAttribute('aria-label',t);
 function cabe(el,W,H){el.style.fontSize='100px';el.style.setProperty('animation','none');
  const w=el.offsetWidth,h=el.offsetHeight,k=Math.min(W/w,H/h);el.style.animation='';el.style.fontSize=100*k+'px';return[w*k,h*k]}
 
+// ===== Chispas: los mismos trazos del logo, volando =====
+const ch=$('#chispas'),cg=ch.getContext('2d');let bri=[],listo=false,cerca=true;setTimeout(()=>listo=true,1500);
+function estalla(x,y,n=26){if(SIN||quieto)return;const vacio=!bri.length;for(let k=0;k<n;k++){const a=k/n*6.283+Math.random()*.4,v=5+Math.random()*11;bri.push({x,y,a,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:12+Math.random()*24,t:1,c:['#D4FF3A','#fff','#120E12'][k%3]})}if(vacio)vuelan()}
+function vuelan(){const W=ch.clientWidth,H=ch.clientHeight,dp=Math.min(devicePixelRatio||1,2);if(ch.width!==Math.round(W*dp)||ch.height!==Math.round(H*dp)){ch.width=Math.round(W*dp);ch.height=Math.round(H*dp)}
+ cg.setTransform(dp,0,0,dp,0,0);cg.clearRect(0,0,W,H);cg.lineCap='round';
+ bri=bri.filter(b=>b.t>0);bri.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vx*=.93;b.vy=b.vy*.93+.16;b.t-=.024;const l=b.l*b.t;cg.strokeStyle=b.c;cg.lineWidth=7*b.t+1;cg.beginPath();cg.moveTo(b.x,b.y);cg.lineTo(b.x+Math.cos(b.a)*l,b.y+Math.sin(b.a)*l);cg.stroke()});
+ if(bri.length)requestAnimationFrame(vuelan)}
+$('.hero').addEventListener('pointerdown',e=>{const z=$('.hero').getBoundingClientRect();estalla(e.clientX-z.left,e.clientY-z.top)});
+
+// ===== HACEMOS: las letras se abren junto al cursor y las demás ceden el lugar =====
+const hl=[...$('#hac').children],an=hl.map(()=>80);let px=null;
+$('.hero').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')px=e.clientX/innerWidth});$('.hero').addEventListener('pointerleave',()=>px=null);
+function mideHac(){const h=$('#hac');hl.forEach(i=>i.style.fontStretch='80%');h.style.fontSize='100px';h.style.width='max-content';const w=h.offsetWidth;h.style.width='';h.style.fontSize=(h.parentNode.clientWidth)/w*97+'px'}
+function abreHac(t){if(cerca&&!quieto&&!document.hidden){const c=px===null?.5+.5*Math.sin(t/1500):px,g=hl.map((_,n)=>Math.exp(-(((n+.5)/hl.length-c)**2)/.035)),m=g.reduce((a,b)=>a+b)/g.length;
+  hl.forEach((i,n)=>{const v=Math.min(150,Math.max(50,80+(g[n]-m)*62));an[n]+=(v-an[n])*.14;i.style.fontStretch=an[n].toFixed(1)+'%'})}requestAnimationFrame(abreHac)}
+if(!SIN)requestAnimationFrame(abreHac);
+
 // ===== Portada: cada servicio con su letra =====
 const SERV=[['est','VIDEOS'],['foc','Fotos'],['bri','Posts'],['sub1','PLANES'],['fir','Invitaciones'],['pix','Páginas']];
 let sn=0;
 function servicio(n){sn=n%SERV.length;const[e,t]=SERV[sn],p=$('#pal'),L=$('.lienzo');pinta(p,e,t);
- const W=L.clientWidth-6,H=Math.min(innerHeight*(innerWidth<821?.3:.42),400);const[w,h]=cabe(p,W*(e==='est'?.88:.95),H);
- const s=$('#sel').style;s.width=Math.min(W,w*(e==='est'?1.1:1)+W*.04)+'px';s.height=h+16+'px'}
-document.fonts.ready.then(()=>{servicio(0);demo();hoyo(-1)});
+ const W=L.clientWidth-6,H=Math.min(innerHeight*(innerWidth<821?.26:.31),340);const[w,h]=cabe(p,W*(e==='est'?.91:.95),H);
+ const s=$('#sel').style;s.width=Math.min(W,w*(e==='est'?1.05:1)+W*.04)+'px';s.height=h+16+'px';if(listo&&!SIN)setTimeout(()=>{const r=$('#sel').getBoundingClientRect(),z=$('.hero').getBoundingClientRect();if(cerca)estalla(r.right-z.left,r.bottom-z.top,14)},520)}
+document.fonts.ready.then(()=>{mideHac();servicio(0);demo();hoyo(-1)});
 // Las letras se piden desde el principio para que ninguna aparezca con otra fuente
-['900 20px Anybody','20px Abril','20px Bagel','20px Anton','20px Pinyon','20px Silk'].forEach(f=>document.fonts.load(f).then(()=>{servicio(sn);demo();hoyo(-1)}));
-let cerca=true;if(!SIN)setInterval(()=>{if(!quieto&&cerca&&!document.hidden)servicio(sn+1)},2700);
+['900 20px Anybody','20px Abril','20px Bagel','20px Anton','20px Pinyon','20px Silk'].forEach(f=>document.fonts.load(f).then(()=>{mideHac();servicio(sn);demo();hoyo(-1)}));
+if(!SIN)setInterval(()=>{if(!quieto&&cerca&&!document.hidden)servicio(sn+1)},2700);
 
 // ===== Cinta: se acelera con el scroll =====
 const RAYO='<svg viewBox="0 0 100 100"><path d="M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></svg>';
@@ -64,6 +81,10 @@ function hoyo(p){if(p>=0&&p===pv)return;if(p<0)p=Math.max(0,pv);pv=p;
 const X=[-190,-98,0,98,190];$$('#mazo img').forEach((e,n)=>{e.style.setProperty('--x',X[n]);e.style.setProperty('--r',X[n]*.085)});
 function escena(){const H=innerHeight,c=$('.cine').getBoundingClientRect();
  if(c.top<H&&c.bottom>0)hoyo(SIN?0:lim(-c.top/(c.height-H)));
+ const ar=$('.arma').getBoundingClientRect();if(ar.top<H&&ar.bottom>0){const p=SIN?1:lim(-(ar.top-68)/(ar.height-H)),P=$('#post').style,f=(a,b)=>{const x=lim((p-a)/(b-a));return(x*x*(3-2*x)).toFixed(3)};
+  P.setProperty('--a',f(.1,.3));P.setProperty('--b',f(.34,.46));P.setProperty('--c',f(.5,.68));P.setProperty('--d',f(.7,.78));P.setProperty('--e',f(.82,.9));
+  const k=[0,.2,.4,.56,.82].filter(x=>p>=x).length;[...$('#pasos').children].forEach((e,n)=>{e.classList.toggle('ya',n<k);e.classList.toggle('ult',n===k-1)})}
+ if(!SIN)$$('.salto').forEach(e=>{const y=e.parentNode.getBoundingClientRect().bottom;e.style.setProperty('--s',(lim((H*1.02-y)/(H*.8))**1.4).toFixed(3))});
  if(!SIN){const m=$('#mazo').getBoundingClientRect();$('#mazo').style.setProperty('--a',(lim((H-m.top)/(H*.75),.1)*Math.min(1,m.width/560)).toFixed(3));
   const f=$('.foco').getBoundingClientRect();$('.foco').style.setProperty('--d',((1-lim((H-f.top)/(H*.62)))*70+3).toFixed(1)+'px')}
  else $('#mazo').style.setProperty('--a',Math.min(1,$('#mazo').clientWidth/560));
@@ -71,7 +92,7 @@ function escena(){const H=innerHeight,c=$('.cine').getBoundingClientRect();
  if(matchMedia('(hover:none)').matches)$$('.fila').forEach(e=>{const r=e.getBoundingClientRect();e.classList.toggle('va',r.top<H*.62&&r.bottom>H*.38)})}
 let pend=0;const pide=()=>{if(!pend)pend=requestAnimationFrame(()=>{pend=0;escena()})};
 addEventListener('scroll',pide,{passive:true});
-let ancho=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ancho){ancho=innerWidth;servicio(sn);demo()}hoyo(-1);pide()});
+let ancho=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ancho){ancho=innerWidth;mideHac();servicio(sn);demo()}hoyo(-1);pide()});
 // Solo se descargan los videos que se ven: tres en computadora, uno en celular
 let enCine=false;const toca=()=>$$('.tres video').forEach(v=>{if(!enCine||quieto||!v.offsetWidth)return v.pause();if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})});
 const verV=new IntersectionObserver(([e])=>{enCine=e.isIntersecting;toca()},{rootMargin:'300px'});verV.observe($('.cine'));

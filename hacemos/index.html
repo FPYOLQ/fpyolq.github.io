@@ -20,8 +20,8 @@
 </div></header>
 
 <main>
-<section class="hero" id="inicio"><div class="in">
-  <h1><span class="hac">Hacemos</span><span class="vh"> videos, fotos, posts, planes, invitaciones y páginas web</span></h1>
+<section class="hero" id="inicio"><canvas id="chispas" aria-hidden="true"></canvas><div class="in">
+  <h1><span class="hac" id="hac" data-l>Hacemos</span><span class="vh"> videos, fotos, posts, planes, invitaciones y páginas web</span></h1>
   <div class="lienzo" aria-hidden="true"><div class="sel" id="sel"><div class="pal est" id="pal">VIDEOS</div><b></b><b></b><b></b><b></b><span class="cur"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 3-8 8-3z" fill="#120E12" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><em>Chispa</em></span></div></div>
   <div class="pie"><p>Para que tu negocio o tu fiesta no se vea como todos. Lo diseñamos, lo animamos y te llega listo para publicar.</p>
   <div class="acts"><a class="btn" href="#tunombre">Anima tu nombre</a><a class="btn line" href="#planes">Ver planes</a></div></div>
@@ -50,15 +50,20 @@
   <div class="reels" id="reels"></div>
 </div></section>
 
-<section class="paper band" id="fotos"><div class="in dos">
-  <div><h2 class="foco" data-t="Fotos">Fotos</h2>
+<section class="paper arma" id="fotos"><div class="fijo2"><div class="in dos">
+  <div><h2 class="foco" data-t="Fotos">Fotos</h2><ol class="pasos" id="pasos"><li>Nos mandas tu foto</li><li>Le damos color y encuadre</li><li>Va tu logo</li><li>Entra el texto</li><li>Listo para publicar</li></ol></div>
+  <figure class="taller"><div class="post" id="post" role="img" aria-label="Una foto de cocina se convierte en un post con logo, título y botón"><img class="fo" src="m/foto.webp" alt=""><i class="gris"></i><i class="som"></i><img class="lg" src="m/logo.webp" alt=""><p class="ti">Tu cocina,<br>como la soñaste</p><span class="bo">Pide tu diseño</span><b></b><b></b><b></b><b></b></div><figcaption>Ejemplo con una foto de Cocinas y Más</figcaption></figure>
+</div></div></section>
+
+<section class="paper band pegada"><div class="in dos">
+  <div>
     <p class="gr">Mándanos las fotos de tu negocio. Las editamos y las convertimos en posts, carruseles e historias con tu logo y tus colores.</p>
     <dl class="pr"><div><dt>Post con diseño</dt><dd>$120</dd></div><div><dt>Carrusel de hasta 7 láminas</dt><dd>$249</dd></div><div><dt>Grabación en tu local, en Ciudad Obregón</dt><dd>$500</dd></div></dl>
     <a class="btn" data-wa="Hola Chispa, quiero posts con las fotos de mi negocio" href="https://wa.me/526442107795" target="_blank" rel="noopener">Quiero mis posts</a></div>
   <div class="mazo" id="mazo">
     <img src="m/post-4-a-o-b.webp" alt="Post para elegir entre dos cocinas"><img src="m/post-2-5-errores-1.webp" alt="Portada de carrusel: 5 errores al remodelar"><img src="m/post-1-airdrop.webp" alt="Post de una cocina que llega por AirDrop"><img src="m/post-6-propositos-2027.webp" alt="Post de propósitos 2027"><img src="m/post-3-no-solo-cocinas.webp" alt="Post: no solo hacemos cocinas">
     <p>Posts para Cocinas y Más</p></div>
-</div></section>
+</div><i class="salto" style="color:var(--lime)"></i></section>
 
 <section class="lime band" id="planes"><div class="in">
   <h2 class="ancho" data-l>Planes</h2>
@@ -69,7 +74,7 @@
       <ul id="inc"></ul><a class="btn" id="pq" href="https://wa.me/526442107795" target="_blank" rel="noopener"></a></div>
     <div><div class="cuenta" id="cuenta" aria-live="polite"></div><div class="fichas" id="fichas" aria-hidden="true"></div></div>
   </div>
-</div></section>
+</div><i class="salto" style="color:#FFD3E7"></i></section>
 
 <section class="rosa band" id="invitaciones"><div class="in">
   <div class="dos inv">
@@ -92,9 +97,9 @@
 
 <section class="dark band" id="tambien"><div class="in">
   <div class="otros">
-    <div class="o"><h2 class="web" id="web">Páginas web</h2><p>Desde $2,490. Con tus productos, tu mapa y pedidos a tu WhatsApp.</p></div>
-    <div class="o"><h2 class="log" data-l>Logos</h2><p>Tu marca desde cero, o tu logo de siempre con movimiento. Se cotiza.</p></div>
-    <div class="o"><h2 class="eve" data-l>Eventos</h2><p>El video de tu fiesta, editado para que lo vuelvan a ver. Se cotiza.</p></div>
+    <div class="o"><h2 class="web" id="web">Páginas web</h2><div class="pz tel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><em>Pedir</em></div><p>Desde $2,490. Con tus productos, tu mapa y pedidos a tu WhatsApp.</p></div>
+    <div class="o"><h2 class="log" data-l>Logos</h2><div class="pz marca" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="guia"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="22"/><path d="M50 0V100M0 50H100M15 15L85 85M85 15L15 85"/></g><path class="tz" pathLength="1" d="M72 50H96"/><path class="tz" pathLength="1" d="M64 64L74 74"/><path class="tz" pathLength="1" d="M50 72V96"/><path class="tz" pathLength="1" d="M36 64L26 74"/><path class="tz" pathLength="1" d="M28 50H4"/><path class="tz" pathLength="1" d="M36 36L26 26"/><path class="tz" pathLength="1" d="M50 28V4"/><path class="tz" pathLength="1" d="M64 36L74 26"/></svg></div><p>Tu marca desde cero, o tu logo de siempre con movimiento. Se cotiza.</p></div>
+    <div class="o"><h2 class="eve" data-l>Eventos</h2><div class="pz visor" aria-hidden="true"><small>REC</small><em>Boda</em><em>XV años</em><em>Bautizo</em></div><p>El video de tu fiesta, editado para que lo vuelvan a ver. Se cotiza.</p></div>
   </div>
 </div></section>
 
