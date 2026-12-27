@@ -142,36 +142,11 @@ function demo(){const t=$('#nom').value.trim()||'Tu negocio',d=$('#demo'),T=$('#
 $('#modos').innerHTML=MODO.map((m,n)=>`<button type="button" data-n="${n}">${m[0]}</button>`).join('');$('#quiero').innerHTML=QUE.map((m,n)=>`<button type="button" data-n="${n}">${m[0]}</button>`).join('');
 $('#modos').onclick=e=>{const n=e.target.dataset.n;if(n){mo=+n;demo()}};$('#quiero').onclick=e=>{const n=e.target.dataset.n;if(n){qu=+n;demo()}};
 // El nombre se escribe una vez y cambia toda la página
-function nombra(v,de){negocio=v.trim();['#neg','#nom'].forEach(s=>{if(s!==de)$(s).value=v});$('#telnom').textContent=negocio;cinta();ligas();demo()}
-$('#nom').oninput=()=>nombra($('#nom').value,'#nom');$('#neg').oninput=()=>nombra($('#neg').value,'#neg');
+function nombra(v,de){negocio=v.trim();if(de!=='#nom')$('#nom').value=v;$('#telnom').textContent=negocio;cinta();ligas();demo()}
+$('#nom').oninput=()=>nombra($('#nom').value,'#nom');
 
-// ===== El gancho: su anuncio en 7 segundos =====
-// giro, primera frase, segunda frase, botón
-const AD=[['Comida','¿Ya comiste?','Se te va a antojar','Pide hoy'],['Belleza','¿Y ese brillo?','Hoy te toca a ti','Aparta tu cita'],['Gym','¿Otra vez el lunes?','Mejor empieza hoy','Ven a entrenar'],['Tienda','¿Ya viste lo nuevo?','Lo vas a querer','Ven por el tuyo'],['Servicios','¿Te urge?','Nosotros lo resolvemos','Llámanos hoy'],['Evento','¿Ya apartaste la fecha?','Va a haber fiesta','Confirma tu lugar']];
-$('#giro').innerHTML=AD.map((a,n)=>`<option value="${n}">${a[0]}</option>`).join('');
-const dlg=$('#anuncio'),ad=$('#ad');let relojes=[],au=null,sal=null,mudo=false;
-function palabras(el,t){el.textContent='';t.split(' ').forEach((p,n)=>{const s=document.createElement('span');s.textContent=p;s.style.setProperty('--n',n);if(n)el.append(' ');el.append(s)})}
-// Parte el nombre en renglones parecidos, hasta tres, y cada uno llena el ancho
-function renglones(el,t,est,W,H){const ps=t.split(/\s+/),k=Math.min(3,ps.length),R=[];const meta=t.length/k;ps.forEach(p=>{const u=R[R.length-1];if(!u||(u.length+p.length/2>meta&&R.length<k))R.push(p);else R[R.length-1]=u+' '+p});
- el.textContent='';R.forEach((r,n)=>{const d=document.createElement('div');el.append(d);d.className='pal '+est;est==='est'?letras(d,r):d.textContent=r;cabe(d,W*(est==='est'?.82:1),H/R.length);d.style.animationDelay=.25+n*.15+'s'})}
-function ritmo(){if(mudo)return;try{au=au||new AudioContext();au.resume();sal=au.createGain();sal.gain.value=.5;sal.connect(au.destination);const t0=au.currentTime+.06;
-  const golpe=(t,f,g,d)=>{const o=au.createOscillator(),v=au.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(42,t+d);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(sal);o.start(t);o.stop(t+d)};
-  const nota=(t,f,d)=>{const o=au.createOscillator(),v=au.createGain();o.type='square';o.frequency.value=f;v.gain.setValueAtTime(.11,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(sal);o.start(t);o.stop(t+d)};
-  const rb=au.createBuffer(1,au.sampleRate*.12,au.sampleRate),c=rb.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length)**3;
-  const plato=(t,g)=>{const s=au.createBufferSource(),v=au.createGain();s.buffer=rb;v.gain.value=g;s.connect(v).connect(sal);s.start(t)};
-  const M=[220,220,330,262,220,294,330,392];for(let n=0;n<28;n++){const t=t0+n*.25;if(n%2===0)golpe(t,170,.9,.22);if(n%4===2)plato(t,.5);plato(t+.125,.13);if(n<26)nota(t,M[n%8]/(n%4?1:2),.17)}
-  golpe(t0+7,220,1,.6);nota(t0+7,440,.7);nota(t0+7,554,.7)}catch(e){}}
-function calla(){relojes.forEach(clearTimeout);relojes=[];if(sal){sal.disconnect();sal=null}}
-function acaba(){dlg.classList.add('acabo');const f=$('#fin').offsetHeight,h=ad.offsetHeight,H=dlg.clientHeight;dlg.style.setProperty('--fh',f+'px');dlg.style.setProperty('--fk',lim((H-f-36)/h,.2,1).toFixed(3))}
-function corta(n){[...ad.querySelectorAll('.es')].forEach((e,k)=>{e.classList.toggle('va',k===n);e.classList.toggle('fue',k===n-1)})}
-function anuncia(){calla();const[,g,l,b]=AD[$('#giro').value],t=negocio||'Tu negocio';if(!dlg.open){dlg.showModal();dlg.focus()}dlg.classList.remove('acabo');ad.classList.remove('toca');corta(-1);
- const W=ad.clientWidth,H=ad.clientHeight;palabras($('#a1'),g);palabras($('#a3'),l);[['#a1',.2],['#a3',.17]].forEach(([s,k])=>{const e=$(s),m=Math.max(...[...e.children].map(x=>{e.style.fontSize='100px';return x.offsetWidth}));e.style.fontSize=Math.min(W*k,H*.2,W*.84/m*100)+'px'});
- $('#a5').textContent=b;renglones($('#a2'),t,'est',W*.9,H*.56);renglones($('#a4'),t,'sub1',W*.8,H*.4);ad.offsetWidth;
- if(SIN){corta(3);acaba();return}
- ritmo();ad.classList.add('toca');[[0,0],[1500,1],[3500,2],[5000,3]].forEach(([ms,n])=>relojes.push(setTimeout(()=>corta(n),ms)));relojes.push(setTimeout(acaba,7300))}
-$('#gancho').onsubmit=e=>{e.preventDefault();$('#neg').blur();if(!negocio){$('#neg').focus();$('#neg').placeholder='Escribe el nombre aquí';return}anuncia()};
-$('#otra').onclick=anuncia;$('#cierra').onclick=()=>dlg.close();dlg.onclose=()=>{calla();corta(-1)};
-$('#mudo').onclick=()=>{mudo=!mudo;$('#mudo').setAttribute('aria-pressed',mudo);$('#mudo').setAttribute('aria-label',mudo?'Poner sonido':'Quitar sonido');if(sal)sal.gain.value=mudo?0:.5};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:$('#nom').value,mo,qu}));hot?.ready?.(d=>{if(d?.v!==undefined){mo=d.mo;qu=d.qu;nombra(d.v)}});
 demo();escena();
+// Lo que usa creador.js
+window.CHISPA={$,wa,SIN,nombra};
 }
