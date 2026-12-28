@@ -85,7 +85,9 @@ $$('main>section').forEach(s=>lejos.observe(s));
 $('#pausa').onclick=()=>{quieto=!quieto;R.classList.toggle('quieto',quieto);$('#pausa').setAttribute('aria-pressed',quieto);$('#pausa').setAttribute('aria-label',quieto?'Reanudar animaciones':'Pausar animaciones')};
 
 // ===== Trabajos =====
-$('#reels').innerHTML=[['Cocos Los Marces','cocos'],['Carnicería San Carlos','sancarlos'],['Cocinas y Más','cocinas']].map(([n,f])=>`<div class="reel"><video src="m/${f}.mp4" poster="m/${f}.jpg" preload="none" playsinline aria-label="Video de ${n}"></video><button type="button" aria-label="Ver el video de ${n}">${n}<svg viewBox="0 0 24 24" fill="#120E12" aria-hidden="true"><path d="M3 1.5v21L22 12z"/></svg></button></div>`).join('');
+/* Trabajos de clientes, el más nuevo primero. Para agregar uno: sube m/NOMBRE.mp4 y m/NOMBRE.jpg y ponlo hasta arriba. */
+const hoyS=new Date(Date.now()-252e5).toISOString().slice(0,10);
+$('#reels').innerHTML=[['Reyes Boxing','reyes'],['Cocinas y Más',hoyS<'2026-12-30'?'cocinas':'cocinas2'],['Ludwig Academia de Artes','ludwig'],['Little by Little','little'],['Carnicería San Carlos','sancarlos'],['Cocos Los Marces','cocos']].map(([n,f])=>`<div class="reel"><video src="m/${f}.mp4" poster="m/${f}.jpg" preload="none" playsinline aria-label="Video de ${n}"></video><button type="button" aria-label="Ver el video de ${n}">${n}<svg viewBox="0 0 24 24" fill="#120E12" aria-hidden="true"><path d="M3 1.5v21L22 12z"/></svg></button></div>`).join('');
 $$('.reel').forEach(c=>{const v=c.querySelector('video');c.querySelector('button').onclick=()=>{$$('.reel video').forEach(o=>o!==v&&o.pause());v.controls=true;c.classList.add('on');v.play().catch(()=>{});v.focus()};v.onended=()=>{v.controls=false;c.classList.remove('on')}});
 // La promo se quita sola al terminar el 31 de diciembre, hora de Sonora
 $('#promo').hidden=new Date()>=new Date('2027-01-01T00:00:00-07:00');
@@ -124,7 +126,6 @@ $('#modos').onclick=e=>{const n=e.target.dataset.n;if(n){mo=+n;demo()}};$('#quie
 function nombra(v,de){negocio=v.trim();if(de!=='#nom')$('#nom').value=v;$('#telnom').textContent=negocio;cinta();ligas();demo()}
 $('#nom').oninput=()=>nombra($('#nom').value,'#nom');
 
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:$('#nom').value,mo,qu}));hot?.ready?.(d=>{if(d?.v!==undefined){mo=d.mo;qu=d.qu;nombra(d.v)}});
 demo();escena();
 // Lo que usa creador.js
 window.CHISPA={$,$$,wa,SIN,nombra,quieto:()=>quieto};
