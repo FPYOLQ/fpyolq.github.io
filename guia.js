@@ -18,7 +18,7 @@ const COSA={
  inv1:['Invitación','$690','Diseño con tus fotos, música, mapa, mesa de regalos y confirmación por WhatsApp.','.pases article:nth-child(1)','quiero una invitación digital'],
  inv2:['Invitación con lista en vivo','$1,190','Un link por familia con sus pases. Ves en tu celular quién va y quién falta.','.pases article:nth-child(2)','quiero la invitación con lista en vivo'],
  inv3:['Evento completo','$1,690','QR de entrada, número de mesa y video invitación para tus estados de WhatsApp.','.pases article:nth-child(3)','quiero la invitación de evento completo'],
- web:['Página web','Desde $2,490','Con tus productos, tu mapa y pedidos a tu WhatsApp.','.otros .o:nth-child(1)','quiero una página web'],
+ web:['Página web','Desde $999','Con tus productos, tu mapa y pedidos a tu WhatsApp.','.otros .o:nth-child(1)','quiero una página web'],
  logo:['Logo','Se cotiza','Tu marca desde cero, o tu logo de siempre con movimiento.','.otros .o:nth-child(2)','quiero un logo'],
  even:['Video de tu evento','Se cotiza','El video de tu fiesta, editado para que lo vuelvan a ver.','.otros .o:nth-child(3)','quiero el video de mi evento']};
 const cosa=k=>{const c=[...COSA[k]];if(k==='promo'&&promo()){c[1]='$199';c[2]+=' Precio de promoción hasta el 31 de diciembre. Después queda en $300.';c[3]='#promo';c[4]='quiero el video promocional en $199 de fin de año'}return c};
@@ -51,7 +51,7 @@ const N={
  dudas:['Escoge tu duda o escríbela aquí abajo.',[...FAQ.map((f,n)=>[f[0],'?'+n]),['Mi duda es otra','persona']]],
  persona:[`Claro. Escríbenos por WhatsApp al ${TEL} y te contesta una persona de Chispa.`,[['Abrir WhatsApp','w:Hola Chispa, tengo una duda.'],['Volver al principio','inicio']]],
  prueba:['Escribe tu negocio, qué vendes y a cuánto. Por ejemplo: Tacos Beto, asada a $25, rojo con amarillo.\nCon eso te hago un anuncio de muestra, gratis.',[['Volver al principio','inicio']]],
- precios:[()=>`Estos son los precios, en pesos:\n\nVideo: ${promo()?'promocional $199 hasta el 31 de diciembre, ':''}reel $349, ${promo()?'':'promocional $300, '}animado $599.\nPublicaciones: post $120, carrusel $249.\nRedes al mes: $1,490, $2,490 o $3,990.\nInvitaciones: $690, $1,190 o $1,690.\nPágina web: desde $2,490.`,[['Ayúdame a escoger','nose'],['Volver al principio','inicio']]]};
+ precios:[()=>`Estos son los precios, en pesos:\n\nVideo: ${promo()?'promocional $199 hasta el 31 de diciembre, ':''}reel $349, ${promo()?'':'promocional $300, '}animado $599.\nPublicaciones: post $120, carrusel $249.\nRedes al mes: $1,490, $2,490 o $3,990.\nInvitaciones: $690, $1,190 o $1,690.\nPágina web: desde $999.`,[['Ayúdame a escoger','nose'],['Volver al principio','inicio']]]};
 const D=document,html=(t,c,h)=>{const e=D.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e};
 const mono=html('button','mono',FLAMA);mono.type='button';mono.setAttribute('aria-label','Abrir a Chispita, tu ayudante');mono.setAttribute('aria-expanded','false');
 const dice=html('div','dice no');dice.innerHTML=`<button type="button" class="dt"></button><button type="button" class="dx" aria-label="Cerrar mensaje">${X}</button>`;
