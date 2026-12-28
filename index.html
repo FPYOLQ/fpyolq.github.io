@@ -15,6 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 108 108'%3E%3Crect x='-4' y='-4' width='108' height='108' rx='26' fill='%23120E12'/%3E%3Cg stroke='%23D4FF3A' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="navidad.css">
+<script>/* Se pone sola del 1 de diciembre al 6 de enero, hora de Sonora. Para probar: ?navidad=1 o ?navidad=0 */
+(()=>{const d=new Date(Date.now()-252e5),m=d.getUTCMonth(),q=new URLSearchParams(location.search).get('navidad');if(q?q==='1':m===11||(m===0&&d.getUTCDate()<7)){document.documentElement.classList.add('navi');document.querySelector('[name=theme-color]').content='#FF3347'}})()</script>
 </head>
 <body>
 
@@ -76,7 +79,7 @@
       <ul id="inc"></ul><a class="btn" id="pq" href="https://wa.me/526442107795" target="_blank" rel="noopener"></a></div>
     <div><div class="cuenta" id="cuenta" aria-live="polite"></div><div class="fichas" id="fichas" aria-hidden="true"></div></div>
   </div>
-</div><i class="salto" style="color:#FFD3E7"></i></section>
+</div><i class="salto" style="color:var(--rosa)"></i></section>
 
 <section class="rosa band" id="invitaciones"><div class="in">
   <div class="dos inv">
@@ -103,6 +106,11 @@
     <div class="o"><h2 class="log" data-l>Logos</h2><a class="pz marca" data-wa="Hola Chispa, quiero un logo. ¿Me cotizan?" href="https://wa.me/526442107795" target="_blank" rel="noopener" aria-label="Pedir un logo por WhatsApp"><svg viewBox="0 0 100 100"><g class="guia"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="22"/><path d="M50 0V100M0 50H100M15 15L85 85M85 15L15 85"/></g><path class="tz" pathLength="1" d="M72 50H96"/><path class="tz" pathLength="1" d="M64 64L74 74"/><path class="tz" pathLength="1" d="M50 72V96"/><path class="tz" pathLength="1" d="M36 64L26 74"/><path class="tz" pathLength="1" d="M28 50H4"/><path class="tz" pathLength="1" d="M36 36L26 26"/><path class="tz" pathLength="1" d="M50 28V4"/><path class="tz" pathLength="1" d="M64 36L74 26"/></svg></a><p>Tu marca desde cero, o tu logo de siempre con movimiento. Se cotiza.</p></div>
     <div class="o"><h2 class="eve" data-l>Eventos</h2><a class="pz visor" data-wa="Hola Chispa, quiero el video de mi evento. ¿Me cotizan?" href="https://wa.me/526442107795" target="_blank" rel="noopener" aria-label="Pedir el video de mi evento por WhatsApp"><small>REC</small><em>Boda</em><em>XV años</em><em>Bautizo</em></a><p>El video de tu fiesta, editado para que lo vuelvan a ver. Se cotiza.</p></div>
   </div>
+</div></section>
+
+<section class="fiestas" id="fiestas" hidden><div class="in">
+  <canvas id="arbol" role="img" aria-label="Árbol de Navidad hecho con las letras de los servicios de Chispa. Tócalo para encender las luces."></canvas>
+  <div><h2>Felices fiestas</h2><p class="gr">Que tu negocio empiece <span id="anio">el año</span> dando de qué hablar.</p><a class="btn" data-wa="Hola Chispa, quiero un video navideño para mi negocio" href="https://wa.me/526442107795" target="_blank" rel="noopener">Quiero mi video navideño</a></div>
 </div></section>
 
 <section class="pink band" id="tunombre"><div class="in">
@@ -143,6 +151,7 @@
 </dialog>
 <script src="pedido.js"></script>
 <script src="mueve.js"></script>
+<script src="navidad.js"></script>
 <script src="show.js"></script>
 <script src="creador.js"></script>
 </body>

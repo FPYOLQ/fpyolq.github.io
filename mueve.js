@@ -18,7 +18,7 @@ function cabe(el,W,H){el.style.fontSize='100px';el.style.setProperty('animation'
 
 // ===== Chispas: los mismos trazos del logo, volando =====
 const ch=$('#chispas'),cg=ch.getContext('2d');let bri=[],listo=false,cerca=true;setTimeout(()=>listo=true,1500);
-function estalla(x,y,n=26){if(SIN||quieto)return;const vacio=!bri.length;for(let k=0;k<n;k++){const a=k/n*6.283+Math.random()*.4,v=5+Math.random()*11;bri.push({x,y,a,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:12+Math.random()*24,t:1,c:['#D4FF3A','#fff','#120E12'][k%3]})}if(vacio)vuelan()}
+function estalla(x,y,n=26){if(SIN||quieto)return;const vacio=!bri.length;for(let k=0;k<n;k++){const a=k/n*6.283+Math.random()*.4,v=5+Math.random()*11;bri.push({x,y,a,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:12+Math.random()*24,t:1,c:(R.classList.contains('navi')?['#2FE073','#fff','#FFD24A']:['#D4FF3A','#fff','#120E12'])[k%3]})}if(vacio)vuelan()}
 function vuelan(){const W=ch.clientWidth,H=ch.clientHeight,dp=Math.min(devicePixelRatio||1,2);if(ch.width!==Math.round(W*dp)||ch.height!==Math.round(H*dp)){ch.width=Math.round(W*dp);ch.height=Math.round(H*dp)}
  cg.setTransform(dp,0,0,dp,0,0);cg.clearRect(0,0,W,H);cg.lineCap='round';
  bri=bri.filter(b=>b.t>0);bri.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vx*=.93;b.vy=b.vy*.93+.16;b.t-=.024;const l=b.l*b.t;cg.strokeStyle=b.c;cg.lineWidth=7*b.t+1;cg.beginPath();cg.moveTo(b.x,b.y);cg.lineTo(b.x+Math.cos(b.a)*l,b.y+Math.sin(b.a)*l);cg.stroke()});

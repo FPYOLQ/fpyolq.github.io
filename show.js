@@ -1,6 +1,6 @@
 // ===== El show de Videos: cuatro escenas que corren solas. No detiene el scroll. =====
 (()=>{
-const{$,$$,SIN,quieto}=CHISPA,cv=$('#show'),g=cv.getContext('2d'),TAU=Math.PI*2,INK='#120E12',PINK='#FF2E93',LIME='#D4FF3A',PAPER='#F7F5F0';
+const{$,$$,SIN,quieto}=CHISPA,cv=$('#show'),g=cv.getContext('2d'),TAU=Math.PI*2,INK='#120E12',NAVI=document.documentElement.classList.contains('navi'),PINK=NAVI?'#FF3347':'#FF2E93',LIME=NAVI?'#2FE073':'#D4FF3A',PAPER='#F7F5F0';
 const DUR=[2.4,3,2.8,3.4],TOT=DUR.reduce((a,b)=>a+b),bt=$$('#cortes button');let W=0,H=0,t=SIN?4.6:0,antes=0,cerca=false,gira=false;
 const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sale=x=>1-(1-lim(x))**4,rebota=x=>{x=lim(x);return 1+2.7*(x-1)**3+1.7*(x-1)**2};
 const letra=(s,f='Anton')=>g.font=f==='Anybody'?`900 ${s}px Anybody`:f==='Inter'?`800 ${s}px Inter`:`${s}px Anton`;
@@ -20,7 +20,7 @@ function feed(l){g.fillStyle=PAPER;g.fillRect(0,0,W,H);const aw=Math.min(W*.74,H
  for(let i=0;i<14;i++){const y=H/2-ah/2+y0+i*paso;if(y>H||y+ah<0||i===13)continue;const x=(W-aw)/2;g.fillStyle='#DFDAD2';caja(x,y,aw,ah,26);g.fill();g.fillStyle='#C6C0B7';g.beginPath();g.arc(x+44,y+44,20,0,TAU);g.fill();caja(x+78,y+36,aw*.3,16,8);g.fill();caja(x+24,y+82,aw-48,ah*.52,16);g.fill();caja(x+24,y+ah-54,aw*.55,16,8);g.fill()}
  const y=H/2-ah/2+y0+13*paso,golpe=rebota((l-.95)/.4),c=l>.95;g.save();g.translate(W/2,y+ah/2);const k=c?1+(Math.max(W/aw,H/ah)*1.02-1)*sale((l-1)/.45):1;
  if(y<H){g.fillStyle=LIME;caja(-aw/2*k,-ah/2*k,aw*k,ah*k,26*(2-k)>0?26*(2-k):0);g.fill()}g.restore();
- if(c){g.save();g.translate(W/2,H/2);g.fillStyle='#BDEB1E';g.rotate(l*.35);for(let i=0;i<12;i++){g.beginPath();g.moveTo(0,0);g.arc(0,0,Math.max(W,H)*sale((l-1)/.5),i/12*TAU,(i+.5)/12*TAU);g.fill()}g.restore();
+ if(c){g.save();g.translate(W/2,H/2);g.fillStyle=NAVI?'#20CC61':'#BDEB1E';g.rotate(l*.35);for(let i=0;i<12;i++){g.beginPath();g.moveTo(0,0);g.arc(0,0,Math.max(W,H)*sale((l-1)/.5),i/12*TAU,(i+.5)/12*TAU);g.fill()}g.restore();
   const R=['QUE SE','DETENGAN'],s=cabe(R,W*.86,H*.74);g.textAlign='center';g.textBaseline='middle';R.forEach((r,n)=>{const p=rebota((l-1.05-n*.13)/.35);if(p<=0||l<1.05+n*.13)return;g.save();g.translate(W/2,H/2+(n-(R.length-1)/2)*s*1.06);const q=3-2*p;g.scale(q,q);g.rotate((1-p)*.2);letra(s);g.fillStyle=INK;g.fillText(r,0,s*.06);g.restore()})}
  g.restore();if(mov>.1){g.globalAlpha=mov*.5;g.fillStyle=PAPER;for(let i=0;i<9;i++)g.fillRect((i*.13+.02)*W,(i*97+l*4200)%H,3,H*.4);g.globalAlpha=1}}
 
@@ -31,9 +31,9 @@ function lleno(l){g.fillStyle=PINK;g.fillRect(0,0,W,H);const R=angosto()?['QUE L
  const f=(l-2.12)/.55;if(f>0)for(let i=0;i<16;i++){const a=i/16*TAU,r=sale(f)*Math.max(W,H)*.6;g.lineCap='round';g.lineWidth=16*(1-lim(f));g.strokeStyle=i%2?LIME:'#fff';if(g.lineWidth<1)continue;g.beginPath();g.moveTo(W/2+Math.cos(a)*r,H/2+Math.sin(a)*r);g.lineTo(W/2+Math.cos(a)*(r+60),H/2+Math.sin(a)*(r+60));g.stroke()}}
 
 // 4. Mensajes que caen y se amontonan
-const MSJ=['¿Qué precio tiene?','Quiero dos','¿Hacen envíos?','¿Abren hoy?','Apártame uno','¿Dónde están?','¡Lo quiero!','¿Aceptan tarjeta?','Mándame ubicación','¿Todavía hay?','Voy para allá','¿Me agendas?'];
+const MSJ=['¿Qué precio tiene?','Quiero dos','¿Hacen envíos?','¿Abren hoy?','Apártame uno','¿Dónde están?','¡Lo quiero!','¿Aceptan tarjeta?','Mándame ubicación','¿Todavía hay?','Voy para allá','¿Me agendas?'];if(NAVI){MSJ[1]='Es para regalo';MSJ[3]='¿Abren el 31?';MSJ[6]='¡Feliz Navidad!'}
 function chat(l){g.fillStyle=INK;g.fillRect(0,0,W,H);const s=lim(W*.03,17,30),col=angosto()?2:4,al=s*2.5,fil=Math.ceil(MSJ.length/col);letra(s,'Inter');g.textBaseline='middle';
- MSJ.forEach((m,i)=>{const p=(l-.06*i)/.55;if(p<=0)return;const c=i%col,f=Math.floor(i/col),an=g.measureText(m).width+s*1.7,cx=lim(W*(c+.5)/col+Math.sin(i*2.3)*W*.02,an/2+14,W-an/2-10),y=H*(.13+.74*(fil>1?f/(fil-1):.5)),b=rebota(p);g.save();g.translate(cx,y-(1-b)*H*1.1+Math.sin(l*3+i)*5);g.rotate((1-b)*.8+Math.sin(i*5)*.09);g.fillStyle=[ '#fff',PINK,'#fff','#FFD3E7'][i%4];caja(-an/2,-al/2,an,al,al*.36);g.fill();g.beginPath();g.moveTo(-an/2+al*.2,al*.2);g.lineTo(-an/2-al*.14,al*.62);g.lineTo(-an/2+al*.62,al*.45);g.fill();g.fillStyle=INK;g.textAlign='center';letra(s,'Inter');g.fillText(m,0,s*.05);g.restore()});
+ MSJ.forEach((m,i)=>{const p=(l-.06*i)/.55;if(p<=0)return;const c=i%col,f=Math.floor(i/col),an=g.measureText(m).width+s*1.7,cx=lim(W*(c+.5)/col+Math.sin(i*2.3)*W*.02,an/2+14,W-an/2-10),y=H*(.13+.74*(fil>1?f/(fil-1):.5)),b=rebota(p);g.save();g.translate(cx,y-(1-b)*H*1.1+Math.sin(l*3+i)*5);g.rotate((1-b)*.8+Math.sin(i*5)*.09);g.fillStyle=[ '#fff',PINK,'#fff',NAVI?'#FFD24A':'#FFD3E7'][i%4];caja(-an/2,-al/2,an,al,al*.36);g.fill();g.beginPath();g.moveTo(-an/2+al*.2,al*.2);g.lineTo(-an/2-al*.14,al*.62);g.lineTo(-an/2+al*.62,al*.45);g.fill();g.fillStyle=INK;g.textAlign='center';letra(s,'Inter');g.fillText(m,0,s*.05);g.restore()});
  const q=(l-1.15)/.4;if(q>0){const R=angosto()?['QUE TE','ESCRIBAN']:['QUE TE ESCRIBAN'],z=cabe(R,W*.84,H*.5),b=rebota(q),ah=R.length*z*1.06+z*.3;letra(z);const an=Math.max(...R.map(r=>g.measureText(r).width))+z*.4;g.save();g.translate(W/2,H/2);g.scale(b,b);g.rotate(-.035+Math.sin(l*4)*.012);g.fillStyle=LIME;caja(-an/2,-ah/2,an,ah,z*.16);g.fill();g.fillStyle=INK;g.textAlign='center';R.forEach((r,n)=>{letra(z);g.fillText(r,0,(n-(R.length-1)/2)*z*1.06+z*.06)});g.restore()}}
 
 const ESC=[muro,feed,lleno,chat];
