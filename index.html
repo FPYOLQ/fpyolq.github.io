@@ -35,14 +35,10 @@
 
 <div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
 
-<section class="cine" id="videos" aria-label="Videos">
-  <div class="fijo">
-    <div class="tres" aria-hidden="true"><video data-src="m/hero.mp4" poster="m/hero.jpg" muted loop playsinline preload="none"></video><video data-src="m/sancarlos.mp4" poster="m/sancarlos.jpg" muted loop playsinline preload="none"></video><video data-src="m/cocinas.mp4" poster="m/cocinas.jpg" muted loop playsinline preload="none"></video></div>
-    <canvas id="hoyo" aria-hidden="true"></canvas>
-    <h2 class="vh">Videos</h2>
-    <p class="sub" id="sub" aria-label="Que se detengan, que lo vean completo y que te escriban"></p>
-    <div class="tl" aria-hidden="true"><span id="tc">00:00</span><i><u id="cab"></u></i><span>00:14</span></div>
-  </div>
+<section class="show" id="videos" aria-label="Videos">
+  <h2 class="vh">Videos que detienen a la gente, que se ven completos y que hacen que te escriban</h2>
+  <canvas id="show" aria-hidden="true"></canvas>
+  <div class="cortes" id="cortes"><button type="button" aria-label="Ver la parte 1: hacemos video"><span>Video</span></button><button type="button" aria-label="Ver la parte 2: que se detengan"><span>Los detiene</span></button><button type="button" aria-label="Ver la parte 3: que lo vean completo"><span>Lo ven</span></button><button type="button" aria-label="Ver la parte 4: que te escriban"><span>Te escriben</span></button></div>
 </section>
 
 <section class="dark band"><div class="in">
@@ -147,6 +143,7 @@
 </dialog>
 <script src="pedido.js"></script>
 <script src="mueve.js"></script>
+<script src="show.js"></script>
 <script src="creador.js"></script>
 </body>
 </html>

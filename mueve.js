@@ -39,9 +39,9 @@ let sn=0;
 function servicio(n){sn=n%SERV.length;const[e,t]=SERV[sn],p=$('#pal'),L=$('.lienzo');pinta(p,e,t);
  const W=L.clientWidth-6,H=Math.min(innerHeight*(innerWidth<821?.26:.31),340);const[w,h]=cabe(p,W*(e==='est'?.91:.95),H);
  const s=$('#sel').style;s.width=Math.min(W,w*(e==='est'?1.05:1)+W*.04)+'px';s.height=h+16+'px';if(listo&&!SIN)setTimeout(()=>{const r=$('#sel').getBoundingClientRect(),z=$('.hero').getBoundingClientRect();if(cerca)estalla(r.right-z.left,r.bottom-z.top,14)},520)}
-document.fonts.ready.then(()=>{mideHac();servicio(0);demo();hoyo(-1)});
+document.fonts.ready.then(()=>{mideHac();servicio(0);demo()});
 // Las letras se piden desde el principio para que ninguna aparezca con otra fuente
-['900 20px Anybody','20px Abril','20px Bagel','20px Anton','20px Pinyon','20px Silk'].forEach(f=>document.fonts.load(f).then(()=>{mideHac();servicio(sn);demo();hoyo(-1)}));
+['900 20px Anybody','20px Abril','20px Bagel','20px Anton','20px Pinyon','20px Silk'].forEach(f=>document.fonts.load(f).then(()=>{mideHac();servicio(sn);demo()}));
 if(!SIN)setInterval(()=>{if(!quieto&&cerca&&!document.hidden)servicio(sn+1)},2700);
 
 // ===== Cinta: se acelera con el scroll =====
@@ -57,34 +57,9 @@ function corre(){const d=scrollY-ys;ys=scrollY;vel+=(d-vel)*.12;
  requestAnimationFrame(corre)}
 if(!SIN)corre();
 
-// ===== Video dentro de las letras: el lienzo negro lleva un hoyo con forma de palabra =====
-const cv=$('#hoyo'),cc=cv.getContext('2d');let pv=-2;
-const FR=[['que'],['se'],['detengan.',1],['Que'],['lo'],['vean'],['completo.',1],['Que'],['te'],['escriban.',1]];
-$('#sub').innerHTML=FR.map(([t,k])=>`<span${k?' class="k"':''}>${t==='que'?'Que':t}</span>`).join(' ');
-const GR=[[0,3],[3,7],[7,10]];
-function hoyo(p){if(p>=0&&p===pv)return;if(p<0)p=Math.max(0,pv);pv=p;
- const W=cv.clientWidth,H=cv.clientHeight,dp=Math.min(devicePixelRatio||1,2);
- if(cv.width!==Math.round(W*dp)||cv.height!==Math.round(H*dp)){cv.width=Math.round(W*dp);cv.height=Math.round(H*dp)}
- const z=SIN?0:lim(p/.45);cc.setTransform(dp,0,0,dp,0,0);cc.globalCompositeOperation='source-over';cc.clearRect(0,0,W,H);
- cv.style.visibility=z>=1?'hidden':'';
- if(z<1){cc.fillStyle='#120E12';cc.fillRect(0,0,W,H);
-  const L=W<H*.9?['VI','DEO']:['VIDEO'];cc.font='400 100px Anton, Impact, sans-serif';cc.textBaseline='alphabetic';
-  const AL=87,m=Math.max(...L.map(t=>cc.measureText(t).width));let f=(W-40)/m*100;f=Math.min(f,(H-150)/(L.length*AL*1.08)*100);
-  const alto=f*AL/100,paso=alto*1.08,y0=(H-(paso*(L.length-1)+alto))/2+alto;
-  cc.font=`400 ${f}px Anton, Impact, sans-serif`;
-  // Se entra por el palo de la I, que es macizo
-  const x0=(W-cc.measureText(L[0]).width)/2,ix=x0+cc.measureText('V').width+cc.measureText('I').width/2,iy=y0-alto/2;
-  const k=Math.exp(z*z*Math.log(Math.max(W,H)*2.6/(f*.16))),q=lim(z*1.6);
-  cc.translate(ix+(W/2-ix)*q,iy+(H/2-iy)*q);cc.scale(k,k);cc.translate(-ix,-iy);
-  cc.globalCompositeOperation='destination-out';L.forEach((t,n)=>cc.fillText(t,(W-cc.measureText(t).width)/2,y0+paso*n))}
- const s=lim((p-.5)/.42),g=p<.5?-1:Math.min(2,Math.floor(s*3)),u=s*3-g;
- [...$('#sub').children].forEach((e,n)=>{const G=GR[g],en=G&&n>=G[0]&&n<G[1];e.style.display=en?'':'none';e.classList.toggle('on',!!en&&u>=(n-G[0])/(G[1]-G[0])*.55)});
- $('#cab').style.transform=`scaleX(${p})`;$('#tc').textContent='00:'+String(Math.floor(p*14)).padStart(2,'0')}
-
 // ===== Todo lo que depende del scroll =====
 const X=[-190,-98,0,98,190];$$('#mazo img').forEach((e,n)=>{e.style.setProperty('--x',X[n]);e.style.setProperty('--r',X[n]*.085)});
-function escena(){const H=innerHeight,c=$('.cine').getBoundingClientRect();
- if(c.top<H&&c.bottom>0)hoyo(SIN?0:lim(-c.top/(c.height-H)));
+function escena(){const H=innerHeight;
  const ar=$('.arma').getBoundingClientRect();if(ar.top<H&&ar.bottom>0){const p=SIN?1:lim(-(ar.top-68)/(ar.height-H)),P=$('#post').style,f=(a,b)=>{const x=lim((p-a)/(b-a));return(x*x*(3-2*x)).toFixed(3)};
   P.setProperty('--a',f(.1,.3));P.setProperty('--b',f(.34,.46));P.setProperty('--c',f(.5,.68));P.setProperty('--d',f(.7,.78));P.setProperty('--e',f(.82,.9));
   const k=[0,.2,.4,.56,.82].filter(x=>p>=x).length;[...$('#pasos').children].forEach((e,n)=>{e.classList.toggle('ya',n<k);e.classList.toggle('ult',n===k-1)})}
@@ -96,14 +71,11 @@ function escena(){const H=innerHeight,c=$('.cine').getBoundingClientRect();
  if(matchMedia('(hover:none)').matches)$$('.fila').forEach(e=>{const r=e.getBoundingClientRect();e.classList.toggle('va',r.top<H*.62&&r.bottom>H*.38)})}
 let pend=0;const pide=()=>{if(!pend)pend=requestAnimationFrame(()=>{pend=0;escena()})};
 addEventListener('scroll',pide,{passive:true});
-let ancho=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ancho){ancho=innerWidth;mideHac();servicio(sn);demo()}hoyo(-1);pide()});
-// Solo se descargan los videos que se ven: tres en computadora, uno en celular
-let enCine=false;const toca=()=>$$('.tres video').forEach(v=>{if(!enCine||quieto||!v.offsetWidth)return v.pause();if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})});
-const verV=new IntersectionObserver(([e])=>{enCine=e.isIntersecting;toca()},{rootMargin:'300px'});verV.observe($('.cine'));
+let ancho=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ancho){ancho=innerWidth;mideHac();servicio(sn);demo()}pide()});
 // Fuera de pantalla las letras se detienen, para no gastar batería
 const lejos=new IntersectionObserver(E=>E.forEach(e=>{e.target.classList.toggle('lejos',!e.isIntersecting);if(e.target.id==='inicio')cerca=e.isIntersecting}),{rootMargin:'80px'});
 $$('main>section').forEach(s=>lejos.observe(s));
-$('#pausa').onclick=()=>{quieto=!quieto;R.classList.toggle('quieto',quieto);$('#pausa').setAttribute('aria-pressed',quieto);$('#pausa').setAttribute('aria-label',quieto?'Reanudar animaciones':'Pausar animaciones');toca()};
+$('#pausa').onclick=()=>{quieto=!quieto;R.classList.toggle('quieto',quieto);$('#pausa').setAttribute('aria-pressed',quieto);$('#pausa').setAttribute('aria-label',quieto?'Reanudar animaciones':'Pausar animaciones')};
 
 // ===== Trabajos =====
 $('#reels').innerHTML=[['Cocos Los Marces','cocos'],['Carnicería San Carlos','sancarlos'],['Cocinas y Más','cocinas']].map(([n,f])=>`<div class="reel"><video src="m/${f}.mp4" poster="m/${f}.jpg" preload="none" playsinline aria-label="Video de ${n}"></video><button type="button" aria-label="Ver el video de ${n}">${n}<svg viewBox="0 0 24 24" fill="#120E12" aria-hidden="true"><path d="M3 1.5v21L22 12z"/></svg></button></div>`).join('');
@@ -148,5 +120,5 @@ $('#nom').oninput=()=>nombra($('#nom').value,'#nom');
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:$('#nom').value,mo,qu}));hot?.ready?.(d=>{if(d?.v!==undefined){mo=d.mo;qu=d.qu;nombra(d.v)}});
 demo();escena();
 // Lo que usa creador.js
-window.CHISPA={$,wa,SIN,nombra};
+window.CHISPA={$,$$,wa,SIN,nombra,quieto:()=>quieto};
 }
