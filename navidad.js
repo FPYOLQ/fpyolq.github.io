@@ -38,5 +38,21 @@ function corre(a){if(!cerca||SIN){anda=false;return}const d=Math.min(.05,(a-ante
 cv.onpointerdown=e=>{sx=e.clientX;movio=0};cv.onpointermove=e=>{if(sx===null)return;const d=e.clientX-sx;sx=e.clientX;movio+=Math.abs(d);giro+=d*.008;vel=d*.35;if(SIN||quieto())pinta(1)};cv.onpointerup=()=>{if(sx!==null&&movio<6){luz=1;vel=5;if(SIN||quieto())pinta(1)}sx=null};cv.onpointercancel=cv.onpointerleave=()=>sx=null;
 new IntersectionObserver(([e])=>{cerca=e.isIntersecting;if(cerca&&!anda&&!SIN){anda=true;antes=performance.now();requestAnimationFrame(corre)}},{rootMargin:'60px'}).observe(cv);
 addEventListener('resize',()=>{luces();mideN();mide();pinta(1)});mide();pinta(1);document.fonts.load('40px Anton','VÁ').then(()=>pinta(1));
+// Música: cumbia con la melodía de Jingle Bells (1857, dominio público). Solo suena si la prenden.
+const bm=document.createElement('button');bm.type='button';bm.id='musica';bm.setAttribute('aria-pressed','false');bm.innerHTML='<span class="ecua" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Ponle música</b>';$('#pausa').before(bm);const esconde=ms=>{clearTimeout(bm.k);bm.k=setTimeout(()=>bm.classList.add('chico'),ms)};esconde(8000);
+const VUELTA=62.60868,calla=new Set();let ac=null,vol=null,pista=null,suena=false,carga=false;
+function oye(){if(!vol)return;const si=suena&&!calla.size;if(si)ac.resume();vol.gain.cancelScheduledValues(ac.currentTime);vol.gain.setTargetAtTime(si?.55:0,ac.currentTime,.12);clearTimeout(oye.k);if(!si)oye.k=setTimeout(()=>ac.suspend(),700)}
+function rotulo(t){bm.lastChild.textContent=t||(suena?'Quitar música':'Ponle música');bm.classList.toggle('on',suena);bm.setAttribute('aria-pressed',suena);bm.classList.remove('chico');esconde(t==='Cargando…'?6e4:t?6000:1800)}
+bm.onclick=async()=>{if(carga)return;if(pista){suena=!suena;rotulo();oye();return}
+ carga=true;rotulo('Cargando…');
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const r=await fetch('m/navidad.mp3');if(!r.ok)throw 0;const d=await r.arrayBuffer(),b=await new Promise((si,no)=>ac.decodeAudioData(d,si,no));
+  vol=ac.createGain();vol.gain.value=0;vol.connect(ac.destination);pista=ac.createBufferSource();pista.buffer=b;pista.loop=true;pista.loopStart=.1;pista.loopEnd=.1+VUELTA;pista.connect(vol);pista.start(0,.25);suena=true;rotulo();oye()}
+ catch(e){pista=null;rotulo('No cargó, toca otra vez')}carga=false};
+// Se calla cuando abren el creador, ponen un video o cambian de pestaña
+const razon=(k,si)=>{si?calla.add(k):calla.delete(k);oye()};
+$$('dialog').forEach(d=>new MutationObserver(()=>razon('creador',!!document.querySelector('dialog[open]'))).observe(d,{attributes:true,attributeFilter:['open']}));
+const vids=()=>razon('video',$$('video').some(v=>!v.paused&&!v.ended&&!v.muted));['play','pause','ended','volumechange'].forEach(e=>document.addEventListener(e,vids,true));
+document.addEventListener('visibilitychange',()=>razon('oculta',document.hidden));
+addEventListener('scroll',()=>{if(!carga&&scrollY>120)bm.classList.add('chico')},{passive:true});
 $('#neg').placeholder='Tacos Beto, asada a $25, navideño y con nieve';
 })();
