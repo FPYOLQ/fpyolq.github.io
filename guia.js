@@ -7,8 +7,8 @@ const FLAMA='<svg class="flama" viewBox="0 0 120 136" aria-hidden="true"><g clas
 // ----- lo que vende Chispa: los precios se cambian aquí -----
 const COSA={
  reel:['Reel editado','$349','Tus clips con gancho, subtítulos, música y efectos. Hasta 30 segundos.','.fila:nth-child(3)','quiero un reel editado. Ya tengo los clips'],
- promo:['Video promocional','$599','Guion, narración, tu logo animado y tus productos recortados. Hasta 35 segundos.','.fila:nth-child(2)','quiero un video promocional'],
- anim:['Video animado','$1,190','Personajes y escenarios creados para tu marca, con guion y narración. Hasta 60 segundos.','.fila:nth-child(1)','quiero un video animado a la medida'],
+ promo:['Video promocional','$300','Guion, narración, tu logo animado y tus productos recortados. Hasta 35 segundos.','.fila:nth-child(2)','quiero un video promocional'],
+ anim:['Video animado','$599','Personajes y escenarios creados para tu marca, con guion y narración. Hasta 60 segundos.','.fila:nth-child(1)','quiero un video animado a la medida'],
  post:['Post con diseño','$120','Una publicación con tu foto, tu logo y tus colores.','.pr','quiero un post con diseño'],
  carr:['Carrusel','$249','Hasta 7 láminas para explicar o enseñar varios productos.','.pr','quiero un carrusel'],
  graba:['Grabación en tu local','$500','Vamos a tu negocio y grabamos. Solo en Ciudad Obregón. La edición del video se cobra aparte.','.pr','quiero que vayan a grabar a mi local en Ciudad Obregón'],
@@ -21,7 +21,7 @@ const COSA={
  web:['Página web','Desde $2,490','Con tus productos, tu mapa y pedidos a tu WhatsApp.','.otros .o:nth-child(1)','quiero una página web'],
  logo:['Logo','Se cotiza','Tu marca desde cero, o tu logo de siempre con movimiento.','.otros .o:nth-child(2)','quiero un logo'],
  even:['Video de tu evento','Se cotiza','El video de tu fiesta, editado para que lo vuelvan a ver.','.otros .o:nth-child(3)','quiero el video de mi evento']};
-const cosa=k=>{const c=[...COSA[k]];if(k==='promo'&&promo()){c[1]='$199';c[2]+=' Precio de promoción hasta el 31 de diciembre. Después queda en $599.';c[3]='#promo';c[4]='quiero el video promocional en $199 de fin de año'}return c};
+const cosa=k=>{const c=[...COSA[k]];if(k==='promo'&&promo()){c[1]='$199';c[2]+=' Precio de promoción hasta el 31 de diciembre. Después queda en $300.';c[3]='#promo';c[4]='quiero el video promocional en $199 de fin de año'}return c};
 
 // ----- dudas: respuestas de Chispa -----
 const FAQ=[
@@ -51,7 +51,7 @@ const N={
  dudas:['Escoge tu duda o escríbela aquí abajo.',[...FAQ.map((f,n)=>[f[0],'?'+n]),['Mi duda es otra','persona']]],
  persona:[`Claro. Escríbenos por WhatsApp al ${TEL} y te contesta una persona de Chispa.`,[['Abrir WhatsApp','w:Hola Chispa, tengo una duda.'],['Volver al principio','inicio']]],
  prueba:['Escribe tu negocio, qué vendes y a cuánto. Por ejemplo: Tacos Beto, asada a $25, rojo con amarillo.\nCon eso te hago un anuncio de muestra, gratis.',[['Volver al principio','inicio']]],
- precios:[()=>`Estos son los precios, en pesos:\n\nVideo: ${promo()?'promocional $199 hasta el 31 de diciembre, ':''}reel $349, ${promo()?'':'promocional $599, '}animado $1,190.\nPublicaciones: post $120, carrusel $249.\nRedes al mes: $1,490, $2,490 o $3,990.\nInvitaciones: $690, $1,190 o $1,690.\nPágina web: desde $2,490.`,[['Ayúdame a escoger','nose'],['Volver al principio','inicio']]]};
+ precios:[()=>`Estos son los precios, en pesos:\n\nVideo: ${promo()?'promocional $199 hasta el 31 de diciembre, ':''}reel $349, ${promo()?'':'promocional $300, '}animado $599.\nPublicaciones: post $120, carrusel $249.\nRedes al mes: $1,490, $2,490 o $3,990.\nInvitaciones: $690, $1,190 o $1,690.\nPágina web: desde $2,490.`,[['Ayúdame a escoger','nose'],['Volver al principio','inicio']]]};
 const D=document,html=(t,c,h)=>{const e=D.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e};
 const mono=html('button','mono',FLAMA);mono.type='button';mono.setAttribute('aria-label','Abrir a Chispita, tu ayudante');mono.setAttribute('aria-expanded','false');
 const dice=html('div','dice no');dice.innerHTML=`<button type="button" class="dt"></button><button type="button" class="dx" aria-label="Cerrar mensaje">${X}</button>`;
