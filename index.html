@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 108 108'%3E%3Crect x='-4' y='-4' width='108' height='108' rx='26' fill='%23120E12'/%3E%3Cg stroke='%23D4FF3A' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="guia.css">
 <link rel="stylesheet" href="navidad.css">
 <script>/* Se pone sola del 1 de diciembre al 6 de enero, hora de Sonora. Para probar: ?navidad=1 o ?navidad=0 */
 (()=>{const d=new Date(Date.now()-252e5),m=d.getUTCMonth(),q=new URLSearchParams(location.search).get('navidad');if(q?q==='1':m===11||(m===0&&d.getUTCDate()<7)){document.documentElement.classList.add('navi');document.querySelector('[name=theme-color]').content='#FF3347'}})()</script>
@@ -23,7 +24,7 @@
 
 <header><div class="in">
   <a class="logo" href="#inicio" aria-label="Chispa, inicio"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg>chispa</a>
-  <nav aria-label="Secciones"><a href="#videos">Videos</a><a href="#fotos">Fotos</a><a href="#planes">Planes</a><a href="#invitaciones">Invitaciones</a></nav>
+  <nav aria-label="Secciones"><a href="#videos">Videos</a><a href="#fotos">Fotos</a><a href="#planes">Planes</a><a href="#invitaciones">Invitaciones</a><a href="#dudas">Dudas</a></nav>
   <button type="button" id="pausa" aria-pressed="false" aria-label="Pausar animaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path class="pl" d="M7 4v16l13-8z" fill="currentColor"/></svg></button>
   <a class="btn" data-wa="Hola Chispa, quiero una cotización" href="https://wa.me/526442107795" target="_blank" rel="noopener">Cotizar</a>
 </div></header>
@@ -32,11 +33,26 @@
 <section class="hero" id="inicio"><canvas id="chispas" aria-hidden="true"></canvas><div class="in">
   <h1><span class="hac" id="hac" data-l>Hacemos</span><span class="vh"> videos, fotos, posts, planes, invitaciones y páginas web</span></h1>
   <div class="lienzo" aria-hidden="true"><div class="sel" id="sel"><div class="pal est" id="pal">VIDEOS</div><b></b><b></b><b></b><b></b><span class="cur"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 3-8 8-3z" fill="#120E12" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><em>Chispa</em></span></div></div>
-  <form class="pie" id="gancho"><p>Pide tu anuncio como se lo dirías a un amigo. Lo armamos aquí mismo.</p>
+  <form class="pie" id="gancho"><div class="saluda"><button type="button" class="mono2" data-guia="inicio" aria-label="Pedirle ayuda a Chispita"></button><p>Hacemos la publicidad de tu negocio y las invitaciones de tu fiesta. Dinos qué vendes y te hago un anuncio gratis.</p></div>
   <div class="pide"><textarea id="neg" rows="2" maxlength="600" placeholder="Tacos Beto, asada a $25, rojo con amarillo, 2x1 los martes" aria-label="Escribe cómo quieres tu anuncio"></textarea><button class="btn" type="submit">Hacer mi anuncio</button></div></form>
 </div></section>
 
 <div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
+
+<section class="paper band" id="necesitas"><div class="in">
+  <h2>¿Qué necesitas?</h2>
+  <p class="gr">Toca una opción y te llevamos a los precios.</p>
+  <div class="puertas">
+    <a href="#precios" class="p1"><strong>Un video para mi negocio</strong><span>Para Facebook, Instagram, TikTok y WhatsApp.</span><b id="dvideo">Desde $349</b></a>
+    <a href="#fotos" class="p2"><strong>Publicaciones con mis fotos</strong><span>Con tu logo, tus colores y tus precios.</span><b>Desde $120</b></a>
+    <a href="#planes" class="p3"><strong>Que manejen mis redes</strong><span>Hacemos el contenido de todo el mes.</span><b>Desde $1,490 al mes</b></a>
+    <a href="#invitaciones" class="p4"><strong>Una invitación para mi fiesta</strong><span>Se manda por WhatsApp y tus invitados confirman.</span><b>Desde $690</b></a>
+    <a href="#tambien" class="p5"><strong>Una página web</strong><span>Con tus productos, tu mapa y pedidos.</span><b>Desde $2,490</b></a>
+    <button type="button" class="p6" data-guia="nose"><strong>No sé qué necesito</strong><span>Chispita te hace dos preguntas y te dice.</span><b>Ayúdame a escoger</b></button>
+  </div>
+  <h3 class="men">Así de fácil</h3>
+  <ol class="facil"><li><strong>Nos escribes por WhatsApp</strong><span>Nos cuentas qué quieres y nos mandas tus fotos y tu logo.</span></li><li><strong>Te mandamos una muestra</strong><span>La ves antes de pagar. Trae marca de agua.</span></li><li><strong>Te gusta, pagas y la recibes</strong><span>Te llega limpia y lista para publicar.</span></li></ol>
+</div></section>
 
 <section class="show" id="videos" aria-label="Videos">
   <h2 class="vh">Videos que detienen a la gente, que se ven completos y que hacen que te escriban</h2>
@@ -44,7 +60,8 @@
   <div class="cortes" id="cortes"><button type="button" aria-label="Ver la parte 1: hacemos video"><span>Video</span></button><button type="button" aria-label="Ver la parte 2: que se detengan"><span>Los detiene</span></button><button type="button" aria-label="Ver la parte 3: que lo vean completo"><span>Lo ven</span></button><button type="button" aria-label="Ver la parte 4: que te escriban"><span>Te escriben</span></button></div>
 </section>
 
-<section class="dark band"><div class="in">
+<section class="dark band" id="precios"><div class="in">
+  <h2 class="tit">Precios de video</h2>
   <div class="promo" id="promo" hidden><strong>$199</strong><p>Tu video promocional, hasta el 31 de diciembre. Después queda en $599.</p><a class="btn" data-wa="Hola Chispa, quiero el video promocional en $199 de fin de año" href="https://wa.me/526442107795" target="_blank" rel="noopener">Quiero mi video</a></div>
   <div class="filas">
     <a class="fila" data-wa="Hola Chispa, quiero un video animado a la medida" href="https://wa.me/526442107795" target="_blank" rel="noopener"><h3 data-l>Animado</h3><p>Personajes y escenarios creados para tu marca, con guion y narración. Hasta 60 segundos.</p><b>$1,190</b></a>
@@ -124,8 +141,13 @@
   <p class="msg" id="msg" aria-live="polite"></p>
   <a class="btn" id="send" href="https://wa.me/526442107795" target="_blank" rel="noopener">Mandar por WhatsApp</a>
 </div></section>
+
+<section class="paper band" id="dudas"><div class="in dud">
+  <div><h2>Dudas</h2><p class="gr">Lo que casi todos nos preguntan.</p><button type="button" class="btn" data-guia="dudas">Preguntarle a Chispita</button></div>
+  <div id="faq"></div>
+</div></section>
 </main>
-<footer><div class="in"><span>Chispa Studio, Ciudad Obregón, Sonora</span><a href="https://www.instagram.com/chispa.estudioo/" target="_blank" rel="noopener">@chispa.estudioo</a><span>WhatsApp 644 210 7795</span></div></footer>
+<footer><div class="in"><span>Chispa Studio, Ciudad Obregón, Sonora</span><a href="https://www.instagram.com/chispa.estudioo/" target="_blank" rel="noopener">@chispa.estudioo</a><span>WhatsApp 644 210 7795</span><nav class="leg" aria-label="Legal"><a href="legal.html#privacidad">Aviso de privacidad</a><a href="legal.html#terminos">Términos</a><a href="legal.html#cookies">Cookies</a></nav></div></footer>
 <dialog id="anuncio" tabindex="-1" aria-label="Crea tu anuncio">
   <div class="escena" id="escena"><canvas id="lienzo" width="720" height="1280" role="img" aria-label="Tu anuncio, con marca de agua de Chispa"></canvas>
     <button type="button" class="rd" id="otra" aria-label="Verlo desde el principio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
@@ -152,6 +174,7 @@
 <script src="pedido.js"></script>
 <script src="mueve.js"></script>
 <script src="navidad.js"></script>
+<script src="guia.js"></script>
 <script src="show.js"></script>
 <script src="creador.js"></script>
 </body>
