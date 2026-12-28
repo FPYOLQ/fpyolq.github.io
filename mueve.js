@@ -60,9 +60,6 @@ if(!SIN)corre();
 // ===== Todo lo que depende del scroll =====
 const X=[-190,-98,0,98,190];$$('#mazo img').forEach((e,n)=>{e.style.setProperty('--x',X[n]);e.style.setProperty('--r',X[n]*.085)});
 function escena(){const H=innerHeight;
- const ar=$('.arma').getBoundingClientRect();if(ar.top<H&&ar.bottom>0){const p=SIN?1:lim(-(ar.top-68)/(ar.height-H)),P=$('#post').style,f=(a,b)=>{const x=lim((p-a)/(b-a));return(x*x*(3-2*x)).toFixed(3)};
-  P.setProperty('--a',f(.1,.3));P.setProperty('--b',f(.34,.46));P.setProperty('--c',f(.5,.68));P.setProperty('--d',f(.7,.78));P.setProperty('--e',f(.82,.9));
-  const k=[0,.2,.4,.56,.82].filter(x=>p>=x).length;[...$('#pasos').children].forEach((e,n)=>{e.classList.toggle('ya',n<k);e.classList.toggle('ult',n===k-1)})}
  if(!SIN)$$('.salto').forEach(e=>{const y=e.parentNode.getBoundingClientRect().bottom;e.style.setProperty('--s',(lim((H*1.02-y)/(H*.8))**1.4).toFixed(3))});
  if(!SIN){const m=$('#mazo').getBoundingClientRect();$('#mazo').style.setProperty('--a',(lim((H-m.top)/(H*.75),.1)*Math.min(1,m.width/560)).toFixed(3));
   const f=$('.foco').getBoundingClientRect();$('.foco').style.setProperty('--d',((1-lim((H-f.top)/(H*.62)))*70+3).toFixed(1)+'px')}
@@ -72,6 +69,16 @@ function escena(){const H=innerHeight;
 let pend=0;const pide=()=>{if(!pend)pend=requestAnimationFrame(()=>{pend=0;escena()})};
 addEventListener('scroll',pide,{passive:true});
 let ancho=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ancho){ancho=innerWidth;mideHac();servicio(sn);demo()}pide()});
+// ===== Fotos: la foto se vuelve post sola, en ciclo =====
+{const IDA=6.4,QUEDA=3,VUELVE=.7,INI=[0,.1,.34,.5,.7],FINP=[.05,.32,.48,.69,1],post=$('#post'),pasos=$$('#pasos li');let t=0,antes=0,va=false,visto=false,k0=-1;
+const pinta=p=>{const f=(a,b)=>{const x=lim((p-a)/(b-a));return(x*x*(3-2*x)).toFixed(3)},v={a:f(.1,.3),b:f(.34,.46),c:f(.5,.68),d:f(.7,.78),e:f(.82,.9)};for(const n in v)post.style.setProperty('--'+n,v[n]);
+ const k=INI.filter((x,n)=>p>=(n===4?.82:x)).length;if(k!==k0){k0=k;pasos.forEach((e,n)=>{e.classList.toggle('ya',n<k);e.classList.toggle('ult',n===k-1)});post.classList.toggle('listo',k===5)}};
+const cuadro=a=>{if(!va)return;const d=Math.min(.05,(a-antes)/1000||0);antes=a;if(!quieto&&!document.hidden){t+=d;if(t>IDA+QUEDA+VUELVE)t=0;pinta(t<IDA?t/IDA:t<IDA+QUEDA?1:1-(t-IDA-QUEDA)/VUELVE)}requestAnimationFrame(cuadro)};
+const salta=n=>{t=INI[n]*IDA;pinta(SIN||quieto?FINP[n]:INI[n])};
+pasos.forEach((e,n)=>e.firstChild.onclick=()=>salta(n));post.onclick=()=>salta(k0%5);
+pinta(SIN?1:0);
+if(!SIN)new IntersectionObserver(([e])=>{if(!e.isIntersecting){va=false;return}if(!visto){visto=true;t=0}if(!va){va=true;antes=performance.now();requestAnimationFrame(cuadro)}},{threshold:.25}).observe(post)}
+
 // Fuera de pantalla las letras se detienen, para no gastar batería
 const lejos=new IntersectionObserver(E=>E.forEach(e=>{e.target.classList.toggle('lejos',!e.isIntersecting);if(e.target.id==='inicio')cerca=e.isIntersecting}),{rootMargin:'80px'});
 $$('main>section').forEach(s=>lejos.observe(s));
