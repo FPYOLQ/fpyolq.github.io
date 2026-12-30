@@ -102,33 +102,8 @@ label,.sub{margin:0;font-size:15px;font-weight:700}
 @keyframes f-rayo{from{transform:rotate(var(--a)) translateY(-50px) scaleY(.4);opacity:1}65%{opacity:1}to{transform:rotate(var(--a)) translateY(calc(var(--d) * -1));opacity:0}}
 @keyframes f-todo{0%{clip-path:circle(0 at 50% 44%)}20%,82%{clip-path:circle(150% at 50% 44%)}100%{clip-path:circle(0 at 50% 44%);visibility:hidden}}
 .solo-voz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-</style>
-</head>
-<body>
-<div id="splash" aria-hidden="true">
-  <i class="s-onda"></i>
-  <svg viewBox="0 0 100 100"><path pathLength="1" d="M50 28V4"/><path pathLength="1" d="M64 36L74 26"/><path pathLength="1" d="M72 50H96"/><path pathLength="1" d="M64 64L74 74"/><path pathLength="1" d="M50 72V96"/><path pathLength="1" d="M36 64L26 74"/><path pathLength="1" d="M28 50H4"/><path pathLength="1" d="M36 36L26 26"/></svg>
-  <div class="s-marca">chispa <span>studio</span></div>
-</div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-chispa" viewBox="0 0 100 100"><path d="M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></symbol>
-  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-atras" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
-  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol>
-  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></symbol>
-  <symbol id="i-descarga" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
-  <symbol id="i-sig" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
-</svg>
 
-<div class="app">
-
-<!-- 1. Entrar -->
-<style>
+/* Pantallas */
 #v-entrar{background:var(--rosa);padding:0;gap:0}
 #v-entrar .arriba{flex:1;padding:calc(28px + env(safe-area-inset-top)) 28px 34px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
 .marca{display:flex;align-items:center;gap:8px;font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1}
@@ -141,28 +116,6 @@ label,.sub{margin:0;font-size:15px;font-weight:700}
 .tel input{border:0;background:none;outline:none;flex:1;min-width:0;height:100%;font-weight:600;font-size:17px}
 .tel:focus-within{box-shadow:0 0 0 3px var(--rosa)}
 ::placeholder{color:#6B636B;opacity:1}
-</style>
-<section class="vista" id="v-entrar">
-  <div class="arriba">
-    <div class="marca"><svg aria-hidden="true"><use href="#i-chispa"/></svg>chispa <span>studio</span></div>
-    <div>
-      <h1 class="anton"><span>Que te</span><b>elijan</b><span>a ti.</span></h1>
-      <p style="margin:20px 0 0;font-size:17px;max-width:310px">Pide tus videos, mira tu muestra y descárgala lista para publicar.</p>
-    </div>
-  </div>
-  <form class="pie" id="f-entrar" novalidate>
-    <label for="e-negocio">¿Cómo se llama tu negocio?</label>
-    <input class="campo" id="e-negocio" autocomplete="organization" maxlength="40" placeholder="Ej. Tacos Don Chuy">
-    <label for="e-tel" style="margin-top:4px">Tu número de WhatsApp</label>
-    <div class="tel"><b>+52</b><input id="e-tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="644 123 4567"></div>
-    <p class="error" id="e-error" role="alert" hidden></p>
-    <button class="btn" type="submit" style="margin-top:4px">Entrar <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></button>
-    <p class="mini gris">Versión de prueba: entras sin código y lo que hagas se guarda solo en este teléfono.</p>
-  </form>
-</section>
-
-<!-- 2. Inicio -->
-<style>
 .cab .marca{font-size:21px}.cab .marca svg{width:22px;height:22px;color:var(--rosa)}
 .avatar{background:var(--tinta);color:var(--lima);font-weight:800;font-size:15px}
 #i-hola{font-size:clamp(32px,10vw,40px);overflow-wrap:anywhere}
@@ -189,11 +142,192 @@ label,.sub{margin:0;font-size:15px;font-weight:700}
 .instala .ico svg{width:26px;height:26px}
 .instala .x{width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0}
 .listo .mini-v{width:42px;height:56px;border-radius:10px;background:var(--lima);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.barra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.barra span{height:6px;border-radius:99px;background:var(--linea)}.barra .on{background:var(--rosa)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tres .chip{padding:0;font-size:14px}
+.aviso{display:flex;align-items:flex-start;gap:10px}
+.empuja{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.logo-t{width:56px;height:56px;border-radius:50%;background:var(--linea);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.logo-t img,.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.foto{position:relative;aspect-ratio:1/1;border-radius:14px;background:var(--linea);overflow:hidden}
+.foto button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;display:flex;align-items:flex-start;justify-content:flex-end;padding:5px}
+.foto button span,.quita{width:26px;height:26px;border-radius:50%;background:var(--tinta);color:#fff;display:flex;align-items:center;justify-content:center}
+.foto .ic,.quita .ic{width:13px;height:13px;stroke-width:3.4}
+.mas{aspect-ratio:1/1;border-radius:14px;border:2px dashed var(--tinta);background:none;display:flex;align-items:center;justify-content:center;padding:0}
+.ancho{min-height:64px;border-radius:14px;border:2px dashed var(--tinta);background:none;display:flex;align-items:center;gap:12px;padding:10px 16px;text-align:left;width:100%}
+.archivo{background:#fff;border-radius:14px;padding:0 0 0 14px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.archivo>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.archivo button{width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;padding:0}
+.tip{background:var(--lima);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.player{position:relative;width:min(100%,270px);aspect-ratio:9/16;border-radius:20px;background:var(--tinta);overflow:hidden;margin:0 auto}
+.player video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.poster{position:absolute;inset:0;background:#F2B705;padding:16px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.poster .anton{font-size:40px;overflow-wrap:anywhere}
+.poster .agua{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-28deg);font-family:Anton,Impact,sans-serif;font-size:60px;letter-spacing:.06em;line-height:1;color:rgba(255,255,255,.8);pointer-events:none}
+.lista{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:600}
+.lista li{display:flex;gap:8px;align-items:flex-start}
+.lista .ic{width:18px;height:18px;stroke-width:3.2;margin-top:2px}
+.panel{border:2px dashed var(--tinta);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.texto{background:none;border:0;min-height:44px;font-weight:600;font-size:15px;text-decoration:underline;align-self:center}
+summary{list-style:none;font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+details[open] summary .ic{transform:rotate(90deg)}
+.minis{display:flex;gap:6px;flex-wrap:wrap}.minis .foto{width:56px}
+.velo{position:fixed;inset:0;background:rgba(18,14,18,.72);display:flex;flex-direction:column;justify-content:flex-end;z-index:5}
+.hoja{background:var(--papel);border-radius:28px 28px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;width:100%;max-width:480px;margin:0 auto;max-height:92dvh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tinta);color:#fff;border-radius:18px;padding:12px 18px;font-size:14px;font-weight:600;z-index:9;width:max-content;max-width:calc(100% - 32px);text-align:center;box-shadow:0 0 0 2px var(--lima)}
+.modo{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:12px 14px;border:0;border-radius:18px;background:#fff;text-align:left}
+.sw{width:52px;height:30px;border-radius:99px;border:2px solid var(--tinta);background:#fff;position:relative;flex-shrink:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--tinta);transition:transform .15s}
+[aria-checked=true] .sw{background:var(--lima)}[aria-checked=true] .sw::after{transform:translateX(22px)}
+
+/* Cuentas, administración y asistente */
+.gira{animation:gira 1.2s linear infinite}
+#v-entrar h1{font-size:clamp(40px,13vw,54px);line-height:1.12;display:block}
+#v-entrar h1>*{display:inline-block}
+#v-entrar h1 b{font-weight:400;border:4px solid var(--tinta);padding:0 8px 4px;margin:0 2px}
+#v-entrar .arriba{gap:22px}
+.tel .ojo{width:44px;height:44px;margin-right:-10px;border:0;background:none;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
+.acepto{display:flex;align-items:center;gap:10px;min-height:44px}
+.acepto input{width:26px;height:26px;accent-color:var(--tinta);flex-shrink:0;margin:0}
+.acepto label{font-weight:600;flex:1}
+.enl{background:none;border:0;padding:0;min-height:44px;font-weight:700;text-decoration:underline}
+.btn[disabled]{opacity:.6;pointer-events:none}
+a.btn,a.chip{text-decoration:none}
+a.chip{display:inline-flex;align-items:center;color:var(--tinta)}
+.alerta{background:#FFE3EA;border:2px solid var(--rojo);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.alerta b{color:var(--rojo)}
+.pill.r{background:var(--rojo);color:#fff}.pill.g{background:var(--linea)}
+.ped{border:0;text-align:left;width:100%;gap:8px}
+.dato{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.dato span:first-child{color:var(--gris);flex-shrink:0}
+.dato span:last-child{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.fab{position:fixed;right:max(16px,calc(50vw - 224px));bottom:calc(18px + env(safe-area-inset-bottom));z-index:4;width:62px;height:62px;border-radius:50%;border:3px solid var(--tinta);background:var(--rosa);color:var(--tinta);display:flex;align-items:center;justify-content:center;padding:0;animation:flota 3s ease-in-out infinite;transition:transform .18s cubic-bezier(.3,1.8,.5,1)}
+.fab:active{transform:scale(.92)}
+.fab svg{width:32px;height:32px;animation:gira 9s linear infinite}
+@keyframes flota{50%{translate:0 -6px}}
+#h-asistente .hoja{overflow:hidden}
+#as-chat{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:120px;overflow-y:auto;margin:0 -6px;padding:2px 6px}
+.burbuja{flex-shrink:0;white-space:pre-line;align-self:flex-start;max-width:86%;background:#fff;border-radius:18px 18px 18px 6px;padding:10px 14px;font-size:15px;line-height:1.4;animation:sube .3s cubic-bezier(.2,.9,.3,1.15) both}
+.burbuja.yo{align-self:flex-end;background:var(--tinta);color:var(--lima);border-radius:18px 18px 6px 18px;font-weight:600}
+#as-opciones{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}
+#as-opciones .chip{animation:sube .3s .12s both;text-align:left;padding:8px 14px;line-height:1.25}
+.cara{width:44px;height:44px;border-radius:50%;background:var(--rosa);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cara svg{width:26px;height:26px}
+.son[aria-pressed=false]{opacity:.55}
+#v-entrar .son{background:rgba(255,255,255,.55)}
 </style>
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <i class="s-onda"></i>
+  <svg viewBox="0 0 100 100"><path pathLength="1" d="M50 28V4"/><path pathLength="1" d="M64 36L74 26"/><path pathLength="1" d="M72 50H96"/><path pathLength="1" d="M64 64L74 74"/><path pathLength="1" d="M50 72V96"/><path pathLength="1" d="M36 64L26 74"/><path pathLength="1" d="M28 50H4"/><path pathLength="1" d="M36 36L26 26"/></svg>
+  <div class="s-marca">chispa <span>studio</span></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chispa" viewBox="0 0 100 100"><path d="M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-atras" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+  <symbol id="i-descarga" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-sig" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-son" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mudo" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
+  <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-refresca" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></symbol>
+</svg>
+
+<div class="app">
+
+<!-- 0. Abriendo la cuenta -->
+<section class="vista" id="v-cargando" hidden style="align-items:center;justify-content:center;text-align:center">
+  <svg class="gira" style="width:56px;height:56px;color:var(--rosa)" aria-hidden="true"><use href="#i-chispa"/></svg>
+  <p class="mini gris" id="c-texto" role="status">Abriendo tu cuenta…</p>
+  <button class="btn linea" id="c-reintentar" data-act="reintentar" style="max-width:260px" hidden>Intentar otra vez</button>
+</section>
+
+<!-- 1. Entrar o crear cuenta -->
+<section class="vista" id="v-entrar" hidden>
+  <div class="arriba">
+    <div class="fila">
+      <div class="marca"><svg aria-hidden="true"><use href="#i-chispa"/></svg>chispa <span>studio</span></div>
+      <button class="redondo son" data-act="sonido" aria-label="Sonido" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-son"/></svg></button>
+    </div>
+    <div>
+      <h1 class="anton"><span>Que te</span> <b>elijan</b> <span>a ti.</span></h1>
+      <p style="margin:14px 0 0;font-size:16px;max-width:310px">Pide tus videos, mira tu muestra y descárgala lista para publicar.</p>
+    </div>
+  </div>
+  <form class="pie" id="f-entrar" novalidate>
+    <h2 class="anton" id="e-titulo" style="font-size:30px">Entra a tu cuenta</h2>
+    <label for="e-correo">Tu correo</label>
+    <input class="campo" id="e-correo" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120" placeholder="tucorreo@ejemplo.com">
+    <label for="e-clave" style="margin-top:4px">Tu contraseña</label>
+    <div class="tel">
+      <input id="e-clave" type="password" autocomplete="current-password" maxlength="72" placeholder="Mínimo 8 caracteres">
+      <button type="button" class="ojo" data-act="ver-clave" aria-label="Mostrar la contraseña" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-ojo"/></svg></button>
+    </div>
+    <div class="grupo" id="e-tel-g" style="gap:12px;margin-top:4px" hidden>
+      <label for="e-tel">Tu número de WhatsApp</label>
+      <div class="tel"><b>+52</b><input id="e-tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="644 123 4567"></div>
+    </div>
+    <p class="error" id="e-error" role="alert" hidden></p>
+    <p class="mini" id="e-info" role="status" style="font-weight:600" hidden></p>
+    <button class="btn" type="submit" id="e-btn" style="margin-top:4px">Entrar</button>
+    <button type="button" class="texto" id="e-cambia" data-act="modo">¿No tienes cuenta? Créala aquí</button>
+    <a class="texto" id="e-olvide" target="_blank" rel="noopener" style="display:flex;align-items:center;color:var(--gris);margin-top:-14px">Olvidé mi contraseña</a>
+  </form>
+</section>
+
+<!-- 2. Tus datos -->
+<section class="vista" id="v-perfil" hidden>
+  <div class="fila cab">
+    <div class="marca"><svg aria-hidden="true"><use href="#i-chispa"/></svg>chispa <span>studio</span></div>
+    <button class="texto" id="pf-salir" data-act="salir" style="align-self:auto">Salir</button>
+  </div>
+  <div>
+    <h1 class="anton" id="pf-titulo" style="font-size:44px">Cuéntanos de ti</h1>
+    <p class="mini gris" style="margin-top:8px">Para saber a quién le hacemos el video y cómo avisarte.</p>
+  </div>
+  <div class="grupo"><label for="pf-nombre">Tu nombre</label><input class="campo" id="pf-nombre" autocomplete="given-name" maxlength="60"></div>
+  <div class="grupo"><label for="pf-apellido">Tu apellido</label><input class="campo" id="pf-apellido" autocomplete="family-name" maxlength="60"></div>
+  <div class="grupo"><label for="pf-tel">Tu número de WhatsApp</label><div class="tel"><b>+52</b><input id="pf-tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="644 123 4567"></div></div>
+  <div class="grupo">
+    <h2 class="sub">¿Por dónde te avisamos cuando esté tu video?</h2>
+    <div class="tres">
+      <button class="chip" data-avisar="whatsapp" aria-pressed="false">WhatsApp</button>
+      <button class="chip" data-avisar="correo" aria-pressed="false">Correo</button>
+      <button class="chip" data-avisar="ambos" aria-pressed="true">Los dos</button>
+    </div>
+  </div>
+  <div class="acepto" id="pf-acepto-g">
+    <input type="checkbox" id="pf-acepto">
+    <label for="pf-acepto">Acepto el aviso de privacidad</label>
+    <button type="button" class="enl" data-act="aviso">Leerlo</button>
+  </div>
+  <div class="empuja">
+    <p class="error" id="pf-error" role="alert" hidden></p>
+    <button class="btn" id="pf-btn" data-act="guardar-perfil">Guardar y seguir</button>
+    <button class="texto" id="pf-cancelar" data-act="cancelar-perfil" hidden>Volver sin guardar</button>
+  </div>
+</section>
+
+<!-- 3. Inicio del cliente -->
 <section class="vista" id="v-inicio" hidden>
   <div class="fila cab">
     <div class="marca"><svg aria-hidden="true"><use href="#i-chispa"/></svg>chispa <span>studio</span></div>
-    <button class="redondo avatar" id="i-avatar" data-act="cuenta" aria-label="Tu cuenta">CS</button>
+    <div class="fila" style="gap:8px">
+      <button class="redondo son" data-act="sonido" aria-label="Sonido" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-son"/></svg></button>
+      <button class="redondo avatar" id="i-avatar" data-act="cuenta" aria-label="Tu cuenta">CS</button>
+    </div>
   </div>
   <div>
     <span class="mini gris" style="font-weight:600">Hola,</span>
@@ -223,17 +357,14 @@ label,.sub{margin:0;font-size:15px;font-weight:700}
     <h2 class="tit">Tus videos</h2>
     <div class="grupo" id="i-listos"></div>
   </div>
+  <div class="grupo" id="i-cancelados-g" hidden>
+    <h2 class="tit">Cancelados</h2>
+    <div class="grupo" id="i-cancelados"></div>
+  </div>
+  <span style="height:64px" aria-hidden="true"></span>
 </section>
 
-<!-- 3. Pedir video -->
-<style>
-.barra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.barra span{height:6px;border-radius:99px;background:var(--linea)}.barra .on{background:var(--rosa)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tres .chip{padding:0;font-size:14px}
-.aviso{display:flex;align-items:flex-start;gap:10px}
-.empuja{margin-top:auto;display:flex;flex-direction:column;gap:10px}
-</style>
+<!-- 4. Pedir video -->
 <section class="vista" id="v-pedir" hidden>
   <div class="grupo" style="gap:12px">
     <div class="fila">
@@ -243,6 +374,10 @@ label,.sub{margin:0;font-size:15px;font-weight:700}
     <div class="barra" aria-hidden="true"><span class="on"></span><span></span></div>
   </div>
   <h1 class="anton" style="font-size:44px">¿Qué video hacemos?</h1>
+  <div class="grupo">
+    <label for="p-negocio">¿Cómo se llama tu negocio?</label>
+    <input class="campo" id="p-negocio" autocomplete="organization" maxlength="80" placeholder="Ej. Tacos Don Chuy">
+  </div>
   <div class="grupo">
     <h2 class="sub">¿Qué quieres anunciar?</h2>
     <div class="chips">
@@ -275,22 +410,7 @@ label,.sub{margin:0;font-size:15px;font-weight:700}
   </div>
 </section>
 
-<!-- 4. Subir material -->
-<style>
-.logo-t{width:56px;height:56px;border-radius:50%;background:var(--linea);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.logo-t img,.foto img{width:100%;height:100%;object-fit:cover;display:block}
-.fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.foto{position:relative;aspect-ratio:1/1;border-radius:14px;background:var(--linea);overflow:hidden}
-.foto button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;display:flex;align-items:flex-start;justify-content:flex-end;padding:5px}
-.foto button span,.quita{width:26px;height:26px;border-radius:50%;background:var(--tinta);color:#fff;display:flex;align-items:center;justify-content:center}
-.foto .ic,.quita .ic{width:13px;height:13px;stroke-width:3.4}
-.mas{aspect-ratio:1/1;border-radius:14px;border:2px dashed var(--tinta);background:none;display:flex;align-items:center;justify-content:center;padding:0}
-.ancho{min-height:64px;border-radius:14px;border:2px dashed var(--tinta);background:none;display:flex;align-items:center;gap:12px;padding:10px 16px;text-align:left;width:100%}
-.archivo{background:#fff;border-radius:14px;padding:0 0 0 14px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
-.archivo>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.archivo button{width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;padding:0}
-.tip{background:var(--lima);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
-</style>
+<!-- 5. Subir material -->
 <section class="vista" id="v-material" hidden>
   <div class="grupo" style="gap:12px">
     <div class="fila">
@@ -315,60 +435,61 @@ label,.sub{margin:0;font-size:15px;font-weight:700}
     <div class="grupo" id="m-videos" style="gap:8px"></div>
     <button class="ancho" data-act="video" id="m-video-btn">
       <svg class="ic" aria-hidden="true" style="width:26px;height:26px;stroke-width:2.2"><use href="#i-video"/></svg>
-      <span><b style="display:block;font-size:15px">Agregar un video</b><span class="mini gris" style="font-size:13px">Con video tuyo queda con más vida.</span></span>
+      <span><b style="display:block;font-size:15px">Agregar un video</b><span class="mini gris" style="font-size:13px;display:block">Con video tuyo queda con más vida. Hasta 50 MB.</span></span>
     </button>
   </div>
   <div class="tip"><svg aria-hidden="true" style="width:22px;height:22px;flex-shrink:0;margin-top:1px"><use href="#i-chispa"/></svg><p class="mini">Con buena luz y de cerca. Entre más claras tus fotos, mejor queda tu video.</p></div>
   <div class="empuja">
     <p class="error" id="m-error" role="alert" hidden></p>
-    <button class="btn" data-act="enviar">Enviar mi pedido <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+    <button class="btn" id="m-btn" data-act="enviar">Enviar mi pedido <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></button>
   </div>
 </section>
 
-<!-- 5. Un pedido: avance, muestra y video final -->
-<style>
-.player{position:relative;width:min(100%,270px);aspect-ratio:9/16;border-radius:20px;background:var(--tinta);overflow:hidden;margin:0 auto}
-.player video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
-.poster{position:absolute;inset:0;background:#F2B705;padding:16px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.poster .anton{font-size:40px;overflow-wrap:anywhere}
-.poster .agua{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-28deg);font-family:Anton,Impact,sans-serif;font-size:60px;letter-spacing:.06em;line-height:1;color:rgba(255,255,255,.8);pointer-events:none}
-.lista{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:600}
-.lista li{display:flex;gap:8px;align-items:flex-start}
-.lista .ic{width:18px;height:18px;stroke-width:3.2;margin-top:2px}
-.panel{border:2px dashed var(--tinta);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fff}
-.texto{background:none;border:0;min-height:44px;font-weight:600;font-size:15px;text-decoration:underline;align-self:center}
-summary{list-style:none;font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
-summary::-webkit-details-marker{display:none}
-details[open] summary .ic{transform:rotate(90deg)}
-.minis{display:flex;gap:6px;flex-wrap:wrap}.minis .foto{width:56px}
-</style>
+<!-- 6. Un pedido -->
 <section class="vista" id="v-pedido" hidden>
   <div class="fila">
-    <button class="redondo" data-act="inicio" aria-label="Volver al inicio"><svg class="ic" aria-hidden="true"><use href="#i-atras"/></svg></button>
-    <div style="text-align:center"><h1 id="d-titulo" style="margin:0;font-size:16px;font-weight:700"></h1><span class="mini gris" id="d-fecha" style="font-size:13px"></span></div>
+    <button class="redondo" data-act="volver" aria-label="Volver"><svg class="ic" aria-hidden="true"><use href="#i-atras"/></svg></button>
+    <div style="text-align:center;min-width:0"><h1 id="d-titulo" style="margin:0;font-size:16px;font-weight:700;overflow-wrap:anywhere"></h1><span class="mini gris" id="d-fecha" style="font-size:13px"></span></div>
     <span style="width:44px"></span>
   </div>
   <div class="tarjeta" style="padding:16px 8px"><ol class="pasos" id="d-pasos"></ol></div>
+  <div class="alerta" id="d-alerta" hidden></div>
   <div class="grupo" id="d-cuerpo" style="gap:16px"></div>
   <details class="tarjeta" style="padding:6px 18px;gap:0">
     <summary>Lo que pediste <svg class="ic" aria-hidden="true"><use href="#i-sig"/></svg></summary>
     <div class="grupo" id="d-resumen" style="padding:4px 0 12px"></div>
   </details>
   <div class="panel" id="d-panel" hidden></div>
+  <button class="texto" id="d-ayuda" data-act="asistente">¿Dudas? Pregúntale a Chispita</button>
+</section>
+
+<!-- 7. Administración: pedidos y clientes -->
+<section class="vista" id="v-admin" hidden>
+  <div class="fila cab">
+    <div class="marca"><svg aria-hidden="true"><use href="#i-chispa"/></svg>chispa <span>studio</span></div>
+    <div class="fila" style="gap:8px">
+      <button class="redondo" data-act="refrescar" aria-label="Actualizar la lista"><svg class="ic" aria-hidden="true"><use href="#i-refresca"/></svg></button>
+      <button class="redondo avatar" id="a-avatar" data-act="cuenta" aria-label="Tu cuenta">CS</button>
+    </div>
+  </div>
+  <h1 class="anton" id="a-titulo" style="font-size:44px">Pedidos</h1>
+  <div class="chips">
+    <button class="chip" data-tab="pedidos" aria-pressed="true">Pedidos</button>
+    <button class="chip" data-tab="clientes" aria-pressed="false">Clientes</button>
+  </div>
+  <div class="tres" id="a-filtros">
+    <button class="chip" data-filtro="hacer" aria-pressed="true">Por hacer</button>
+    <button class="chip" data-filtro="cancelar" aria-pressed="false">Cancelar</button>
+    <button class="chip" data-filtro="todos" aria-pressed="false">Todos</button>
+  </div>
+  <div class="grupo" id="a-lista"></div>
 </section>
 
 </div>
 
-<!-- Hojas y avisos -->
-<style>
-.velo{position:fixed;inset:0;background:rgba(18,14,18,.72);display:flex;flex-direction:column;justify-content:flex-end;z-index:5}
-.hoja{background:var(--papel);border-radius:28px 28px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;width:100%;max-width:480px;margin:0 auto;max-height:92dvh;overflow:auto}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tinta);color:#fff;border-radius:18px;padding:12px 18px;font-size:14px;font-weight:600;z-index:9;width:max-content;max-width:calc(100% - 32px);text-align:center;box-shadow:0 0 0 2px var(--lima)}
-.modo{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:12px 14px;border:0;border-radius:18px;background:#fff;text-align:left}
-.sw{width:52px;height:30px;border-radius:99px;border:2px solid var(--tinta);background:#fff;position:relative;flex-shrink:0}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--tinta);transition:transform .15s}
-[aria-checked=true] .sw{background:var(--lima)}[aria-checked=true] .sw::after{transform:translateX(22px)}
-</style>
+<button class="fab" id="fab" data-act="asistente" aria-label="Abrir a Chispita, tu asistente" hidden><svg aria-hidden="true"><use href="#i-chispa"/></svg></button>
+
+<!-- Hojas -->
 <div class="velo" id="h-cambios" hidden>
   <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="hc-t">
     <div class="fila">
@@ -387,23 +508,55 @@ details[open] summary .ic{transform:rotate(90deg)}
     </div>
     <p class="mini gris" style="font-size:13px">Junta todo en un solo mensaje: va incluida una ronda de cambios.</p>
     <p class="error" id="hc-error" role="alert" hidden></p>
-    <button class="btn" data-act="enviar-cambios">Enviar cambios</button>
+    <button class="btn" id="hc-btn" data-act="enviar-cambios">Enviar cambios</button>
   </div>
 </div>
+
 <div class="velo" id="h-cuenta" hidden>
   <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="hq-t">
     <div class="fila" style="align-items:flex-start">
-      <div><h2 class="anton" id="hq-t" style="font-size:30px;overflow-wrap:anywhere"></h2><p class="mini gris" id="hq-tel" style="margin-top:6px"></p></div>
+      <div style="min-width:0"><h2 class="anton" id="hq-t" style="font-size:30px;overflow-wrap:anywhere"></h2><p class="mini gris" id="hq-datos" style="margin-top:6px;overflow-wrap:anywhere"></p></div>
       <button class="redondo" data-act="cerrar" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <button class="modo" id="hq-modo" role="switch" aria-checked="true" data-act="modo">
-      <span style="flex:1"><b style="display:block">Modo Chispa</b><span class="mini gris" style="font-size:13px;display:block;margin-top:2px">Para probar: te deja hacer lo que haría Chispa en cada pedido. Tus clientes no lo verán.</span></span>
+    <button class="modo" id="hq-son" role="switch" aria-checked="true" data-act="sonido">
+      <span style="flex:1"><b style="display:block">Música y sonidos</b><span class="mini gris" style="font-size:13px;display:block;margin-top:2px">Una musiquita suave mientras usas la app.</span></span>
       <span class="sw" aria-hidden="true"></span>
     </button>
-    <button class="btn linea" data-act="salir">Salir</button>
-    <button class="texto" data-act="borrar-todo">Borrar todo y empezar de nuevo</button>
+    <button class="btn linea" data-act="editar-perfil">Cambiar mis datos</button>
+    <button class="btn linea" id="hq-vista" data-act="otra-vista" hidden></button>
+    <button class="texto" data-act="salir">Salir de mi cuenta</button>
   </div>
 </div>
+
+<div class="velo" id="h-asistente" hidden>
+  <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="as-t" style="min-height:62dvh">
+    <div class="fila">
+      <div class="fila" style="justify-content:flex-start;gap:12px">
+        <span class="cara" aria-hidden="true"><svg><use href="#i-chispa"/></svg></span>
+        <div><h2 id="as-t" style="margin:0;font-size:18px;font-weight:800">Chispita</h2><span class="mini gris" style="font-size:13px">Tu asistente de Chispa</span></div>
+      </div>
+      <button class="redondo" data-act="cerrar" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="as-chat" role="log" aria-live="polite"></div>
+    <div id="as-opciones"></div>
+  </div>
+</div>
+
+<div class="velo" id="h-aviso" hidden>
+  <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="av-t">
+    <div class="fila">
+      <h2 class="anton" id="av-t" style="font-size:30px">Aviso de privacidad</h2>
+      <button class="redondo" data-act="cerrar" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="mini" style="font-size:15px">Chispa Studio, en Ciudad Obregón, Sonora, es quien cuida tus datos.</p>
+    <p class="mini" style="font-size:15px"><b>Qué te pedimos:</b> tu nombre, correo, número de WhatsApp y el material que subas (logo, fotos y videos).</p>
+    <p class="mini" style="font-size:15px"><b>Para qué:</b> solo para hacer y entregar tus videos, y para avisarte cómo va tu pedido.</p>
+    <p class="mini" style="font-size:15px"><b>Con quién se comparte:</b> con nadie. No vendemos ni regalamos tus datos. Se guardan en un servicio en la nube protegido con tu contraseña.</p>
+    <p class="mini" style="font-size:15px"><b>Tus derechos:</b> puedes pedir que corrijamos o borremos tus datos cuando quieras, por WhatsApp al 644 210 7795.</p>
+    <button class="btn" data-act="cerrar">Entendido</button>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div id="fiesta" aria-hidden="true" hidden><svg viewBox="0 0 100 100"><path d="M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26" fill="none" stroke="#120E12" stroke-width="10" stroke-linecap="round"/></svg><p class="anton"></p></div>
 <span class="solo-voz" id="voz" role="status"></span>
@@ -413,13 +566,18 @@ details[open] summary .ic{transform:rotate(90deg)}
 <input type="file" id="in-muestra" accept="video/*" hidden>
 <input type="file" id="in-final" accept="video/*" hidden>
 
+<script src="nube.js"></script>
 <script>
 (() => {
 'use strict';
 
-/* ---------- Datos ---------- */
-const CLAVE = 'chispa.studio.v1';
-const MAX_FOTOS = 5, MAX_VIDEOS = 2, MAX_MB = 100;
+/* ---------- Configuración ---------- */
+const NUBE_URL = 'https://ohzffiswisiczjxepvuu.supabase.co';
+const NUBE_LLAVE = 'sb_publishable_rX1fPIQYI6XVi9BKJuyx2w_x9N76JAn';
+const WHATS = '526442107795';
+const LINK = 'https://fpyolq.github.io/studio/';
+const CLAVE = 'chispa.studio.v2';
+const MAX_FOTOS = 5, MAX_VIDEOS = 2, MAX_MB = 50;
 const TIPOS = {
   promo:   'Video de promoción',
   nuevo:   'Video de producto nuevo',
@@ -432,30 +590,90 @@ const ESTADOS = {            // nombre corto y paso en el que va
   edicion:   ['En edición', 1],
   muestra:   ['Muestra lista', 2],
   aprobado:  ['Esperando pago', 2],
-  entregado: ['Entregado', 3]
+  entregado: ['Entregado', 3],
+  cancelado: ['Cancelado', -1]
 };
-const VISTAS = ['entrar', 'inicio', 'pedir', 'material', 'pedido'];
-
-const borradorNuevo = () => ({ tipo: 'promo', idea: '', fecha: 'semana', dia: '', fotos: [], videos: [] });
-let S = { cuenta: null, logo: null, pedidos: [], borrador: borradorNuevo(), ver: null, modoChispa: true };
+const VISTAS = ['cargando', 'entrar', 'perfil', 'inicio', 'pedir', 'material', 'pedido', 'admin'];
+const VIDEOS_OK = { 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm' };
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ic = (n) => '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
 
+/* ---------- Lo que se guarda en este teléfono (preferencias y borrador) ---------- */
+const borradorNuevo = () => ({ tipo: 'promo', negocio: '', idea: '', fecha: 'semana', dia: '', fotos: [], videos: [] });
+let L = { borrador: borradorNuevo(), ver: null, desdeAdmin: false, sonido: true, sinAviso: false, tab: 'pedidos', filtro: 'hacer', festejados: {} };
 function guardar() {
-  try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch (e) { /* sin almacenamiento: sigue en memoria */ }
+  try { localStorage.setItem(CLAVE, JSON.stringify(L)); } catch (e) { /* sin almacenamiento: sigue en memoria */ }
 }
-function cargar() {
+function cargarLocal() {
   try {
     const d = JSON.parse(localStorage.getItem(CLAVE) || 'null');
-    if (d && typeof d === 'object') S = Object.assign(S, d);
+    if (d && typeof d === 'object') L = Object.assign(L, d);
   } catch (e) { /* nada guardado */ }
-  if (!S.borrador) S.borrador = borradorNuevo();
-  if (!Array.isArray(S.pedidos)) S.pedidos = [];
+  if (!L.borrador) L.borrador = borradorNuevo();
+  if (!L.festejados) L.festejados = {};
 }
 
-/* ---------- Archivos (fotos y videos) guardados en este teléfono ---------- */
+/* ---------- Lo que viene de la nube ---------- */
+let D = { sesion: null, perfil: null, admin: false, pedidos: [], clientes: {}, abriendo: false, sinRed: false };
+let editando = false;
+const uid = () => (D.sesion ? D.sesion.user.id : null);
+const nube = window.supabase.createClient(NUBE_URL, NUBE_LLAVE);
+const bien = (r) => { if (r.error) throw r.error; return r.data; };
+const Nube = {
+  sesion: async () => bien(await nube.auth.getSession()).session,
+  registrar: (correo, clave, telefono) => nube.auth.signUp({ email: correo, password: clave, options: { data: { telefono: telefono }, emailRedirectTo: LINK } }),
+  entrar: (correo, clave) => nube.auth.signInWithPassword({ email: correo, password: clave }),
+  salir: () => nube.auth.signOut(),
+  perfil: async (id) => bien(await nube.from('perfiles').select('*').eq('id', id).maybeSingle()),
+  guardarPerfil: async (id, datos) => bien(await nube.from('perfiles').update(datos).eq('id', id).select().single()),
+  esAdmin: async () => !!bien(await nube.rpc('es_admin')),
+  pedidos: async () => bien(await nube.from('pedidos').select('*').order('creado', { ascending: false })),
+  clientes: async () => bien(await nube.from('perfiles').select('*').order('creado', { ascending: false })),
+  crearPedido: async (fila) => bien(await nube.from('pedidos').insert(fila).select().single()),
+  cambiarPedido: async (id, datos) => bien(await nube.from('pedidos').update(datos).eq('id', id).select().single()),
+  borrarPedido: async (id) => bien(await nube.from('pedidos').delete().eq('id', id)),
+  accion: async (nombre, datos) => bien(await nube.rpc(nombre, datos)),
+  subir: async (cubo, ruta, blob) => bien(await nube.storage.from(cubo).upload(ruta, blob, { contentType: blob.type || 'application/octet-stream', cacheControl: '3600', upsert: false })),
+  firmar: async (cubo, rutas) => bien(await nube.storage.from(cubo).createSignedUrls(rutas, 3600)),
+  quitar: async (cubo, rutas) => bien(await nube.storage.from(cubo).remove(rutas))
+};
+
+let ultimaCarga = 0;
+async function cargarDatos() {
+  const yo = uid();
+  const [perfil, admin, pedidos] = await Promise.all([Nube.perfil(yo), Nube.esAdmin(), Nube.pedidos()]);
+  D.perfil = perfil; D.admin = admin; D.pedidos = pedidos || [];
+  D.clientes = {};
+  if (admin) (await Nube.clientes()).forEach((c) => { D.clientes[c.id] = c; });
+  ultimaCarga = Date.now();
+}
+function limpiarDatos() {
+  D.sesion = null; D.perfil = null; D.admin = false; D.pedidos = []; D.clientes = {};
+  editando = false;
+}
+function ponerPedido(p) {
+  const k = D.pedidos.findIndex((x) => x.id === p.id);
+  if (k >= 0) D.pedidos[k] = p; else D.pedidos.unshift(p);
+}
+function traducir(e) {
+  const m = String((e && (e.message || e.error_description || e.msg)) || e || '');
+  if (/Invalid login credentials/i.test(m)) return 'El correo o la contraseña no coinciden.';
+  if (/already (been )?registered|already exists/i.test(m)) return 'Ese correo ya tiene cuenta. Entra con tu contraseña.';
+  if (/not authorized|cannot be used/i.test(m)) return 'Por ahora no pudimos crear tu cuenta con ese correo. Escríbenos por WhatsApp y lo arreglamos.';
+  if (/Email not confirmed/i.test(m)) return 'Falta confirmar tu correo. Abre el mensaje que te mandamos y toca el enlace.';
+  if (/password/i.test(m) && /(short|weak|least|characters)/i.test(m)) return 'Esa contraseña es muy corta o muy fácil. Usa al menos 8 caracteres.';
+  if (/valid email|invalid.*email|email.*invalid/i.test(m)) return 'Revisa tu correo, parece que le falta algo.';
+  if (/rate limit|too many|security purposes/i.test(m)) return 'Fueron muchos intentos seguidos. Espera un minuto y prueba otra vez.';
+  if (/fetch|network|load failed|conexi/i.test(m)) return 'No hay conexión. Revisa tu internet e intenta otra vez.';
+  if (/exceeded the maximum|too large|size/i.test(m)) return 'Ese archivo pesa demasiado. El máximo es ' + MAX_MB + ' MB.';
+  if (/mime|not supported|invalid_mime/i.test(m)) return 'Ese tipo de archivo no se puede subir.';
+  if (/^(No se pud|Este pedido|Tienes demasiados|No pudimos)/.test(m)) return m;
+  return 'Algo salió mal. Intenta otra vez.';
+}
+
+/* ---------- Archivos del borrador, guardados en este teléfono ---------- */
 const Archivos = (() => {
   const ram = new Map();
   let abierta;
@@ -503,29 +721,86 @@ const Archivos = (() => {
 })();
 
 const urls = {};
-async function urlDe(id) {
+async function urlLocal(id) {
   if (!id) return '';
   if (urls[id]) return urls[id];
   const b = await Archivos.leer(id);
   if (!b) return '';
   try { return (urls[id] = URL.createObjectURL(b)); } catch (e) { return ''; }
 }
+const firmas = {};
+async function firmarRutas(cubo, rutas) {
+  const ahora = Date.now();
+  const faltan = rutas.filter((r) => !(firmas[cubo + '/' + r] && firmas[cubo + '/' + r].hasta > ahora));
+  if (faltan.length) {
+    try {
+      (await Nube.firmar(cubo, faltan)).forEach((f, k) => {
+        if (f && f.signedUrl) firmas[cubo + '/' + (f.path || faltan[k])] = { url: f.signedUrl, hasta: ahora + 50 * 60000 };
+      });
+    } catch (e) { /* sin permiso o sin red: se queda sin imagen */ }
+  }
+  return rutas.map((r) => (firmas[cubo + '/' + r] ? firmas[cubo + '/' + r].url : ''));
+}
 async function pintarArchivos(raiz) {
   for (const el of raiz.querySelectorAll('[data-blob]')) {
     const id = el.dataset.blob;
     el.removeAttribute('data-blob');
-    const u = await urlDe(id);
+    const u = await urlLocal(id);
     if (u) el.src = u; else el.hidden = true;
+  }
+  const porCubo = {};
+  raiz.querySelectorAll('[data-ruta]').forEach((el) => { (porCubo[el.dataset.cubo] = porCubo[el.dataset.cubo] || []).push(el); });
+  for (const cubo of Object.keys(porCubo)) {
+    const els = porCubo[cubo];
+    const lista = await firmarRutas(cubo, Array.from(new Set(els.map((el) => el.dataset.ruta))));
+    const mapa = {};
+    Array.from(new Set(els.map((el) => el.dataset.ruta))).forEach((r, k) => { mapa[r] = lista[k]; });
+    els.forEach((el) => {
+      const u = mapa[el.dataset.ruta];
+      el.removeAttribute('data-ruta');
+      if (!u) { if (el.tagName !== 'A') el.hidden = true; return; }
+      if (el.tagName === 'A') el.href = u;
+      else { el.src = u; if (el.parentElement && el.parentElement.tagName === 'A') el.parentElement.href = u; }
+    });
+  }
+}
+function cargarImagen(blob) {
+  return new Promise((ok, no) => {
+    const u = URL.createObjectURL(blob);
+    const i = new Image();
+    i.onload = () => { URL.revokeObjectURL(u); ok(i); };
+    i.onerror = () => { URL.revokeObjectURL(u); no(new Error('foto')); };
+    i.src = u;
+  });
+}
+async function achicar(blob, lado, tipo) {
+  try {
+    const img = await cargarImagen(blob);
+    const k = Math.min(1, lado / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+    const g = c.getContext('2d');
+    if (tipo !== 'image/png') { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); }
+    g.drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('foto'))), tipo, 0.86));
+  } catch (e) {
+    if (/^image\/(jpeg|png|webp)$/.test(blob.type) && blob.size <= MAX_MB * 1048576) return blob;
+    throw new Error('No pudimos leer una de las fotos. Prueba con otra.');
   }
 }
 
 /* ---------- Utilidades ---------- */
-const iniciales = (n) => (n.trim().split(/\s+/).slice(0, 2).map((p) => p[0] || '').join('') || 'CS').toUpperCase();
-const telBonito = (t) => t.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
-const fechaLarga = (ms) => new Date(ms).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' });
+const iniciales = (n) => ((n || '').trim().split(/\s+/).slice(0, 2).map((p) => p[0] || '').join('') || 'CS').toUpperCase();
+const soloDigitos = (t) => String(t || '').replace(/\D/g, '').slice(-10);
+const telBonito = (t) => String(t || '').replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
+const fechaLarga = (v) => new Date(v).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' });
 const hoyISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
 const megas = (b) => (b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB');
-const pedidoVisto = () => S.pedidos.find((p) => p.id === S.ver) || null;
+const wa = (numero, texto) => 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto);
+const pedidoVisto = () => D.pedidos.find((p) => p.id === L.ver) || null;
+const misPedidos = () => D.pedidos.filter((p) => p.usuario === uid());
+const abierto = (p) => p.estado !== 'entregado' && p.estado !== 'cancelado';
+const nombreCompleto = (c) => (c ? ((c.nombre || '') + ' ' + (c.apellido || '')).trim() || c.correo : 'Cliente');
 function cuandoTexto(p) {
   if (p.fecha === 'semana') return 'Esta semana';
   if (p.fecha === 'proxima') return 'La próxima semana';
@@ -542,13 +817,25 @@ let relojToast;
 function toast(texto) {
   const t = $('toast');
   t.textContent = texto;
-  t.hidden = false;
+  t.hidden = true; void t.offsetWidth; t.hidden = false;
   clearTimeout(relojToast);
-  relojToast = setTimeout(() => { t.hidden = true; }, 3400);
+  relojToast = setTimeout(() => { t.hidden = true; }, 3600);
+}
+function ocupar(btn, texto) {
+  if (!btn) return;
+  btn.dataset.antes = btn.innerHTML;
+  btn.disabled = true;
+  btn.textContent = texto;
+}
+function liberar(btn) {
+  if (!btn) return;
+  if (btn.dataset.antes != null) { btn.innerHTML = btn.dataset.antes; delete btn.dataset.antes; }
+  btn.disabled = false;
 }
 const pocoMovimiento = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 let relojFiesta;
 function festejar(titulo, corto) {
+  Sonido.efecto('campanita', 0.5);
   if (pocoMovimiento()) return toast(corto);
   const f = $('fiesta');
   f.querySelectorAll('i').forEach((i) => i.remove());
@@ -567,21 +854,100 @@ function festejar(titulo, corto) {
   relojFiesta = setTimeout(() => { f.hidden = true; }, 1850);
 }
 function dosPasos(btn, hacer) {
-  if (btn.dataset.seguro) { hacer(); return; }
+  if (btn.dataset.seguro) { delete btn.dataset.seguro; hacer(); return; }
   btn.dataset.seguro = '1';
   const antes = btn.textContent;
   btn.textContent = '¿Seguro? Toca otra vez';
   setTimeout(() => { if (btn.isConnected && btn.dataset.seguro) { delete btn.dataset.seguro; btn.textContent = antes; } }, 4000);
 }
 
+/* ---------- Música y sonidos ---------- */
+const Sonido = (() => {
+  const VUELTA = 504000 / 44100, VOLUMEN = 0.32;
+  let ctx = null, salida = null, pista = null, pidiendo = false, pausas = 0;
+  const bufers = {};
+  const quiere = () => L.sonido !== false;
+  function contexto() {
+    if (ctx) return ctx;
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    ctx = new C();
+    salida = ctx.createGain(); salida.gain.value = 0; salida.connect(ctx.destination);
+    return ctx;
+  }
+  async function traer(nombre) {
+    if (bufers[nombre]) return bufers[nombre];
+    const datos = await (await fetch('s/' + nombre + '.mp3')).arrayBuffer();
+    return (bufers[nombre] = await new Promise((ok, no) => ctx.decodeAudioData(datos, ok, no)));
+  }
+  function nivel() {
+    if (!ctx) return;
+    const v = quiere() && pausas <= 0 ? VOLUMEN : 0;
+    salida.gain.cancelScheduledValues(ctx.currentTime);
+    salida.gain.setTargetAtTime(v, ctx.currentTime, v ? 0.8 : 0.15);
+  }
+  async function arrancar() {
+    if (!quiere() || !contexto()) return;
+    try { if (ctx.state === 'suspended') await ctx.resume(); } catch (e) { return; }
+    if (!pista && !pidiendo) {
+      pidiendo = true;
+      try {
+        const b = await traer('musica');
+        pista = ctx.createBufferSource();
+        pista.buffer = b; pista.loop = true; pista.loopStart = 0.3; pista.loopEnd = 0.3 + VUELTA;
+        pista.connect(salida); pista.start(0, 0.3);
+      } catch (e) { /* sin música: la app sigue igual */ }
+      pidiendo = false;
+    }
+    nivel();
+  }
+  function efecto(nombre, vol) {
+    if (!quiere() || !ctx || ctx.state !== 'running') return;
+    traer(nombre).then((b) => {
+      const s = ctx.createBufferSource(), g = ctx.createGain();
+      g.gain.value = vol || 0.4; s.buffer = b; s.connect(g); g.connect(ctx.destination); s.start();
+    }).catch(() => {});
+  }
+  return {
+    arrancar: arrancar,
+    efecto: efecto,
+    cambiar() { L.sonido = !quiere(); guardar(); if (L.sonido) arrancar(); else nivel(); return L.sonido; },
+    callar(si) { pausas = si ? 1 : 0; nivel(); },
+    dormir(si) { if (!ctx) return; try { if (si) ctx.suspend(); else if (quiere()) ctx.resume(); } catch (e) { /* nada */ } }
+  };
+})();
+function pintarSonido() {
+  const on = L.sonido !== false;
+  document.querySelectorAll('.son').forEach((b) => {
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', on ? 'Quitar el sonido' : 'Poner el sonido');
+    b.innerHTML = ic(on ? 'son' : 'mudo');
+  });
+  $('hq-son').setAttribute('aria-checked', String(on));
+}
+
+const sonando = new Set();
+function revisarVideos() {
+  sonando.forEach((v) => { if (!v.isConnected || v.paused || v.ended) sonando.delete(v); });
+  Sonido.callar(sonando.size > 0);
+}
+
 /* ---------- Navegación ---------- */
 let vistaAnterior = '';
+const casa = () => (D.admin ? 'admin' : 'inicio');
+function perfilCompleto() {
+  const p = D.perfil;
+  return !!(p && p.nombre && p.apellido && p.telefono && p.acepto_aviso);
+}
 function vistaActual() {
+  if (D.abriendo || D.sinRed) return 'cargando';
+  if (!D.sesion) return 'entrar';
+  if (!perfilCompleto()) return 'perfil';
   let v = location.hash.slice(1);
-  if (!VISTAS.includes(v)) v = 'inicio';
-  if (!S.cuenta) return 'entrar';
-  if (v === 'entrar') v = 'inicio';
-  if (v === 'pedido' && !pedidoVisto()) v = 'inicio';
+  if (v === 'perfil') return editando ? 'perfil' : casa();
+  if (!['inicio', 'pedir', 'material', 'pedido', 'admin'].includes(v)) v = casa();
+  if (v === 'admin' && !D.admin) v = 'inicio';
+  if (v === 'pedido' && !pedidoVisto()) v = casa();
   return v;
 }
 function ir(v) {
@@ -589,12 +955,20 @@ function ir(v) {
 }
 function pintar() {
   const v = vistaActual();
+  const entrando = v !== vistaAnterior;
   for (const n of VISTAS) $('v-' + n).hidden = n !== v;
+  if (v === 'cargando') pintarCargando();
+  if (v === 'entrar') pintarEntrar();
+  if (v === 'perfil') pintarPerfil(entrando);
   if (v === 'inicio') pintarInicio();
-  if (v === 'pedir') pintarPedir(v !== vistaAnterior);
+  if (v === 'pedir') pintarPedir(entrando);
   if (v === 'material') pintarMaterial();
   if (v === 'pedido') pintarPedido();
-  if (v !== vistaAnterior) { window.scrollTo(0, 0); vistaAnterior = v; animarEntrada(); colorBarra(v); }
+  if (v === 'admin') pintarAdmin();
+  $('fab').hidden = v !== 'inicio';
+  revisarVideos();
+  pintarSonido();
+  if (entrando) { window.scrollTo(0, 0); vistaAnterior = v; animarEntrada(); colorBarra(v); }
 }
 function animarEntrada() {
   const el = $('v-' + vistaAnterior);
@@ -605,8 +979,108 @@ function colorBarra(v) {
   const m = document.querySelector('meta[name=theme-color]');
   if (m) m.content = v === 'entrar' ? '#FF2E93' : '#F7F5F0';
 }
+function pintarCargando() {
+  $('c-texto').textContent = D.sinRed ? 'No pudimos abrir tu cuenta. Revisa tu internet.' : 'Abriendo tu cuenta…';
+  $('c-reintentar').hidden = !D.sinRed;
+}
 
-/* ---------- Inicio ---------- */
+/* ---------- Entrar y crear cuenta ---------- */
+let modo = 'entrar';
+function pintarEntrar() {
+  const crear = modo === 'crear';
+  $('e-titulo').textContent = crear ? 'Crea tu cuenta' : 'Entra a tu cuenta';
+  $('e-tel-g').hidden = !crear;
+  $('e-clave').autocomplete = crear ? 'new-password' : 'current-password';
+  if (!$('e-btn').disabled) $('e-btn').textContent = crear ? 'Crear mi cuenta' : 'Entrar';
+  $('e-cambia').textContent = crear ? 'Ya tengo cuenta. Entrar' : '¿No tienes cuenta? Créala aquí';
+  $('e-olvide').hidden = crear;
+  $('e-olvide').href = wa(WHATS, 'Hola, olvidé mi contraseña de Chispa Studio. Mi correo es: ');
+}
+async function alEntrar(e) {
+  e.preventDefault();
+  const crear = modo === 'crear';
+  const correo = $('e-correo').value.trim().toLowerCase();
+  const clave = $('e-clave').value;
+  const tel = soloDigitos($('e-tel').value);
+  error('e-error'); $('e-info').hidden = true;
+  if (!/^\S+@\S+\.\S+$/.test(correo)) return error('e-error', 'Escribe tu correo completo.');
+  if (clave.length < (crear ? 8 : 1)) return error('e-error', crear ? 'Tu contraseña necesita al menos 8 caracteres.' : 'Escribe tu contraseña.');
+  if (crear && tel.length !== 10) return error('e-error', 'Escribe tu número de WhatsApp a 10 dígitos.');
+  const btn = $('e-btn');
+  ocupar(btn, crear ? 'Creando tu cuenta…' : 'Entrando…');
+  try {
+    const r = crear ? await Nube.registrar(correo, clave, tel) : await Nube.entrar(correo, clave);
+    if (r.error) throw r.error;
+    if (crear && r.data.user && Array.isArray(r.data.user.identities) && !r.data.user.identities.length) throw new Error('User already registered');
+    if (!r.data.session) {
+      modo = 'entrar'; $('e-clave').value = '';
+      liberar(btn); pintarEntrar();
+      $('e-info').textContent = 'Te mandamos un correo para confirmar tu cuenta. Ábrelo, toca el enlace y vuelve aquí para entrar.';
+      $('e-info').hidden = false;
+      return;
+    }
+    D.sesion = r.data.session;
+    await cargarDatos();
+    $('f-entrar').reset();
+    liberar(btn);
+    modo = 'entrar';
+    ir(casa());
+  } catch (er) {
+    D.sesion = null;
+    liberar(btn); pintarEntrar();
+    error('e-error', traducir(er));
+  }
+}
+async function salir() {
+  cerrarHojas();
+  try { await Nube.salir(); } catch (e) { /* sin red: igual cerramos aquí */ }
+  limpiarDatos();
+  L.ver = null; L.desdeAdmin = false; guardar();
+  ir('entrar');
+}
+
+/* ---------- Tus datos ---------- */
+let avisar = 'ambos';
+function pintarPerfil(entrando) {
+  const p = D.perfil || {};
+  if (entrando) {
+    $('pf-nombre').value = p.nombre || ''; $('pf-apellido').value = p.apellido || '';
+    $('pf-tel').value = telBonito(p.telefono || ''); $('pf-acepto').checked = false;
+    avisar = p.avisar || 'ambos'; error('pf-error');
+  }
+  $('pf-titulo').textContent = editando ? 'Tus datos' : 'Cuéntanos de ti';
+  $('pf-acepto-g').hidden = !!p.acepto_aviso;
+  $('pf-salir').hidden = editando;
+  $('pf-cancelar').hidden = !editando;
+  $('pf-btn').textContent = editando ? 'Guardar' : 'Guardar y seguir';
+  document.querySelectorAll('[data-avisar]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.avisar === avisar)));
+}
+async function guardarPerfil(btn) {
+  const nombre = $('pf-nombre').value.trim(), apellido = $('pf-apellido').value.trim(), tel = soloDigitos($('pf-tel').value);
+  const yaAcepto = !!(D.perfil && D.perfil.acepto_aviso);
+  if (nombre.length < 2) return error('pf-error', 'Escribe tu nombre.');
+  if (apellido.length < 2) return error('pf-error', 'Escribe tu apellido.');
+  if (tel.length !== 10) return error('pf-error', 'Escribe tu número de WhatsApp a 10 dígitos.');
+  if (!yaAcepto && !$('pf-acepto').checked) return error('pf-error', 'Para seguir, acepta el aviso de privacidad.');
+  error('pf-error');
+  ocupar(btn, 'Guardando…');
+  try {
+    const datos = { nombre: nombre, apellido: apellido, telefono: tel, avisar: avisar };
+    if (!yaAcepto) datos.acepto_aviso = new Date().toISOString();
+    D.perfil = await Nube.guardarPerfil(uid(), datos);
+    if (D.admin) D.clientes[D.perfil.id] = D.perfil;
+    const primera = !editando;
+    editando = false;
+    liberar(btn);
+    ir(casa());
+    if (primera) festejar('¡Bienvenido!', 'Tu cuenta quedó lista.'); else toast('Datos guardados.');
+  } catch (e) {
+    liberar(btn);
+    error('pf-error', traducir(e));
+  }
+}
+
+/* ---------- Inicio del cliente ---------- */
 function pasosHTML(p) {
   const paso = ESTADOS[p.estado][1];
   return PASOS.map((nombre, k) => {
@@ -617,38 +1091,44 @@ function pasosHTML(p) {
 }
 const etiqueta = (p) => (p.estado === 'edicion' && p.pend ? 'Aplicando cambios' : ESTADOS[p.estado][0]);
 function tarjetaPedido(p) {
-  const boton = p.estado === 'muestra'
+  const boton = p.estado === 'muestra' && !p.cancelar
     ? '<button class="btn lima" data-act="ver" data-id="' + p.id + '" style="min-height:50px;font-size:16px">' + ic('play') + 'Ver mi muestra</button>'
     : '<button class="btn linea" data-act="ver" data-id="' + p.id + '" style="min-height:50px;font-size:16px">Ver pedido</button>';
-  return '<article class="tarjeta"><div class="fila"><b style="font-size:17px">' + esc(TIPOS[p.tipo]) + '</b><span class="pill">' + etiqueta(p) + '</span></div>'
+  return '<article class="tarjeta"><div class="fila"><div style="min-width:0"><b style="font-size:17px;display:block">' + esc(TIPOS[p.tipo]) + '</b><span class="mini gris" style="font-size:13px">' + esc(p.negocio) + ' · #' + p.folio + '</span></div>'
+    + '<span class="pill' + (p.cancelar ? ' r' : '') + '">' + (p.cancelar ? 'Por cancelar' : etiqueta(p)) + '</span></div>'
     + '<ol class="pasos">' + pasosHTML(p) + '</ol>' + boton + '</article>';
 }
+const filaPedido = (p, sub, icono) => '<button class="tarjeta listo" data-act="ver" data-id="' + p.id + '"><span class="mini-v" aria-hidden="true">' + ic(icono) + '</span>'
+  + '<span style="flex:1;min-width:0"><b style="display:block">' + esc(TIPOS[p.tipo]) + '</b><span class="mini gris" style="font-size:13px">' + esc(p.negocio) + ' · ' + sub + '</span></span>' + ic('sig') + '</button>';
 function pintarInicio() {
-  $('i-hola').textContent = S.cuenta.negocio;
-  $('i-avatar').textContent = iniciales(S.cuenta.negocio);
+  const nombre = (D.perfil && D.perfil.nombre) || '';
+  $('i-hola').textContent = nombre;
+  $('i-avatar').textContent = iniciales(nombreCompleto(D.perfil));
   pintarAvisoInstalar();
-  const enProceso = S.pedidos.filter((p) => p.estado !== 'entregado');
-  const listos = S.pedidos.filter((p) => p.estado === 'entregado');
+  const mios = misPedidos();
+  const enProceso = mios.filter(abierto), listos = mios.filter((p) => p.estado === 'entregado'), cancelados = mios.filter((p) => p.estado === 'cancelado');
   $('i-proceso').innerHTML = enProceso.length
     ? enProceso.map(tarjetaPedido).join('')
     : '<p class="vacio">Aún no tienes pedidos en proceso. Pide un video y aquí verás cómo va.</p>';
   $('i-listos-g').hidden = !listos.length;
-  $('i-listos').innerHTML = listos.map((p) =>
-    '<button class="tarjeta listo" data-act="ver" data-id="' + p.id + '"><span class="mini-v" aria-hidden="true">' + ic('play') + '</span>'
-    + '<span style="flex:1;min-width:0"><b style="display:block">' + esc(TIPOS[p.tipo]) + '</b><span class="mini gris" style="font-size:13px">Entregado · listo para descargar</span></span>' + ic('sig') + '</button>').join('');
+  $('i-listos').innerHTML = listos.map((p) => filaPedido(p, 'listo para descargar', 'play')).join('');
+  $('i-cancelados-g').hidden = !cancelados.length;
+  $('i-cancelados').innerHTML = cancelados.map((p) => filaPedido(p, 'cancelado', 'x')).join('');
 }
 
 /* ---------- Paso 1: pedir ---------- */
 function pintarPedir(entrando) {
-  const b = S.borrador;
+  const b = L.borrador;
+  if (entrando && !b.negocio && D.perfil && D.perfil.negocio) b.negocio = D.perfil.negocio;
   document.querySelectorAll('[data-tipo]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.tipo === b.tipo)));
   document.querySelectorAll('[data-fecha]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.fecha === b.fecha)));
   $('p-dia-g').hidden = b.fecha !== 'dia';
   $('p-dia').min = hoyISO();
-  if (entrando) { $('p-idea').value = b.idea; $('p-dia').value = b.dia; error('p-error'); }
+  if (entrando) { $('p-negocio').value = b.negocio; $('p-idea').value = b.idea; $('p-dia').value = b.dia; error('p-error'); }
 }
 function aMaterial() {
-  const b = S.borrador;
+  const b = L.borrador;
+  if (b.negocio.trim().length < 2) return error('p-error', 'Escribe el nombre de tu negocio.');
   if (b.idea.trim().length < 5) return error('p-error', 'Cuéntanos en una frase qué quieres anunciar.');
   if (b.fecha === 'dia' && !b.dia) return error('p-error', 'Elige el día en que lo necesitas.');
   error('p-error');
@@ -658,10 +1138,10 @@ function aMaterial() {
 /* ---------- Paso 2: material ---------- */
 let recien = new Set();
 function pintarMaterial() {
-  const b = S.borrador;
-  $('m-logo').innerHTML = S.logo ? '<img alt="Tu logo" data-blob="' + S.logo + '">' : ic('foto');
-  $('m-logo-txt').textContent = S.logo ? 'Ya lo tenemos guardado.' : 'Súbelo una vez y queda guardado.';
-  $('m-logo-btn').textContent = S.logo ? 'Cambiar' : 'Subir';
+  const b = L.borrador, logo = D.perfil && D.perfil.logo;
+  $('m-logo').innerHTML = logo ? '<img alt="Tu logo" data-ruta="' + esc(logo) + '" data-cubo="material">' : ic('foto');
+  $('m-logo-txt').textContent = logo ? 'Ya lo tenemos guardado.' : 'Súbelo una vez y queda guardado.';
+  $('m-logo-btn').textContent = logo ? 'Cambiar' : 'Subir';
   $('m-cuenta').textContent = b.fotos.length + ' de ' + MAX_FOTOS;
   $('m-fotos').innerHTML = b.fotos.map((id, k) =>
     '<div class="foto' + (recien.has(id) ? ' nueva' : '') + '"><img alt="Foto ' + (k + 1) + '" data-blob="' + id + '"><button data-act="quitar-foto" data-id="' + id + '" aria-label="Quitar foto ' + (k + 1) + '"><span>' + ic('x') + '</span></button></div>').join('')
@@ -676,62 +1156,102 @@ async function alElegirLogo(input) {
   const f = input.files[0];
   input.value = '';
   if (!f || !f.type.startsWith('image/')) return;
-  const viejo = S.logo;
-  S.logo = await Archivos.poner(f);
-  if (viejo) Archivos.quitar(viejo);
-  guardar(); pintarMaterial();
+  toast('Subiendo tu logo…');
+  try {
+    const img = await achicar(f, 1200, f.type === 'image/png' ? 'image/png' : 'image/jpeg');
+    const ruta = uid() + '/logo-' + Date.now() + (img.type === 'image/png' ? '.png' : '.jpg');
+    await Nube.subir('material', ruta, img);
+    const viejo = D.perfil.logo;
+    D.perfil = await Nube.guardarPerfil(uid(), { logo: ruta });
+    if (viejo) Nube.quitar('material', [viejo]).catch(() => {});
+    if (vistaAnterior === 'material') pintarMaterial();
+    toast('Logo guardado.');
+  } catch (e) { toast(traducir(e)); }
 }
 async function alElegirFotos(input) {
   const elegidas = Array.from(input.files).filter((f) => f.type.startsWith('image/'));
   input.value = '';
-  const caben = MAX_FOTOS - S.borrador.fotos.length;
-  for (const f of elegidas.slice(0, caben)) { const id = await Archivos.poner(f); S.borrador.fotos.push(id); recien.add(id); }
+  const caben = MAX_FOTOS - L.borrador.fotos.length;
+  for (const f of elegidas.slice(0, caben)) { const id = await Archivos.poner(f); L.borrador.fotos.push(id); recien.add(id); }
   if (elegidas.length > caben) toast('Máximo ' + MAX_FOTOS + ' fotos por video.');
   error('m-error'); guardar(); pintarMaterial();
+}
+function videoValido(f) {
+  if (!f) return false;
+  if (!VIDEOS_OK[f.type]) { toast('Ese video no se puede subir. Prueba con uno en MP4 o MOV.'); return false; }
+  if (f.size > MAX_MB * 1048576) { toast('Ese video pesa más de ' + MAX_MB + ' MB. Manda uno más corto.'); return false; }
+  return true;
 }
 async function alElegirVideo(input) {
   const f = input.files[0];
   input.value = '';
-  if (!f || !f.type.startsWith('video/')) return;
-  if (f.size > MAX_MB * 1048576) return toast('En esta versión de prueba, máximo ' + MAX_MB + ' MB por video.');
-  S.borrador.videos.push({ id: await Archivos.poner(f), nombre: f.name, peso: f.size });
+  if (!videoValido(f)) return;
+  L.borrador.videos.push({ id: await Archivos.poner(f), nombre: f.name, peso: f.size, tipo: f.type });
   error('m-error'); guardar(); pintarMaterial();
 }
-function enviarPedido() {
-  const b = S.borrador;
+async function enviarPedido(btn) {
+  const b = L.borrador, yo = uid();
   if (b.fotos.length < 3 && !b.videos.length) return error('m-error', 'Sube al menos 3 fotos o un video para poder armarlo.');
-  const p = { id: 'p' + Date.now().toString(36), tipo: b.tipo, idea: b.idea.trim(), fecha: b.fecha, dia: b.dia, fotos: b.fotos, videos: b.videos,
-    estado: 'recibido', creado: Date.now(), muestra: null, final: null, cambios: [], ronda: false, pend: false };
-  S.pedidos.unshift(p);
-  S.borrador = borradorNuevo();
-  S.ver = p.id;
-  guardar();
-  ir('pedido');
-  festejar('¡Pedido enviado!', 'Pedido enviado.');
+  error('m-error');
+  const id = crypto.randomUUID();
+  const total = b.fotos.length + b.videos.length;
+  let hechos = 0;
+  ocupar(btn, 'Subiendo tu material…');
+  try {
+    const fotos = [], videos = [];
+    for (const blobId of b.fotos) {
+      const original = await Archivos.leer(blobId);
+      if (!original) throw new Error('No pudimos leer una de las fotos. Prueba con otra.');
+      const ruta = yo + '/' + id + '/foto-' + (fotos.length + 1) + '.jpg';
+      await Nube.subir('material', ruta, await achicar(original, 2000, 'image/jpeg'));
+      fotos.push(ruta);
+      btn.textContent = 'Subiendo ' + (++hechos) + ' de ' + total + '…';
+    }
+    for (const v of b.videos) {
+      const original = await Archivos.leer(v.id);
+      if (!original) throw new Error('No pudimos leer el video. Prueba con otro.');
+      const ruta = yo + '/' + id + '/video-' + (videos.length + 1) + '.' + (VIDEOS_OK[original.type] || 'mp4');
+      await Nube.subir('material', ruta, original);
+      videos.push({ ruta: ruta, nombre: v.nombre, peso: v.peso });
+      btn.textContent = 'Subiendo ' + (++hechos) + ' de ' + total + '…';
+    }
+    const p = await Nube.crearPedido({ id: id, tipo: b.tipo, negocio: b.negocio.trim(), idea: b.idea.trim(), fecha: b.fecha, dia: b.fecha === 'dia' ? b.dia : null, fotos: fotos, videos: videos });
+    ponerPedido(p);
+    if (D.perfil && D.perfil.negocio !== p.negocio) Nube.guardarPerfil(yo, { negocio: p.negocio }).then((x) => { D.perfil = x; }).catch(() => {});
+    b.fotos.forEach((x) => Archivos.quitar(x)); b.videos.forEach((v) => Archivos.quitar(v.id));
+    L.borrador = borradorNuevo(); L.ver = p.id; L.desdeAdmin = false;
+    guardar();
+    liberar(btn);
+    ir('pedido');
+    festejar('¡Pedido enviado!', 'Pedido enviado.');
+  } catch (e) {
+    liberar(btn);
+    error('m-error', traducir(e));
+  }
 }
 
 /* ---------- Un pedido ---------- */
 function reproductor(p, cual) {
-  const v = cual === 'final' ? p.final : p.muestra;
-  if (!v) return '';
-  if (v === 'ejemplo') {
-    return '<div class="player" role="img" aria-label="Video de ejemplo"><div class="poster"><span class="pill t">Ejemplo, sin video real</span>'
-      + '<div class="anton">' + esc(S.cuenta.negocio) + '</div>' + (cual === 'final' ? '' : '<div class="agua" aria-hidden="true">CHISPA</div>') + '</div></div>';
-  }
-  return '<div class="player"><video controls playsinline preload="metadata"' + (cual === 'final' ? '' : ' controlslist="nodownload" disablepictureinpicture') + ' data-blob="' + v + '"></video></div>';
+  const ruta = cual === 'final' ? p.final : p.muestra;
+  if (!ruta) return '';
+  return '<div class="player"><video controls playsinline preload="metadata"' + (cual === 'final' ? '' : ' controlslist="nodownload" disablepictureinpicture') + ' data-ruta="' + esc(ruta) + '" data-cubo="entregas"></video></div>';
 }
 const aviso = (titulo, texto) => '<div class="tarjeta" style="gap:8px"><h2 class="anton" style="font-size:30px">' + titulo + '</h2><p class="mini" style="font-size:15px">' + texto + '</p></div>';
-function cuerpoPedido(p) {
-  if (p.estado === 'recibido') return aviso('Ya lo recibimos', 'Revisamos tu material y empezamos a editar. Aquí mismo vas a ver cómo va.');
-  if (p.estado === 'edicion' && p.pend) return aviso('Aplicando tus cambios', 'En cuanto esté la nueva versión, la ves aquí.');
-  if (p.estado === 'edicion') return aviso('Estamos editando', 'Lo entregamos de 48 a 72 horas después de recibir tu material.');
+const quieroCancelar = '<button class="texto" data-act="as-cancelar">Ya no quiero este pedido</button>';
+function cuerpoPedido(p, comoAdmin) {
+  const puede = !comoAdmin && !p.cancelar;
+  if (p.estado === 'cancelado') return aviso('Pedido cancelado', comoAdmin ? 'Este pedido quedó cancelado.' : 'Este pedido se canceló. Si fue un error, escríbenos y lo vemos.');
+  if (p.estado === 'recibido') return aviso('Ya lo recibimos', 'Revisamos tu material y empezamos a editar. Aquí mismo vas a ver cómo va.') + (puede ? quieroCancelar : '');
+  if (p.estado === 'edicion' && p.pend) return aviso('Aplicando tus cambios', 'En cuanto esté la nueva versión, la ves aquí.') + (puede ? quieroCancelar : '');
+  if (p.estado === 'edicion') return aviso('Estamos editando', 'Lo entregamos de 48 a 72 horas después de recibir tu material.') + (puede ? quieroCancelar : '');
   if (p.estado === 'muestra') {
     return reproductor(p, 'muestra')
       + '<p class="mini gris" style="text-align:center">Trae marca de agua porque es muestra. Te llega limpia cuando la pagas.</p>'
-      + '<button class="btn lima" data-act="aprobar">' + ic('check') + 'Me gusta, lo quiero</button>'
-      + (p.ronda
-        ? '<p class="mini gris" style="text-align:center;font-size:13px">Ya usaste tu ronda de cambios. Si necesitas otro, escríbenos y lo cotizamos antes.</p>'
-        : '<button class="btn linea" data-act="cambios">Pedir cambios</button><p class="mini gris" style="text-align:center;font-size:13px">Va incluida una ronda de cambios.</p>');
+      + (puede ? '<button class="btn lima" data-act="aprobar">' + ic('check') + 'Me gusta, lo quiero</button>'
+        + (p.ronda
+          ? '<p class="mini gris" style="text-align:center;font-size:13px">Ya usaste tu ronda de cambios. Si necesitas otro, escríbenos y lo cotizamos antes.</p>'
+          : '<button class="btn linea" data-act="cambios">Pedir cambios</button><p class="mini gris" style="text-align:center;font-size:13px">Va incluida una ronda de cambios.</p>')
+        + quieroCancelar : '');
   }
   if (p.estado === 'aprobado') {
     return aviso('¡Qué bueno que te gustó!', 'Te mandamos los datos de pago por WhatsApp. Cuando llegue tu pago, aquí aparece tu video sin marca de agua.') + reproductor(p, 'muestra');
@@ -739,72 +1259,155 @@ function cuerpoPedido(p) {
   return '<h2 class="anton" style="font-size:44px">Listo para publicar</h2>' + reproductor(p, 'final')
     + '<ul class="lista"><li>' + ic('check') + 'Sin marca de agua</li><li>' + ic('check') + 'Vertical, para reels e historias</li><li>' + ic('check') + 'Es tuyo para siempre</li></ul>'
     + '<button class="btn" data-act="descargar">' + ic('descarga') + 'Descargar video</button>'
-    + '<button class="btn linea" data-act="pedir">Pedir otro video</button>';
+    + (comoAdmin ? '' : '<button class="btn linea" data-act="pedir">Pedir otro video</button>');
 }
-function panelChispa(p) {
-  let h = '<b>Panel de Chispa</b><span class="mini gris" style="font-size:13px">Solo para probar: aquí haces lo que haría Chispa. Se quita desde tu cuenta.</span>';
-  if (p.estado === 'recibido') h += '<button class="btn" data-act="c-edicion">Pasar a En edición</button>';
-  if (p.estado === 'edicion') h += '<button class="btn" data-act="c-muestra">Subir la muestra (con marca)</button><button class="btn linea" data-act="c-ejemplo">Usar una muestra de ejemplo</button>';
-  if (p.estado === 'muestra') h += '<p class="mini">Esperando a que el cliente apruebe o pida cambios.</p>';
-  if (p.estado === 'aprobado') h += '<button class="btn" data-act="c-final">Subir video final (ya pagó)</button><button class="btn linea" data-act="c-pagado">Marcar pagado sin subir video</button>';
+function panelAdmin(p) {
+  const c = D.clientes[p.usuario];
+  let h = '<b>Cliente</b>';
+  if (c) {
+    const texto = p.estado === 'muestra' ? 'Hola ' + c.nombre + ', ya está lista la muestra de tu video de ' + p.negocio + '. La puedes ver aquí: ' + LINK
+      : p.estado === 'entregado' ? 'Hola ' + c.nombre + ', tu video de ' + p.negocio + ' ya está listo. Lo puedes descargar aquí: ' + LINK
+      : p.estado === 'aprobado' ? 'Hola ' + c.nombre + ', qué gusto que te haya gustado tu video de ' + p.negocio + '. Te paso los datos para el pago.'
+      : 'Hola ' + c.nombre + ', te escribo de Chispa por tu pedido #' + p.folio + ' de ' + p.negocio + '.';
+    const prefiere = { whatsapp: 'WhatsApp', correo: 'Correo', ambos: 'WhatsApp y correo' }[c.avisar] || 'WhatsApp';
+    h += '<div class="dato"><span>Nombre</span><span>' + esc(nombreCompleto(c)) + '</span></div>'
+      + '<div class="dato"><span>WhatsApp</span><span>' + esc(telBonito(c.telefono)) + '</span></div>'
+      + '<div class="dato"><span>Correo</span><span>' + esc(c.correo) + '</span></div>'
+      + '<div class="dato"><span>Avisarle por</span><span>' + prefiere + '</span></div>'
+      + '<div class="chips">'
+      + (c.telefono ? '<a class="chip" target="_blank" rel="noopener" href="' + esc(wa('52' + c.telefono, texto)) + '">Avisar por WhatsApp</a>' : '')
+      + (c.correo ? '<a class="chip" href="' + esc('mailto:' + c.correo + '?subject=' + encodeURIComponent('Tu video de Chispa') + '&body=' + encodeURIComponent(texto)) + '">Avisar por correo</a>' : '')
+      + '</div>';
+  } else h += '<p class="mini gris">No encontramos sus datos.</p>';
+  h += '<b style="margin-top:6px">Qué sigue</b>';
+  if (p.cancelar && p.estado !== 'cancelado') h += '<button class="btn" data-act="c-cancelar">Cancelar el pedido</button><button class="btn linea" data-act="c-seguir">Seguir con el pedido</button>';
+  if (p.estado === 'recibido') h += '<button class="btn' + (p.cancelar ? ' linea' : '') + '" data-act="c-edicion">Pasar a En edición</button>';
+  if (p.estado === 'edicion') h += '<button class="btn' + (p.cancelar ? ' linea' : '') + '" data-act="c-muestra">Subir la muestra (con marca)</button>';
+  if (p.estado === 'muestra') h += '<p class="mini">Esperando a que el cliente la apruebe o pida cambios.</p><button class="btn linea" data-act="c-muestra">Subir otra muestra</button>';
+  if (p.estado === 'aprobado') h += '<p class="mini">Le gustó. Falta su pago.</p><button class="btn" data-act="c-final">Subir video final (ya pagó)</button>';
   if (p.estado === 'entregado') h += '<p class="mini">Pedido cerrado.</p>';
+  if (p.estado === 'cancelado') h += '<p class="mini">Pedido cancelado.</p>';
   return h + '<button class="texto" data-act="c-borrar">Borrar este pedido</button>';
 }
 function pintarPedido() {
   const p = pedidoVisto();
-  if (p.estado === 'entregado' && !p.festejado) { p.festejado = true; guardar(); festejar('¡Tu video está listo!', 'Tu video está listo.'); }
+  const comoAdmin = D.admin && L.desdeAdmin;
+  if (!comoAdmin && p.usuario === uid() && p.estado === 'entregado' && !L.festejados[p.id]) {
+    L.festejados[p.id] = 1; guardar();
+    festejar('¡Tu video está listo!', 'Tu video está listo.');
+  }
   $('d-titulo').textContent = TIPOS[p.tipo];
-  $('d-fecha').textContent = 'Pedido el ' + fechaLarga(p.creado);
+  $('d-fecha').textContent = '#' + p.folio + ' · ' + p.negocio;
   $('d-pasos').innerHTML = pasosHTML(p);
-  $('d-cuerpo').innerHTML = cuerpoPedido(p);
-  $('d-resumen').innerHTML = '<p class="mini">' + esc(p.idea) + '</p><p class="mini gris">' + esc(cuandoTexto(p)) + '</p>'
-    + (p.fotos.length ? '<div class="minis">' + p.fotos.map((id, k) => '<div class="foto"><img alt="Foto ' + (k + 1) + '" data-blob="' + id + '"></div>').join('') + '</div>' : '')
-    + p.videos.map((v) => '<p class="mini gris">Video: ' + esc(v.nombre) + '</p>').join('')
-    + p.cambios.map((c) => '<p class="mini"><b>Cambios que pediste:</b> ' + esc([c.tipos.join(', '), c.texto].filter(Boolean).join('. ')) + '</p>').join('');
-  $('d-panel').hidden = !S.modoChispa;
-  $('d-panel').innerHTML = S.modoChispa ? panelChispa(p) : '';
+  const pide = p.cancelar && p.estado !== 'cancelado';
+  $('d-alerta').hidden = !pide;
+  $('d-alerta').innerHTML = !pide ? '' : comoAdmin
+    ? '<b>Quiere cancelar este pedido</b><span class="mini">Motivo: ' + esc(p.cancelar) + '</span>'
+    : '<b>Pediste cancelar este pedido</b><span class="mini">Chispa lo revisa y te confirma por WhatsApp.</span>';
+  $('d-cuerpo').innerHTML = cuerpoPedido(p, comoAdmin);
+  $('d-resumen').innerHTML = '<p class="mini"><b>' + esc(p.negocio) + '</b></p><p class="mini">' + esc(p.idea) + '</p><p class="mini gris">' + esc(cuandoTexto(p)) + ' · pedido el ' + fechaLarga(p.creado) + '</p>'
+    + (p.fotos.length ? '<div class="minis">' + p.fotos.map((r, k) => '<a class="foto" target="_blank" rel="noopener"><img alt="Foto ' + (k + 1) + '" data-ruta="' + esc(r) + '" data-cubo="material"></a>').join('') + '</div>' : '')
+    + (p.videos.length ? '<div class="chips">' + p.videos.map((v) => '<a class="chip" target="_blank" rel="noopener" data-ruta="' + esc(v.ruta) + '" data-cubo="material">Ver ' + esc(v.nombre) + '</a>').join('') + '</div>' : '')
+    + p.cambios.map((c) => '<p class="mini"><b>Cambios pedidos:</b> ' + esc([(c.tipos || []).join(', '), c.texto].filter(Boolean).join('. ')) + '</p>').join('');
+  $('d-ayuda').hidden = comoAdmin;
+  $('d-panel').hidden = !comoAdmin;
+  $('d-panel').innerHTML = comoAdmin ? panelAdmin(p) : '';
   pintarArchivos($('v-pedido'));
 }
-function cambiarEstado(p, cambios, aviso) {
-  Object.assign(p, cambios);
-  guardar(); pintarPedido(); window.scrollTo(0, 0);
-  if (aviso) toast(aviso);
+async function conPedido(btn, textoOcupado, hacer, listo) {
+  ocupar(btn, textoOcupado);
+  try {
+    const p = await hacer(pedidoVisto());
+    if (p) ponerPedido(p);
+    pintarPedido(); window.scrollTo(0, 0);
+    if (listo) toast(listo);
+  } catch (e) {
+    liberar(btn);
+    toast(traducir(e));
+  }
 }
 async function alElegirEntrega(input, cual) {
   const f = input.files[0];
   input.value = '';
   const p = pedidoVisto();
-  if (!p || !f || !f.type.startsWith('video/')) return;
-  if (f.size > MAX_MB * 1048576) return toast('En esta versión de prueba, máximo ' + MAX_MB + ' MB por video.');
-  const viejo = p[cual];
-  const id = await Archivos.poner(f);
-  if (viejo && viejo !== 'ejemplo') Archivos.quitar(viejo);
-  if (cual === 'muestra') cambiarEstado(p, { muestra: id, estado: 'muestra', pend: false }, 'Muestra lista para el cliente.');
-  else cambiarEstado(p, { final: id, estado: 'entregado' }, '');
+  if (!p || !videoValido(f)) return;
+  const panel = $('d-panel');
+  panel.inert = true;
+  toast('Subiendo el video. No cierres la app…');
+  try {
+    const ruta = p.id + '/' + cual + '-' + Date.now() + '.' + VIDEOS_OK[f.type];
+    await Nube.subir('entregas', ruta, f);
+    const viejo = p[cual];
+    ponerPedido(await Nube.cambiarPedido(p.id, cual === 'muestra' ? { muestra: ruta, estado: 'muestra', pend: false } : { final: ruta, estado: 'entregado' }));
+    if (viejo) Nube.quitar('entregas', [viejo]).catch(() => {});
+    toast(cual === 'muestra' ? 'Muestra lista. Avísale al cliente.' : 'Entregado. Avísale al cliente.');
+  } catch (e) { toast(traducir(e)); }
+  panel.inert = false;
+  if (vistaAnterior === 'pedido') { pintarPedido(); window.scrollTo(0, 0); }
+}
+
+/* ---------- Administración ---------- */
+function pintarAdmin() {
+  $('a-avatar').textContent = iniciales(nombreCompleto(D.perfil));
+  const clientes = L.tab === 'clientes';
+  document.querySelectorAll('[data-tab]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.tab === L.tab)));
+  document.querySelectorAll('[data-filtro]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filtro === L.filtro)));
+  $('a-titulo').textContent = clientes ? 'Clientes' : 'Pedidos';
+  $('a-filtros').hidden = clientes;
+  const porCancelar = D.pedidos.filter((p) => p.cancelar && p.estado !== 'cancelado');
+  document.querySelector('[data-filtro=cancelar]').textContent = 'Cancelar' + (porCancelar.length ? ' (' + porCancelar.length + ')' : '');
+  if (clientes) {
+    const lista = Object.values(D.clientes).sort((a, b) => (a.creado < b.creado ? 1 : -1));
+    $('a-lista').innerHTML = lista.length ? lista.map((c) => {
+      const n = D.pedidos.filter((p) => p.usuario === c.id).length;
+      return '<article class="tarjeta" style="gap:8px"><div class="fila"><b style="font-size:17px;overflow-wrap:anywhere">' + esc(nombreCompleto(c)) + '</b><span class="pill g">' + n + (n === 1 ? ' pedido' : ' pedidos') + '</span></div>'
+        + '<span class="mini gris" style="overflow-wrap:anywhere">' + esc(c.correo) + ' · desde el ' + fechaLarga(c.creado) + '</span>'
+        + (c.telefono ? '<a class="chip" style="align-self:flex-start" target="_blank" rel="noopener" href="' + esc(wa('52' + c.telefono, 'Hola ' + (c.nombre || '') + ', te escribo de Chispa.')) + '">WhatsApp ' + esc(telBonito(c.telefono)) + '</a>' : '')
+        + '</article>';
+    }).join('') : '<p class="vacio">Todavía no se registra nadie.</p>';
+    return;
+  }
+  const lista = L.filtro === 'cancelar' ? porCancelar : L.filtro === 'todos' ? D.pedidos : D.pedidos.filter(abierto);
+  $('a-lista').innerHTML = lista.length ? lista.map((p) =>
+    '<button class="tarjeta ped" data-act="ver-admin" data-id="' + p.id + '"><div class="fila"><b style="font-size:17px;min-width:0;overflow-wrap:anywhere">#' + p.folio + ' · ' + esc(p.negocio) + '</b><span class="pill' + (p.estado === 'cancelado' ? ' g' : '') + '">' + etiqueta(p) + '</span></div>'
+    + '<span class="mini gris">' + esc(nombreCompleto(D.clientes[p.usuario])) + ' · ' + esc(TIPOS[p.tipo]) + ' · ' + fechaLarga(p.creado) + '</span>'
+    + (p.cancelar && p.estado !== 'cancelado' ? '<span class="pill r" style="align-self:flex-start">Quiere cancelar</span>' : '') + '</button>').join('')
+    : '<p class="vacio">' + (L.filtro === 'cancelar' ? 'Nadie ha pedido cancelar.' : L.filtro === 'todos' ? 'Todavía no hay pedidos.' : 'No hay pedidos por hacer.') + '</p>';
+}
+async function refrescar(silencio) {
+  if (!D.sesion) return;
+  const antes = JSON.stringify([D.pedidos, D.perfil, D.admin]);
+  try {
+    await cargarDatos();
+    if (JSON.stringify([D.pedidos, D.perfil, D.admin]) !== antes && !document.querySelector('.velo:not([hidden])') && !['perfil', 'pedir', 'material'].includes(vistaAnterior)) pintar();
+    if (!silencio) toast('Lista actualizada.');
+  } catch (e) { if (!silencio) toast(traducir(e)); }
 }
 
 /* ---------- Descarga ---------- */
-async function descargar() {
+async function descargar(btn) {
   const p = pedidoVisto();
   if (!p || !p.final) return;
-  if (p.final === 'ejemplo') return toast('El ejemplo no trae archivo. Sube un video final para probar la descarga.');
-  const blob = await Archivos.leer(p.final);
-  if (!blob) return toast('No encontramos el archivo en este teléfono.');
-  const ext = /webm/.test(blob.type) ? 'webm' : /quicktime/.test(blob.type) ? 'mov' : 'mp4';
-  const nombre = (S.cuenta.negocio.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'video') + '-chispa.' + ext;
+  ocupar(btn, 'Preparando tu video…');
   try {
+    const u = (await firmarRutas('entregas', [p.final]))[0];
+    if (!u) throw new Error('No se pudo abrir el video');
+    const blob = await (await fetch(u)).blob();
+    const ext = (p.final.match(/\.(\w+)$/) || [0, 'mp4'])[1];
+    const nombre = (p.negocio.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'video') + '-chispa.' + ext;
     const a = document.createElement('a');
-    a.href = await urlDe(p.final); a.download = nombre;
+    a.href = URL.createObjectURL(blob); a.download = nombre;
     document.body.appendChild(a); a.click(); a.remove();
     toast('Descargando tu video.');
   } catch (e) { toast('No se pudo descargar. Mantén presionado el video y elige guardar.'); }
+  liberar(btn);
 }
 
 /* ---------- Ponerla en la pantalla de inicio ---------- */
 let invitacion = null;
 const yaInstalada = () => !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 function pintarAvisoInstalar() {
-  const ver = !S.sinAviso && !yaInstalada();
+  const ver = !L.sinAviso && !yaInstalada();
   $('i-instala').hidden = !ver;
   if (!ver) return;
   const ua = navigator.userAgent;
@@ -814,8 +1417,8 @@ function pintarAvisoInstalar() {
     : /iPhone|iPad|iPod/.test(ua) ? 'En Safari toca Compartir y luego «Agregar a inicio».'
     : 'En el menú de tu navegador elige «Agregar a pantalla de inicio» o «Instalar app».';
 }
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); invitacion = e; if (S.cuenta) pintarAvisoInstalar(); });
-window.addEventListener('appinstalled', () => { invitacion = null; if (S.cuenta) pintarAvisoInstalar(); });
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); invitacion = e; if (vistaAnterior === 'inicio') pintarAvisoInstalar(); });
+window.addEventListener('appinstalled', () => { invitacion = null; if (vistaAnterior === 'inicio') pintarAvisoInstalar(); });
 async function instalar() {
   if (!invitacion) return;
   invitacion.prompt();
@@ -827,13 +1430,13 @@ async function instalar() {
 /* ---------- Hojas ---------- */
 let quienAbrio = null;
 function abrirHoja(id) {
-  quienAbrio = document.activeElement;
-  $(id).hidden = false;
+  if (!document.querySelector('.velo:not([hidden])')) quienAbrio = document.activeElement;
+  document.querySelectorAll('.velo').forEach((v) => { v.hidden = v.id !== id; });
   const primero = $(id).querySelector('button, textarea, input');
   if (primero) primero.focus();
 }
 function cerrarHojas() {
-  $('h-cambios').hidden = true; $('h-cuenta').hidden = true;
+  document.querySelectorAll('.velo').forEach((v) => { v.hidden = true; });
   if (quienAbrio && quienAbrio.isConnected) quienAbrio.focus();
   quienAbrio = null;
 }
@@ -842,99 +1445,266 @@ function abrirCambios() {
   $('hc-texto').value = ''; error('hc-error');
   abrirHoja('h-cambios');
 }
-function enviarCambios() {
+async function enviarCambios(btn) {
   const tipos = Array.from(document.querySelectorAll('[data-cambio][aria-pressed=true]')).map((c) => c.dataset.cambio);
   const texto = $('hc-texto').value.trim();
   if (!tipos.length && !texto) return error('hc-error', 'Dinos qué quieres cambiar.');
-  const p = pedidoVisto();
-  p.cambios.push({ ts: Date.now(), tipos: tipos, texto: texto });
-  cerrarHojas();
-  cambiarEstado(p, { ronda: true, pend: true, estado: 'edicion' }, 'Cambios enviados.');
+  ocupar(btn, 'Enviando…');
+  try {
+    ponerPedido(await Nube.accion('pedir_cambios', { p: L.ver, tipos: tipos, texto: texto }));
+    liberar(btn); cerrarHojas();
+    pintarPedido(); window.scrollTo(0, 0);
+    toast('Cambios enviados.');
+  } catch (e) { liberar(btn); error('hc-error', traducir(e)); }
 }
 function abrirCuenta() {
-  $('hq-t').textContent = S.cuenta.negocio;
-  $('hq-tel').textContent = '+52 ' + telBonito(S.cuenta.tel);
-  $('hq-modo').setAttribute('aria-checked', String(!!S.modoChispa));
+  const p = D.perfil || {};
+  $('hq-t').textContent = nombreCompleto(p);
+  $('hq-datos').textContent = (p.correo || '') + (p.telefono ? ' · +52 ' + telBonito(p.telefono) : '');
+  $('hq-vista').hidden = !D.admin;
+  $('hq-vista').textContent = vistaAnterior === 'admin' ? 'Ver la app como cliente' : 'Ir a los pedidos de clientes';
+  pintarSonido();
   abrirHoja('h-cuenta');
 }
 
+/* ---------- Chispita, el asistente ---------- */
+const As = (() => {
+  let turno = 0;
+  function decir(texto, mia) {
+    const b = document.createElement('div');
+    b.className = 'burbuja' + (mia ? ' yo' : '');
+    b.textContent = texto;
+    $('as-chat').appendChild(b);
+    b.scrollIntoView({ block: 'nearest', behavior: pocoMovimiento() ? 'auto' : 'smooth' });
+    if (!mia) Sonido.efecto('pop', 0.3);
+  }
+  function opciones(lista) {
+    const caja = $('as-opciones');
+    caja.innerHTML = '';
+    lista.forEach((o) => {
+      const el = document.createElement(o.href ? 'a' : 'button');
+      el.className = 'chip';
+      el.textContent = o.t;
+      if (o.href) { el.href = o.href; el.target = '_blank'; el.rel = 'noopener'; }
+      el.addEventListener('click', () => { if (o.eco !== false && !o.href) decir(o.t, true); if (o.fn) o.fn(); });
+      caja.appendChild(el);
+    });
+  }
+  // responde(texto, opciones): Chispita contesta con una pausa corta, como si escribiera.
+  function responde(texto, lista) {
+    const mio = ++turno;
+    $('as-opciones').innerHTML = '';
+    setTimeout(() => { if (mio !== turno) return; decir(texto); opciones(lista || menu()); }, pocoMovimiento() ? 0 : 420);
+  }
+  const hablar = () => ({ t: 'Escribirle a Chispa por WhatsApp', href: wa(WHATS, 'Hola, soy ' + nombreCompleto(D.perfil) + '. Necesito ayuda con Chispa Studio.') });
+  const menu = () => [
+    { t: '¿En qué va mi pedido?', fn: estado },
+    { t: 'Quiero cancelar un pedido', fn: () => cancelar() },
+    { t: 'Quiero cambiar algo', fn: cambiar },
+    { t: '¿Cuánto cuesta?', fn: precios },
+    hablar()
+  ];
+  function estado() {
+    const mios = misPedidos().filter(abierto);
+    if (!mios.length) return responde('No tienes pedidos en proceso. ¿Hacemos uno?', [{ t: 'Pedir un video', fn: () => { cerrarHojas(); ir('pedir'); } }, { t: 'Otra cosa', fn: () => responde('Claro. ¿Qué necesitas?') }]);
+    const frases = {
+      recibido: 'ya lo recibimos y está por empezar la edición',
+      edicion: 'lo estamos editando',
+      muestra: 'tu muestra ya está lista: falta que la veas y nos digas si te gusta',
+      aprobado: 'ya lo aprobaste: falta tu pago para mandarte el video limpio'
+    };
+    responde(mios.map((p) => '#' + p.folio + ' de ' + p.negocio + ': ' + (p.cancelar ? 'pediste cancelarlo y Chispa lo está revisando' : (p.pend ? 'estamos aplicando tus cambios' : frases[p.estado])) + '.').join('\n'),
+      mios.slice(0, 3).map((p) => ({ t: 'Ver el #' + p.folio, fn: () => verPedido(p.id) })).concat([{ t: 'Otra cosa', fn: () => responde('Claro. ¿Qué necesitas?') }]));
+  }
+  function verPedido(id) { L.ver = id; L.desdeAdmin = false; guardar(); cerrarHojas(); ir('pedido'); }
+  function cancelar(id) {
+    const posibles = misPedidos().filter((p) => abierto(p) && !p.cancelar);
+    if (!posibles.length) return responde('No tienes pedidos que se puedan cancelar ahorita.');
+    const p = id ? posibles.find((x) => x.id === id) : (posibles.length === 1 ? posibles[0] : null);
+    if (!p) return responde('¿Cuál quieres cancelar?', posibles.slice(0, 5).map((x) => ({ t: '#' + x.folio + ' · ' + x.negocio, fn: () => cancelar(x.id) })).concat([{ t: 'Ninguno', fn: () => responde('Va, no cancelo nada. ¿Algo más?') }]));
+    const motivo = (m) => () => confirmar(p, m);
+    responde('Entiendo. ¿Por qué quieres cancelar el #' + p.folio + ' de ' + p.negocio + '?', [
+      { t: 'Ya no lo necesito', fn: motivo('Ya no lo necesito') },
+      { t: 'Me equivoqué al pedirlo', fn: motivo('Me equivoqué al pedirlo') },
+      { t: 'Cambié de planes', fn: motivo('Cambié de planes') },
+      { t: 'Prefiero no decir', fn: motivo('Sin motivo') },
+      { t: 'Mejor no lo cancelo', fn: () => responde('Perfecto, tu pedido sigue en pie. ¿Algo más?') }
+    ]);
+  }
+  function confirmar(p, motivo) {
+    responde('¿Seguro que quieres cancelar el pedido #' + p.folio + '? Si todavía no empezamos, se cancela sin costo. Si ya íbamos avanzados, se cobra lo hecho.', [
+      { t: 'Sí, cancelar', fn: () => mandar(p, motivo) },
+      { t: 'No, mejor no', fn: () => responde('Perfecto, tu pedido sigue en pie. ¿Algo más?') }
+    ]);
+  }
+  async function mandar(p, motivo) {
+    const mio = ++turno;
+    $('as-opciones').innerHTML = '';
+    try {
+      ponerPedido(await Nube.accion('pedir_cancelacion', { p: p.id, motivo: motivo }));
+      if (vistaAnterior === 'pedido' || vistaAnterior === 'inicio') pintar();
+      if (mio !== turno) return;
+      decir('Listo. Ya le avisé a Chispa que quieres cancelar el pedido #' + p.folio + '. Lo revisa y te confirma.');
+      decir('Para que lo vea más rápido, mándale también este mensaje:');
+      opciones([
+        { t: 'Avisarle por WhatsApp', href: wa(WHATS, 'Hola, soy ' + nombreCompleto(D.perfil) + '. Quiero cancelar mi pedido #' + p.folio + ' (' + TIPOS[p.tipo] + ' de ' + p.negocio + '). Motivo: ' + motivo + '.') },
+        { t: 'Listo, gracias', fn: () => responde('A ti. Aquí sigo si necesitas algo.') }
+      ]);
+    } catch (e) {
+      if (mio !== turno) return;
+      decir(traducir(e));
+      opciones(menu());
+    }
+  }
+  function cambiar() {
+    const conMuestra = misPedidos().filter((p) => p.estado === 'muestra' && !p.ronda && !p.cancelar);
+    if (conMuestra.length) return responde('Tu muestra del #' + conMuestra[0].folio + ' ya está lista. Ábrela y toca «Pedir cambios».', [{ t: 'Abrir mi muestra', fn: () => verPedido(conMuestra[0].id) }, { t: 'Otra cosa', fn: () => responde('Claro. ¿Qué necesitas?') }]);
+    responde('Los cambios se piden cuando tu muestra está lista: va incluida una ronda. Si es algo urgente, escríbele a Chispa.', [hablar(), { t: 'Otra cosa', fn: () => responde('Claro. ¿Qué necesitas?') }]);
+  }
+  function precios() {
+    responde(new Date() >= new Date(2027, 0, 1)
+      ? 'Un video cuesta $300. Para publicar todo el mes hay paquetes: 4 videos en $1,090, 8 en $1,990 y 12 en $2,790.'
+      : 'Un video cuesta $199 hasta el 31 de diciembre; desde enero, $300. También hay paquetes de 4, 8 y 12 videos.');
+  }
+  return {
+    abrir(cancelarId) {
+      turno++;
+      $('as-chat').innerHTML = ''; $('as-opciones').innerHTML = '';
+      abrirHoja('h-asistente');
+      if (cancelarId) { decir('Hola, ' + ((D.perfil && D.perfil.nombre) || '') + '. Vamos a ver lo de tu pedido.'); cancelar(cancelarId); }
+      else responde('Hola, ' + ((D.perfil && D.perfil.nombre) || '') + '. Soy Chispita. ¿En qué te ayudo?');
+    }
+  };
+})();
+
 /* ---------- Acciones ---------- */
+const cambiarEstado = (datos, listo) => (btn) => conPedido(btn, 'Guardando…', (p) => Nube.cambiarPedido(p.id, datos), listo);
 const ACCIONES = {
   inicio: () => ir('inicio'),
+  volver: () => ir(D.admin && L.desdeAdmin ? 'admin' : 'inicio'),
   pedir: () => ir('pedir'),
   'a-pedir': () => ir('pedir'),
   'a-material': aMaterial,
-  ver: (b) => { S.ver = b.dataset.id; guardar(); ir('pedido'); },
+  ver: (b) => { L.ver = b.dataset.id; L.desdeAdmin = false; guardar(); ir('pedido'); },
+  'ver-admin': (b) => { L.ver = b.dataset.id; L.desdeAdmin = true; guardar(); ir('pedido'); },
   logo: () => $('in-logo').click(),
   fotos: () => $('in-fotos').click(),
   video: () => $('in-video').click(),
-  'quitar-foto': (b) => { S.borrador.fotos = S.borrador.fotos.filter((id) => id !== b.dataset.id); Archivos.quitar(b.dataset.id); guardar(); pintarMaterial(); },
-  'quitar-video': (b) => { S.borrador.videos = S.borrador.videos.filter((v) => v.id !== b.dataset.id); Archivos.quitar(b.dataset.id); guardar(); pintarMaterial(); },
+  'quitar-foto': (b) => { L.borrador.fotos = L.borrador.fotos.filter((id) => id !== b.dataset.id); Archivos.quitar(b.dataset.id); guardar(); pintarMaterial(); },
+  'quitar-video': (b) => { L.borrador.videos = L.borrador.videos.filter((v) => v.id !== b.dataset.id); Archivos.quitar(b.dataset.id); guardar(); pintarMaterial(); },
   enviar: enviarPedido,
-  aprobar: () => cambiarEstado(pedidoVisto(), { estado: 'aprobado' }, 'Listo. Te escribimos por WhatsApp.'),
+  aprobar: (b) => conPedido(b, 'Guardando…', (p) => Nube.accion('aprobar_muestra', { p: p.id }), 'Listo. Te escribimos por WhatsApp.'),
   cambios: abrirCambios,
   'enviar-cambios': enviarCambios,
   descargar: descargar,
   cuenta: abrirCuenta,
   cerrar: cerrarHojas,
-  modo: (b) => { S.modoChispa = !S.modoChispa; b.setAttribute('aria-checked', String(S.modoChispa)); guardar(); },
-  salir: () => { S.cuenta = null; guardar(); cerrarHojas(); ir('entrar'); },
-  'borrar-todo': (b) => dosPasos(b, async () => {
-    await Archivos.vaciar();
-    S = { cuenta: null, logo: null, pedidos: [], borrador: borradorNuevo(), ver: null, modoChispa: true };
-    guardar(); cerrarHojas(); ir('entrar');
-  }),
+  aviso: () => abrirHoja('h-aviso'),
+  asistente: () => As.abrir(),
+  'as-cancelar': () => As.abrir(L.ver),
+  sonido: () => { Sonido.cambiar(); pintarSonido(); },
+  modo: () => { modo = modo === 'crear' ? 'entrar' : 'crear'; error('e-error'); $('e-info').hidden = true; pintarEntrar(); },
+  'ver-clave': (b) => {
+    const ver = $('e-clave').type === 'password';
+    $('e-clave').type = ver ? 'text' : 'password';
+    b.setAttribute('aria-pressed', String(ver)); b.setAttribute('aria-label', ver ? 'Ocultar la contraseña' : 'Mostrar la contraseña');
+  },
+  'guardar-perfil': guardarPerfil,
+  'editar-perfil': () => { editando = true; cerrarHojas(); ir('perfil'); },
+  'cancelar-perfil': () => { editando = false; ir(casa()); },
+  'otra-vista': () => { const destino = vistaAnterior === 'admin' ? 'inicio' : 'admin'; cerrarHojas(); ir(destino); },
+  salir: salir,
+  reintentar: abrirSesion,
+  refrescar: () => refrescar(false),
   instalar: instalar,
-  'sin-aviso': () => { S.sinAviso = true; guardar(); pintarAvisoInstalar(); },
-  'c-edicion': () => cambiarEstado(pedidoVisto(), { estado: 'edicion' }),
+  'sin-aviso': () => { L.sinAviso = true; guardar(); pintarAvisoInstalar(); },
+  'c-edicion': cambiarEstado({ estado: 'edicion' }),
   'c-muestra': () => $('in-muestra').click(),
-  'c-ejemplo': () => cambiarEstado(pedidoVisto(), { muestra: 'ejemplo', estado: 'muestra', pend: false }, 'Muestra de ejemplo lista.'),
   'c-final': () => $('in-final').click(),
-  'c-pagado': () => { const p = pedidoVisto(); cambiarEstado(p, { final: p.final || 'ejemplo', estado: 'entregado' }, ''); },
-  'c-borrar': (b) => dosPasos(b, () => {
+  'c-cancelar': cambiarEstado({ estado: 'cancelado' }, 'Pedido cancelado. Avísale al cliente.'),
+  'c-seguir': cambiarEstado({ cancelar: null, cancelar_en: null }, 'El pedido sigue en pie.'),
+  'c-borrar': (b) => dosPasos(b, async () => {
     const p = pedidoVisto();
-    [].concat(p.fotos, p.videos.map((v) => v.id), [p.muestra, p.final]).forEach((id) => { if (id && id !== 'ejemplo') Archivos.quitar(id); });
-    S.pedidos = S.pedidos.filter((x) => x.id !== p.id); S.ver = null;
-    guardar(); ir('inicio');
+    try {
+      await Nube.borrarPedido(p.id);
+      D.pedidos = D.pedidos.filter((x) => x.id !== p.id); L.ver = null; guardar();
+      ir('admin'); toast('Pedido borrado.');
+    } catch (e) { toast(traducir(e)); }
   })
 };
 
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-act],[data-tipo],[data-fecha],[data-cambio]');
+  const b = e.target.closest('[data-act],[data-tipo],[data-fecha],[data-cambio],[data-avisar],[data-tab],[data-filtro]');
   if (!b) { if (e.target.classList && e.target.classList.contains('velo')) cerrarHojas(); return; }
-  if (b.dataset.tipo) { S.borrador.tipo = b.dataset.tipo; guardar(); error('p-error'); pintarPedir(false); return; }
-  if (b.dataset.fecha) { S.borrador.fecha = b.dataset.fecha; guardar(); error('p-error'); pintarPedir(false); return; }
-  if (b.dataset.cambio) { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); error('hc-error'); return; }
-  const hacer = ACCIONES[b.dataset.act];
+  if (b.disabled) return;
+  const d = b.dataset;
+  if (d.tipo) { L.borrador.tipo = d.tipo; guardar(); error('p-error'); pintarPedir(false); return; }
+  if (d.fecha) { L.borrador.fecha = d.fecha; guardar(); error('p-error'); pintarPedir(false); return; }
+  if (d.cambio) { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); error('hc-error'); return; }
+  if (d.avisar) { avisar = d.avisar; pintarPerfil(false); return; }
+  if (d.tab) { L.tab = d.tab; guardar(); pintarAdmin(); return; }
+  if (d.filtro) { L.filtro = d.filtro; guardar(); pintarAdmin(); return; }
+  const hacer = ACCIONES[d.act];
   if (hacer) hacer(b);
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarHojas(); });
-$('p-idea').addEventListener('input', (e) => { S.borrador.idea = e.target.value; guardar(); error('p-error'); });
+$('p-negocio').addEventListener('input', (e) => { L.borrador.negocio = e.target.value; guardar(); error('p-error'); });
+$('p-idea').addEventListener('input', (e) => { L.borrador.idea = e.target.value; guardar(); error('p-error'); });
+$('p-dia').addEventListener('input', (e) => { L.borrador.dia = e.target.value; guardar(); error('p-error'); });
 $('hc-texto').addEventListener('input', () => error('hc-error'));
 $('f-entrar').addEventListener('input', () => error('e-error'));
-$('p-dia').addEventListener('input', (e) => { S.borrador.dia = e.target.value; guardar(); error('p-error'); });
+$('f-entrar').addEventListener('submit', alEntrar);
+$('v-perfil').addEventListener('input', () => error('pf-error'));
 $('in-logo').addEventListener('change', (e) => alElegirLogo(e.target));
 $('in-fotos').addEventListener('change', (e) => alElegirFotos(e.target));
 $('in-video').addEventListener('change', (e) => alElegirVideo(e.target));
 $('in-muestra').addEventListener('change', (e) => alElegirEntrega(e.target, 'muestra'));
 $('in-final').addEventListener('change', (e) => alElegirEntrega(e.target, 'final'));
-$('f-entrar').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const negocio = $('e-negocio').value.trim();
-  const tel = $('e-tel').value.replace(/\D/g, '').slice(-10);
-  if (negocio.length < 2) return error('e-error', 'Escribe el nombre de tu negocio.');
-  if (tel.length !== 10) return error('e-error', 'Escribe tu número a 10 dígitos.');
-  error('e-error');
-  S.cuenta = { negocio: negocio, tel: tel };
-  guardar();
-  e.target.reset();
-  ir('inicio');
-});
 window.addEventListener('hashchange', pintar);
 
+// La música arranca con el primer toque y se calla mientras se ve un video.
+document.addEventListener('click', () => { Sonido.arrancar(); });
+document.addEventListener('keydown', () => { Sonido.arrancar(); }, { once: true });
+['play', 'pause', 'ended', 'emptied'].forEach((n) => document.addEventListener(n, (e) => {
+  if (e.target.tagName !== 'VIDEO') return;
+  if (n === 'play') sonando.add(e.target);
+  revisarVideos();
+}, true));
+document.addEventListener('visibilitychange', () => {
+  Sonido.dormir(document.hidden);
+  if (!document.hidden && D.sesion && Date.now() - ultimaCarga > 20000) refrescar(true);
+});
+
 /* ---------- Arranque ---------- */
-cargar();
+async function abrirSesion() {
+  D.abriendo = true; D.sinRed = false;
+  pintar();
+  let sesion = null;
+  try { sesion = await Nube.sesion(); } catch (e) { sesion = null; }
+  if (sesion) {
+    D.sesion = sesion;
+    try { await cargarDatos(); } catch (e) { D.sinRed = true; }
+    if (D.admin && ['', '#inicio', '#entrar', '#perfil'].includes(location.hash)) { try { history.replaceState(null, '', '#admin'); } catch (e) { /* se queda donde estaba */ } }
+  }
+  D.abriendo = false;
+  pintar();
+}
+cargarLocal();
+try {
+  if (localStorage.getItem('chispa.studio.v1')) { localStorage.removeItem('chispa.studio.v1'); Archivos.vaciar(); }
+} catch (e) { /* nada que limpiar */ }
+let habiaSesion = false;
+try { habiaSesion = Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k)); } catch (e) { /* sin almacenamiento */ }
+D.abriendo = habiaSesion;
 pintar();
+abrirSesion();
+nube.auth.onAuthStateChange((evento, sesion) => {
+  setTimeout(() => {
+    if (evento === 'SIGNED_OUT' && D.sesion) { limpiarDatos(); pintar(); }
+    else if (evento === 'TOKEN_REFRESHED' && sesion && D.sesion) D.sesion = sesion;
+  }, 0);
+});
+
 const splash = $('splash');
 let sinSplash = false;
 function quitarSplash() {

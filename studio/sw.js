@@ -1,6 +1,6 @@
 /* Chispa Studio: deja la app lista para abrir rápido y sin internet. */
-const VERSION = 'chispa-studio-v1';
-const BASE = ['./', 'manifest.webmanifest', 'f/anton.woff2', 'f/inter.woff2', 'icono-192.png', 'icono-512.png', 'icono-180.png'];
+const VERSION = 'chispa-studio-v2';
+const BASE = ['./', 'nube.js', 'manifest.webmanifest', 'f/anton.woff2', 'f/inter.woff2', 'icono-192.png', 'icono-512.png', 'icono-180.png'];
 const RAIZ = new URL('./', self.location).pathname;
 
 self.addEventListener('install', (e) => {
@@ -24,7 +24,7 @@ self.addEventListener('fetch', (e) => {
   // La página: primero internet, para que cada corrección llegue al momento; sin señal, la guardada.
   if (pide.mode === 'navigate') {
     e.respondWith(
-      fetch(pide)
+      fetch(url.href, { cache: 'no-cache' })
         .then((res) => { const copia = res.clone(); caches.open(VERSION).then((c) => c.put('./', copia)); return res; })
         .catch(() => caches.match('./'))
     );
