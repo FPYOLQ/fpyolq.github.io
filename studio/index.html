@@ -181,6 +181,7 @@ details[open] summary .ic{transform:rotate(90deg)}
 .modo{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:12px 14px;border:0;border-radius:18px;background:#fff;text-align:left}
 .sw{width:52px;height:30px;border-radius:99px;border:2px solid var(--tinta);background:#fff;position:relative;flex-shrink:0}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--tinta);transition:transform .15s}
+.modo[aria-disabled=true]{opacity:.6}.instala .ico svg.ic{width:24px;height:24px;color:var(--tinta)}
 [aria-checked=true] .sw{background:var(--lima)}[aria-checked=true] .sw::after{transform:translateX(22px)}
 
 /* Cuentas, administración y asistente */
@@ -243,6 +244,7 @@ a.chip{display:inline-flex;align-items:center;color:var(--tinta)}
   <symbol id="i-mudo" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
   <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-refresca" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></symbol>
+  <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 1.5h-15zM10.5 21.5h3"/></symbol>
 </svg>
 
 <div class="app">
@@ -348,6 +350,15 @@ a.chip{display:inline-flex;align-items:center;color:var(--tinta)}
       <button class="chip" id="i-instala-btn" data-act="instalar" style="margin-top:8px;font-size:14px;font-weight:700" hidden>Instalar</button>
     </div>
     <button class="x" data-act="sin-aviso" aria-label="Quitar este aviso"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="instala avisos-tarjeta" hidden>
+    <span class="ico" aria-hidden="true"><svg class="ic"><use href="#i-campana"/></svg></span>
+    <div style="flex:1;min-width:0">
+      <b>Activa los avisos</b>
+      <p class="mini gris avisos-txt" style="font-size:13px"></p>
+      <button class="chip" data-act="avisos-si" style="margin-top:8px;font-size:14px;font-weight:700">Activar</button>
+    </div>
+    <button class="x" data-act="avisos-no" aria-label="Quitar este aviso"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <div class="grupo">
     <h2 class="tit">En proceso</h2>
@@ -482,6 +493,15 @@ a.chip{display:inline-flex;align-items:center;color:var(--tinta)}
     <button class="chip" data-filtro="cancelar" aria-pressed="false">Cancelar</button>
     <button class="chip" data-filtro="todos" aria-pressed="false">Todos</button>
   </div>
+  <div class="instala avisos-tarjeta" hidden>
+    <span class="ico" aria-hidden="true"><svg class="ic"><use href="#i-campana"/></svg></span>
+    <div style="flex:1;min-width:0">
+      <b>Activa los avisos</b>
+      <p class="mini gris avisos-txt" style="font-size:13px"></p>
+      <button class="chip" data-act="avisos-si" style="margin-top:8px;font-size:14px;font-weight:700">Activar</button>
+    </div>
+    <button class="x" data-act="avisos-no" aria-label="Quitar este aviso"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
   <div class="grupo" id="a-lista"></div>
 </section>
 
@@ -522,6 +542,11 @@ a.chip{display:inline-flex;align-items:center;color:var(--tinta)}
       <span style="flex:1"><b style="display:block">Música y sonidos</b><span class="mini gris" style="font-size:13px;display:block;margin-top:2px">Una musiquita suave mientras usas la app.</span></span>
       <span class="sw" aria-hidden="true"></span>
     </button>
+    <button class="modo" id="hq-avisos" role="switch" aria-checked="false" data-act="avisos-cambiar">
+      <span style="flex:1"><b style="display:block">Avisos en este teléfono</b><span class="mini gris" id="hq-avisos-txt" style="font-size:13px;display:block;margin-top:2px"></span></span>
+      <span class="sw" aria-hidden="true"></span>
+    </button>
+    <button class="texto" id="hq-avisos-prueba" data-act="avisos-prueba" hidden>Mandarme un aviso de prueba</button>
     <button class="btn linea" data-act="editar-perfil">Cambiar mis datos</button>
     <button class="btn linea" id="hq-vista" data-act="otra-vista" hidden></button>
     <button class="texto" data-act="salir">Salir de mi cuenta</button>
@@ -552,6 +577,7 @@ a.chip{display:inline-flex;align-items:center;color:var(--tinta)}
     <p class="mini" style="font-size:15px"><b>Qué te pedimos:</b> tu nombre, correo, número de WhatsApp y el material que subas (logo, fotos y videos).</p>
     <p class="mini" style="font-size:15px"><b>Para qué:</b> solo para hacer y entregar tus videos, y para avisarte cómo va tu pedido.</p>
     <p class="mini" style="font-size:15px"><b>Con quién se comparte:</b> con nadie. No vendemos ni regalamos tus datos. Se guardan en un servicio en la nube protegido con tu contraseña.</p>
+    <p class="mini" style="font-size:15px"><b>Avisos:</b> si los activas, guardamos un identificador de este teléfono para poder mandártelos. Los apagas cuando quieras en tu cuenta.</p>
     <p class="mini" style="font-size:15px"><b>Tus derechos:</b> puedes pedir que corrijamos o borremos tus datos cuando quieras, por WhatsApp al 644 210 7795.</p>
     <button class="btn" data-act="cerrar">Entendido</button>
   </div>
@@ -577,6 +603,7 @@ const NUBE_LLAVE = 'sb_publishable_rX1fPIQYI6XVi9BKJuyx2w_x9N76JAn';
 const WHATS = '526442107795';
 const LINK = 'https://fpyolq.github.io/studio/';
 const CLAVE = 'chispa.studio.v2';
+const LLAVE_AVISOS = 'BDMeF81JDQa4OcVNAv41lziF2cmwOMyE4sLVCHzp9dEjuj7cbct3fd1oGEjcLB05KisE1cHAjfKAbsQ18F2Z4LU';   // pública: solo sirve para recibir avisos de esta app
 const MAX_FOTOS = 5, MAX_VIDEOS = 2, MAX_MB = 50;
 const TIPOS = {
   promo:   'Video de promoción',
@@ -602,7 +629,7 @@ const ic = (n) => '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/>
 
 /* ---------- Lo que se guarda en este teléfono (preferencias y borrador) ---------- */
 const borradorNuevo = () => ({ tipo: 'promo', negocio: '', idea: '', fecha: 'semana', dia: '', fotos: [], videos: [] });
-let L = { borrador: borradorNuevo(), ver: null, desdeAdmin: false, sonido: true, sinAviso: false, tab: 'pedidos', filtro: 'hacer', festejados: {} };
+let L = { borrador: borradorNuevo(), ver: null, desdeAdmin: false, sonido: true, sinAviso: false, avisos: null, tab: 'pedidos', filtro: 'hacer', festejados: {} };
 function guardar() {
   try { localStorage.setItem(CLAVE, JSON.stringify(L)); } catch (e) { /* sin almacenamiento: sigue en memoria */ }
 }
@@ -648,10 +675,12 @@ async function cargarDatos() {
   D.clientes = {};
   if (admin) (await Nube.clientes()).forEach((c) => { D.clientes[c.id] = c; });
   ultimaCarga = Date.now();
+  Avisos.revisar().then(pintarAvisos).catch(() => {});
 }
 function limpiarDatos() {
   D.sesion = null; D.perfil = null; D.admin = false; D.pedidos = []; D.clientes = {};
   editando = false;
+  Avisos.olvidar();
 }
 function ponerPedido(p) {
   const k = D.pedidos.findIndex((x) => x.id === p.id);
@@ -1033,6 +1062,7 @@ async function alEntrar(e) {
 }
 async function salir() {
   cerrarHojas();
+  try { await Promise.race([Avisos.soltar(), new Promise((ok) => setTimeout(ok, 2500))]); } catch (e) { /* sin red: se limpia sola después */ }
   try { await Nube.salir(); } catch (e) { /* sin red: igual cerramos aquí */ }
   limpiarDatos();
   L.ver = null; L.desdeAdmin = false; guardar();
@@ -1105,6 +1135,7 @@ function pintarInicio() {
   $('i-hola').textContent = nombre;
   $('i-avatar').textContent = iniciales(nombreCompleto(D.perfil));
   pintarAvisoInstalar();
+  pintarAvisos();
   const mios = misPedidos();
   const enProceso = mios.filter(abierto), listos = mios.filter((p) => p.estado === 'entregado'), cancelados = mios.filter((p) => p.estado === 'cancelado');
   $('i-proceso').innerHTML = enProceso.length
@@ -1348,6 +1379,7 @@ async function alElegirEntrega(input, cual) {
 
 /* ---------- Administración ---------- */
 function pintarAdmin() {
+  pintarAvisos();
   $('a-avatar').textContent = iniciales(nombreCompleto(D.perfil));
   const clientes = L.tab === 'clientes';
   document.querySelectorAll('[data-tab]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.tab === L.tab)));
@@ -1414,7 +1446,7 @@ function pintarAvisoInstalar() {
   $('i-instala-btn').hidden = !invitacion;
   $('i-instala-txt').textContent = invitacion ? 'Se abre como cualquier app, sin buscar el link.'
     : /FBAN|FBAV|Instagram|Line\//.test(ua) ? 'Ábrela en Safari o en Chrome para poder agregarla.'
-    : /iPhone|iPad|iPod/.test(ua) ? 'En Safari toca Compartir y luego «Agregar a inicio».'
+    : /iPhone|iPad|iPod/.test(ua) ? 'En Safari toca Compartir y luego «Agregar a inicio». Así también te llegan los avisos.'
     : 'En el menú de tu navegador elige «Agregar a pantalla de inicio» o «Instalar app».';
 }
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); invitacion = e; if (vistaAnterior === 'inicio') pintarAvisoInstalar(); });
@@ -1426,6 +1458,144 @@ async function instalar() {
   invitacion = null;
   pintarAvisoInstalar();
 }
+
+/* ---------- Avisos en el teléfono ---------- */
+const Avisos = (() => {
+  let activos = false, para = null;
+  const puede = () => LLAVE_AVISOS.length > 80 && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const permiso = () => (puede() ? Notification.permission : 'no');
+  const aBytes = (s) => { const t = s.replace(/-/g, '+').replace(/_/g, '/'); return Uint8Array.from(atob(t + '='.repeat((4 - (t.length % 4)) % 4)), (c) => c.charCodeAt(0)); };
+  const aTexto = (b) => btoa(String.fromCharCode.apply(null, new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const registro = () => Promise.race([navigator.serviceWorker.ready, new Promise((ok, no) => setTimeout(() => no(new Error('sinsw')), 8000))]);
+  async function suscribir(reg) {
+    const ya = await reg.pushManager.getSubscription();
+    if (ya) {
+      const k = ya.options && ya.options.applicationServerKey;
+      if (!k || aTexto(k) === LLAVE_AVISOS) return ya;
+      await ya.unsubscribe();
+    }
+    return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: aBytes(LLAVE_AVISOS) });
+  }
+  async function apuntar(sub) {
+    const j = sub.toJSON();
+    await Nube.accion('guardar_aviso', { e: sub.endpoint, p: j.keys.p256dh, a: j.keys.auth });
+    activos = true;
+  }
+  return {
+    puede, permiso,
+    get activos() { return activos; },
+    olvidar() { activos = false; para = null; },
+    // Al abrir la app: si ya había dicho que sí, este teléfono sigue apuntado a su cuenta.
+    async revisar() {
+      const yo = uid();
+      if (!yo || para === yo) return;
+      para = yo; activos = false;
+      if (!puede() || Notification.permission !== 'granted' || L.avisos !== true) return;
+      try { await apuntar(await suscribir(await registro())); } catch (e) { para = null; }
+    },
+    async activar() {
+      if (!puede()) throw new Error('nopuede');
+      // Algunos navegadores esconden la pregunta y nunca contestan: no nos quedamos esperando para siempre.
+      const p = await Promise.race([Notification.requestPermission(), new Promise((ok) => setTimeout(() => ok('espera'), 45000))]);
+      if (p !== 'granted') throw new Error(p === 'denied' ? 'bloqueado' : p === 'espera' ? 'espera' : 'cerrado');
+      const reg = await registro();
+      if (reg.installing || reg.waiting) await new Promise((ok) => setTimeout(ok, 1500));
+      await apuntar(await suscribir(reg));
+      para = uid();
+    },
+    async apagar() {
+      activos = false;
+      try {
+        const sub = await (await registro()).pushManager.getSubscription();
+        if (sub) { try { await Nube.accion('quitar_aviso', { e: sub.endpoint }); } catch (e) { /* se borra sola cuando deje de existir */ } await sub.unsubscribe(); }
+      } catch (e) { /* ya no había nada que apagar */ }
+    },
+    // Al salir de la cuenta: este teléfono deja de recibir lo de esa cuenta.
+    async soltar() {
+      const estaba = activos;
+      activos = false; para = null;
+      if (!estaba) return;
+      const sub = await (await registro()).pushManager.getSubscription();
+      if (sub) await Nube.accion('quitar_aviso', { e: sub.endpoint });
+    }
+  };
+})();
+function textoSinAvisos() {
+  const ua = navigator.userAgent;
+  return /FBAN|FBAV|Instagram|Line\//.test(ua) ? 'Abre la app en Safari o en Chrome para activarlos.'
+    : (/iPhone|iPad|iPod/.test(ua) && !yaInstalada()) ? 'Primero pon la app en tu pantalla de inicio y ábrela desde ahí.'
+    : 'Este navegador no permite avisos.';
+}
+function pintarAvisos() {
+  const puede = Avisos.puede(), permiso = Avisos.permiso();
+  const on = puede && permiso === 'granted' && L.avisos === true && Avisos.activos;
+  const tarjeta = puede && permiso !== 'denied' && L.avisos == null;
+  document.querySelectorAll('.avisos-tarjeta').forEach((t) => { t.hidden = !tarjeta; });
+  document.querySelectorAll('.avisos-txt').forEach((t) => { t.textContent = D.admin ? 'Entérate al momento cuando entre un pedido.' : 'Te avisamos aquí cuando tu video esté listo.'; });
+  $('hq-avisos').setAttribute('aria-checked', String(on));
+  $('hq-avisos').setAttribute('aria-disabled', String(!puede || permiso === 'denied'));
+  $('hq-avisos-txt').textContent = !puede ? textoSinAvisos()
+    : permiso === 'denied' ? 'Están bloqueados. Actívalos en los ajustes de tu teléfono.'
+    : on ? 'Te avisamos aquí cuando haya novedades.' : 'Entérate sin tener que abrir la app.';
+  $('hq-avisos-prueba').hidden = !on;
+}
+let avisosOcupado = false;
+async function activarAvisos() {
+  if (avisosOcupado) return;
+  avisosOcupado = true;
+  try {
+    await Avisos.activar();
+    L.avisos = true; guardar();
+    let n = 0;
+    try { n = await Nube.accion('probar_aviso'); } catch (e) { n = 0; }
+    toast(n ? 'Avisos activados. Te mandamos uno de prueba.' : 'Avisos activados.');
+  } catch (e) {
+    const m = String((e && e.message) || '');
+    toast(m === 'bloqueado' ? 'Los avisos están bloqueados. Actívalos en los ajustes de tu teléfono.'
+      : m === 'cerrado' ? 'No se activaron. Toca «Permitir» cuando te pregunte.'
+      : m === 'espera' ? 'Si tu navegador te preguntó, toca «Permitir» y luego Activar otra vez.'
+      : m === 'nopuede' ? textoSinAvisos()
+      : m === 'sinsw' ? 'La app se está terminando de preparar. Intenta en unos segundos.'
+      : /^No pudimos/.test(m) ? m : 'No se pudieron activar los avisos. Intenta otra vez.');
+  }
+  avisosOcupado = false;
+  pintarAvisos();
+}
+async function apagarAvisos() {
+  if (avisosOcupado) return;
+  avisosOcupado = true;
+  await Avisos.apagar();
+  L.avisos = false; guardar();
+  avisosOcupado = false;
+  pintarAvisos();
+  toast('Avisos apagados en este teléfono.');
+}
+function cambiarAvisos() {
+  const b = $('hq-avisos');
+  if (b.getAttribute('aria-disabled') === 'true') { toast($('hq-avisos-txt').textContent); return; }
+  if (b.getAttribute('aria-checked') === 'true') apagarAvisos(); else activarAvisos();
+}
+async function probarAvisos() {
+  try { toast((await Nube.accion('probar_aviso')) ? 'Enviado. Te llega en unos segundos.' : 'Este teléfono no quedó apuntado. Apaga y prende los avisos.'); }
+  catch (e) { toast(traducir(e)); }
+}
+// Un aviso trae la dirección del pedido: ?p=<id> y, si es para quien administra, a=1.
+function abrirDesdeAviso(direccion) {
+  let u;
+  try { u = new URL(direccion, location.href); } catch (e) { return false; }
+  const id = u.searchParams.get('p');
+  if (!id || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) return false;
+  L.ver = id.toLowerCase(); L.desdeAdmin = u.searchParams.get('a') === '1'; guardar();
+  return true;
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', async (e) => {
+  const d = e.data || {};
+  if (d.abrir) {
+    const hay = abrirDesdeAviso(d.abrir);
+    await refrescar(true);
+    if (hay && D.sesion) { cerrarHojas(); ir('pedido'); }
+  } else if (d.refresca) refrescar(true);
+});
 
 /* ---------- Hojas ---------- */
 let quienAbrio = null;
@@ -1464,6 +1634,7 @@ function abrirCuenta() {
   $('hq-vista').hidden = !D.admin;
   $('hq-vista').textContent = vistaAnterior === 'admin' ? 'Ver la app como cliente' : 'Ir a los pedidos de clientes';
   pintarSonido();
+  pintarAvisos();
   abrirHoja('h-cuenta');
 }
 
@@ -1618,6 +1789,10 @@ const ACCIONES = {
   refrescar: () => refrescar(false),
   instalar: instalar,
   'sin-aviso': () => { L.sinAviso = true; guardar(); pintarAvisoInstalar(); },
+  'avisos-si': activarAvisos,
+  'avisos-no': () => { L.avisos = false; guardar(); pintarAvisos(); toast('Puedes activarlos después en tu cuenta.'); },
+  'avisos-cambiar': cambiarAvisos,
+  'avisos-prueba': probarAvisos,
   'c-edicion': cambiarEstado({ estado: 'edicion' }),
   'c-muestra': () => $('in-muestra').click(),
   'c-final': () => $('in-final').click(),
@@ -1696,6 +1871,7 @@ try {
 let habiaSesion = false;
 try { habiaSesion = Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k)); } catch (e) { /* sin almacenamiento */ }
 D.abriendo = habiaSesion;
+if (abrirDesdeAviso(location.href)) { try { history.replaceState(null, '', location.pathname + '#pedido'); } catch (e) { /* se queda la dirección como llegó */ } }
 pintar();
 abrirSesion();
 nube.auth.onAuthStateChange((evento, sesion) => {

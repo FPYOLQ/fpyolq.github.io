@@ -1,6 +1,6 @@
 /* Chispa Studio: deja la app lista para abrir rápido y sin internet. */
-const VERSION = 'chispa-studio-v2';
-const BASE = ['./', 'nube.js', 'manifest.webmanifest', 'f/anton.woff2', 'f/inter.woff2', 'icono-192.png', 'icono-512.png', 'icono-180.png'];
+const VERSION = 'chispa-studio-v3';
+const BASE = ['./', 'nube.js', 'manifest.webmanifest', 'f/anton.woff2', 'f/inter.woff2', 'icono-192.png', 'icono-512.png', 'icono-180.png', 'insignia.png'];
 const RAIZ = new URL('./', self.location).pathname;
 
 self.addEventListener('install', (e) => {
@@ -37,4 +37,33 @@ self.addEventListener('fetch', (e) => {
       return res;
     }))
   );
+});
+
+// Avisos: llega uno y se muestra, aunque la app esté cerrada.
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (er) { d = { cuerpo: e.data ? e.data.text() : '' }; }
+  const opciones = { body: d.cuerpo || '', icon: 'icono-192.png', badge: 'insignia.png', lang: 'es', data: { url: d.url || RAIZ } };
+  if (d.etiqueta) { opciones.tag = d.etiqueta; opciones.renotify = true; }
+  e.waitUntil(Promise.all([
+    self.registration.showNotification(d.titulo || 'Chispa Studio', opciones),
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+      .then((abiertas) => abiertas.forEach((c) => c.postMessage({ refresca: true }))).catch(() => {})
+  ]));
+});
+
+// Al tocar el aviso: abre la app en ese pedido, o la trae al frente si ya estaba abierta.
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  let destino = new URL(RAIZ, self.location).href;
+  try {
+    const u = new URL((e.notification.data && e.notification.data.url) || RAIZ, self.location);
+    if (u.origin === self.location.origin && u.pathname.startsWith(RAIZ)) destino = u.href;
+  } catch (er) { /* dirección rara: se abre el inicio */ }
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((abiertas) => {
+    const una = abiertas.find((c) => { try { const u = new URL(c.url); return u.origin === self.location.origin && u.pathname.startsWith(RAIZ); } catch (er) { return false; } });
+    if (!una) return self.clients.openWindow(destino);
+    una.postMessage({ abrir: destino });
+    return una.focus().catch(() => {});
+  }));
 });
