@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chispa Studio</title>
+<meta name="description" content="Pide los videos de tu negocio, mira tu muestra y descárgala lista para publicar.">
+<meta name="theme-color" content="#FF2E93">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chispa">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="Chispa Studio">
+<meta property="og:description" content="Pide los videos de tu negocio, mira tu muestra y descárgala lista para publicar.">
+<meta property="og:image" content="https://fpyolq.github.io/og-chispa-2027.png">
+<meta property="og:url" content="https://fpyolq.github.io/studio/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="preload" href="f/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/anton.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anton;src:url(f/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url(f/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--rosa:#FF2E93;--tinta:#120E12;--lima:#D4FF3A;--papel:#F7F5F0;--gris:#5A525A;--linea:#E4DFD6;--rojo:#B3122B;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--tinta);color:var(--tinta);font:500 16px/1.45 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+.app{max-width:480px;min-height:100dvh;margin:0 auto;background:var(--papel);display:flex;flex-direction:column}
+.vista{flex:1;display:flex;flex-direction:column;gap:20px;padding:calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+.anton{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.04;margin:0}
+.ic{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:0 20px;border:0;border-radius:14px;background:var(--tinta);color:var(--lima);font-weight:700;font-size:17px}
+.btn.linea{background:none;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+.btn.lima{background:var(--lima);color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+.chip{min-height:44px;padding:0 14px;border-radius:99px;border:2px solid var(--tinta);background:#fff;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--tinta);color:var(--lima)}
+.campo{display:block;width:100%;background:#fff;border:2px solid var(--tinta);border-radius:14px;padding:13px 14px;font-size:16px;line-height:1.4;resize:none}
+.redondo{width:44px;height:44px;border-radius:50%;border:0;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0}
+.grupo{display:flex;flex-direction:column;gap:10px}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mini{font-size:14px;line-height:1.4;margin:0}.gris{color:var(--gris)}.error{color:var(--rojo);font-weight:600;font-size:14px;margin:0}
+label,.sub{margin:0;font-size:15px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Movimiento */
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes sube{from{opacity:0;transform:translateY(18px)}}
+@keyframes cae{from{opacity:0;transform:translateY(-28px) rotate(-3deg)}}
+@keyframes hoja-sube{from{transform:translateY(100%)}}
+@keyframes aparece{from{opacity:0}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes linea{from{transform:scaleX(0)}}
+@keyframes late{from{box-shadow:0 0 0 0 rgba(255,46,147,.55)}to{box-shadow:0 0 0 12px rgba(255,46,147,0)}}
+@keyframes meneo{0%,78%,100%{transform:rotate(0)}89%{transform:rotate(90deg)}}
+@keyframes toast{from{opacity:0;transform:translate(-50%,24px)}}
+.btn,.chip,.redondo,.mas,.ancho,.listo,.modo{transition:transform .18s cubic-bezier(.3,1.8,.5,1),background-color .15s,color .15s}
+.btn:active,.chip:active,.redondo:active,.mas:active,.ancho:active,.listo:active,.modo:active{transform:scale(.96)}
+.chip[aria-pressed=true]{animation:pop .3s cubic-bezier(.3,1.8,.5,1)}
+.entra>*{animation:sube .5s cubic-bezier(.2,.9,.3,1.15) both}
+.entra>*:nth-child(2){animation-delay:.06s}.entra>*:nth-child(3){animation-delay:.12s}.entra>*:nth-child(4){animation-delay:.18s}
+.entra>*:nth-child(5){animation-delay:.24s}.entra>*:nth-child(6){animation-delay:.3s}.entra>*:nth-child(7){animation-delay:.36s}.entra>*:nth-child(8){animation-delay:.42s}
+#v-entrar.entra>*{animation:none}
+#v-entrar.entra .marca{animation:sube .5s both}
+#v-entrar.entra h1>*{animation:cae .55s cubic-bezier(.2,1.4,.4,1) both}
+#v-entrar.entra h1>*:nth-child(1){animation-delay:.1s}#v-entrar.entra h1>*:nth-child(2){animation-delay:.2s}#v-entrar.entra h1>*:nth-child(3){animation-delay:.3s}
+#v-entrar.entra .arriba p{animation:sube .5s .45s both}
+#v-entrar.entra .pie{animation:hoja-sube .6s .15s cubic-bezier(.2,.9,.3,1.08) both}
+.cab .marca svg{animation:gira 9s linear infinite}
+.llamada .btn .ic{animation:meneo 2.6s 1.2s ease-in-out infinite}
+.pasos li::before{transform-origin:left center}
+.pasos .ya::before,.pasos .hoy::before{animation:linea .45s .2s both}
+.pasos .hoy i{animation:late 1.6s ease-out infinite}
+.foto.nueva{animation:pop .35s cubic-bezier(.3,1.8,.5,1)}
+.velo{animation:aparece .2s both}
+.velo .hoja{animation:hoja-sube .4s cubic-bezier(.2,.9,.3,1.08) both}
+.toast{animation:toast .35s cubic-bezier(.3,1.6,.5,1) both}
+
+/* Animación de entrada: la chispa */
+#splash{position:fixed;inset:0;z-index:20;background:var(--rosa);color:var(--tinta);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;animation:s-fuera .5s cubic-bezier(.7,0,.25,1) 1.5s both}
+#splash .s-onda{position:absolute;left:50%;top:50%;width:160px;height:160px;margin:-112px 0 0 -80px;border-radius:50%;background:var(--lima);opacity:0;animation:s-onda .75s .32s cubic-bezier(.2,.7,.3,1) both}
+#splash svg{position:relative;width:132px;height:132px;animation:s-gira .9s cubic-bezier(.2,1.3,.4,1) both}
+#splash path{fill:none;stroke:currentColor;stroke-width:10;stroke-linecap:round;stroke-dasharray:1;animation:s-rayo .42s cubic-bezier(.3,.8,.3,1) both}
+#splash path:nth-child(2){animation-delay:.04s}#splash path:nth-child(3){animation-delay:.08s}#splash path:nth-child(4){animation-delay:.12s}#splash path:nth-child(5){animation-delay:.16s}
+#splash path:nth-child(6){animation-delay:.2s}#splash path:nth-child(7){animation-delay:.24s}#splash path:nth-child(8){animation-delay:.28s}
+#splash .s-marca{position:relative;font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1;animation:sube .45s .7s both}
+#splash .s-marca span{font-weight:500}
+@keyframes s-fuera{from{clip-path:circle(150% at 50% 45%)}to{clip-path:circle(0 at 50% 45%);visibility:hidden}}
+@keyframes s-onda{from{transform:scale(0);opacity:1}to{transform:scale(7);opacity:0}}
+@keyframes s-gira{from{transform:rotate(-120deg) scale(.3)}}
+@keyframes s-rayo{from{stroke-dashoffset:1}}
+
+/* Festejo */
+#fiesta{position:fixed;inset:0;z-index:15;background:var(--lima);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;overflow:hidden;animation:f-todo 1.75s cubic-bezier(.7,0,.25,1) both}
+#fiesta svg{position:relative;width:120px;height:120px;animation:s-gira .7s .1s cubic-bezier(.2,1.3,.4,1) both}
+#fiesta p{position:relative;font-size:clamp(40px,13vw,56px);animation:cae .5s .25s cubic-bezier(.2,1.4,.4,1) both}
+#fiesta i{position:absolute;left:50%;top:44%;width:10px;height:28px;margin:-14px 0 0 -5px;border-radius:99px;background:var(--tinta);opacity:0;animation:f-rayo .95s cubic-bezier(.1,.7,.3,1) both}
+@keyframes f-rayo{from{transform:rotate(var(--a)) translateY(-50px) scaleY(.4);opacity:1}65%{opacity:1}to{transform:rotate(var(--a)) translateY(calc(var(--d) * -1));opacity:0}}
+@keyframes f-todo{0%{clip-path:circle(0 at 50% 44%)}20%,82%{clip-path:circle(150% at 50% 44%)}100%{clip-path:circle(0 at 50% 44%);visibility:hidden}}
+.solo-voz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <i class="s-onda"></i>
+  <svg viewBox="0 0 100 100"><path pathLength="1" d="M50 28V4"/><path pathLength="1" d="M64 36L74 26"/><path pathLength="1" d="M72 50H96"/><path pathLength="1" d="M64 64L74 74"/><path pathLength="1" d="M50 72V96"/><path pathLength="1" d="M36 64L26 74"/><path pathLength="1" d="M28 50H4"/><path pathLength="1" d="M36 36L26 26"/></svg>
+  <div class="s-marca">chispa <span>studio</span></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chispa" viewBox="0 0 100 100"><path d="M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-atras" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+  <symbol id="i-descarga" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-sig" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="app">
+
+<!-- 1. Entrar -->
+<style>
+#v-entrar{background:var(--rosa);padding:0;gap:0}
+#v-entrar .arriba{flex:1;padding:calc(28px + env(safe-area-inset-top)) 28px 34px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.marca{display:flex;align-items:center;gap:8px;font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.marca span{font-weight:500}
+.marca svg{width:28px;height:28px}
+#v-entrar h1{font-size:clamp(60px,23vw,96px);line-height:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#v-entrar h1 b{font-weight:400;border:5px solid var(--tinta);padding:0 10px 6px;margin-left:-15px}
+#v-entrar .pie{background:var(--papel);border-radius:28px 28px 0 0;padding:26px 28px calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.tel{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--tinta);border-radius:14px;padding:0 16px;height:56px}
+.tel input{border:0;background:none;outline:none;flex:1;min-width:0;height:100%;font-weight:600;font-size:17px}
+.tel:focus-within{box-shadow:0 0 0 3px var(--rosa)}
+::placeholder{color:#6B636B;opacity:1}
+</style>
+<section class="vista" id="v-entrar">
+  <div class="arriba">
+    <div class="marca"><svg aria-hidden="true"><use href="#i-chispa"/></svg>chispa <span>studio</span></div>
+    <div>
+      <h1 class="anton"><span>Que te</span><b>elijan</b><span>a ti.</span></h1>
+      <p style="margin:20px 0 0;font-size:17px;max-width:310px">Pide tus videos, mira tu muestra y descárgala lista para publicar.</p>
+    </div>
+  </div>
+  <form class="pie" id="f-entrar" novalidate>
+    <label for="e-negocio">¿Cómo se llama tu negocio?</label>
+    <input class="campo" id="e-negocio" autocomplete="organization" maxlength="40" placeholder="Ej. Tacos Don Chuy">
+    <label for="e-tel" style="margin-top:4px">Tu número de WhatsApp</label>
+    <div class="tel"><b>+52</b><input id="e-tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="644 123 4567"></div>
+    <p class="error" id="e-error" role="alert" hidden></p>
+    <button class="btn" type="submit" style="margin-top:4px">Entrar <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+    <p class="mini gris">Versión de prueba: entras sin código y lo que hagas se guarda solo en este teléfono.</p>
+  </form>
+</section>
+
+<!-- 2. Inicio -->
+<style>
+.cab .marca{font-size:21px}.cab .marca svg{width:22px;height:22px;color:var(--rosa)}
+.avatar{background:var(--tinta);color:var(--lima);font-weight:800;font-size:15px}
+#i-hola{font-size:clamp(32px,10vw,40px);overflow-wrap:anywhere}
+.llamada{background:var(--rosa);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tit{margin:0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.tarjeta{background:#fff;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.pill{background:var(--lima);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.t{background:var(--tinta);color:var(--lima)}
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.pasos li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;line-height:1.2;color:var(--gris);text-align:center}
+.pasos li::before{content:"";position:absolute;top:12px;right:50%;width:100%;height:3px;background:var(--linea)}
+.pasos li:first-child::before{display:none}
+.pasos i{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;border:3px solid var(--linea);background:#fff;display:flex;align-items:center;justify-content:center}
+.pasos svg{width:15px;height:15px;stroke-width:3.4}
+.pasos .ya::before,.pasos .hoy::before{background:var(--tinta)}
+.pasos .ya i{background:var(--tinta);border-color:var(--tinta);color:var(--lima)}
+.pasos .hoy{color:var(--tinta);font-weight:800}
+.pasos .hoy i{background:var(--lima);border-color:var(--tinta)}
+.pasos .hoy i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--tinta)}
+.vacio{margin:0;border:2px dashed #C9C2B8;border-radius:22px;padding:18px;font-size:15px;color:var(--gris)}
+.listo{flex-direction:row;align-items:center;gap:14px;padding:12px 16px 12px 12px;border:0;text-align:left;width:100%}
+.instala{background:#fff;border-radius:22px;padding:14px 4px 14px 14px;display:flex;align-items:flex-start;gap:12px}
+.instala .ico{width:44px;height:44px;border-radius:12px;background:var(--rosa);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.instala .ico svg{width:26px;height:26px}
+.instala .x{width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0}
+.listo .mini-v{width:42px;height:56px;border-radius:10px;background:var(--lima);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+</style>
+<section class="vista" id="v-inicio" hidden>
+  <div class="fila cab">
+    <div class="marca"><svg aria-hidden="true"><use href="#i-chispa"/></svg>chispa <span>studio</span></div>
+    <button class="redondo avatar" id="i-avatar" data-act="cuenta" aria-label="Tu cuenta">CS</button>
+  </div>
+  <div>
+    <span class="mini gris" style="font-weight:600">Hola,</span>
+    <h1 class="anton" id="i-hola"></h1>
+  </div>
+  <div class="llamada">
+    <div>
+      <h2 class="anton" style="font-size:26px;line-height:1.1">¿Qué anunciamos ahora?</h2>
+      <p class="mini" style="font-size:15px;margin-top:6px">Dinos qué vendes y nosotros lo armamos.</p>
+    </div>
+    <button class="btn" data-act="pedir" style="min-height:52px;font-size:16px"><svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg>Pedir un video</button>
+  </div>
+  <div class="instala" id="i-instala" hidden>
+    <span class="ico" aria-hidden="true"><svg><use href="#i-chispa"/></svg></span>
+    <div style="flex:1;min-width:0">
+      <b>Ponla en tu pantalla de inicio</b>
+      <p class="mini gris" id="i-instala-txt" style="font-size:13px"></p>
+      <button class="chip" id="i-instala-btn" data-act="instalar" style="margin-top:8px;font-size:14px;font-weight:700" hidden>Instalar</button>
+    </div>
+    <button class="x" data-act="sin-aviso" aria-label="Quitar este aviso"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="grupo">
+    <h2 class="tit">En proceso</h2>
+    <div class="grupo" id="i-proceso"></div>
+  </div>
+  <div class="grupo" id="i-listos-g" hidden>
+    <h2 class="tit">Tus videos</h2>
+    <div class="grupo" id="i-listos"></div>
+  </div>
+</section>
+
+<!-- 3. Pedir video -->
+<style>
+.barra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.barra span{height:6px;border-radius:99px;background:var(--linea)}.barra .on{background:var(--rosa)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tres .chip{padding:0;font-size:14px}
+.aviso{display:flex;align-items:flex-start;gap:10px}
+.empuja{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+</style>
+<section class="vista" id="v-pedir" hidden>
+  <div class="grupo" style="gap:12px">
+    <div class="fila">
+      <button class="redondo" data-act="inicio" aria-label="Volver al inicio"><svg class="ic" aria-hidden="true"><use href="#i-atras"/></svg></button>
+      <b style="font-size:14px">Paso 1 de 2</b><span style="width:44px"></span>
+    </div>
+    <div class="barra" aria-hidden="true"><span class="on"></span><span></span></div>
+  </div>
+  <h1 class="anton" style="font-size:44px">¿Qué video hacemos?</h1>
+  <div class="grupo">
+    <h2 class="sub">¿Qué quieres anunciar?</h2>
+    <div class="chips">
+      <button class="chip" data-tipo="promo" aria-pressed="true">Una promoción</button>
+      <button class="chip" data-tipo="nuevo" aria-pressed="false">Un producto nuevo</button>
+      <button class="chip" data-tipo="conocer" aria-pressed="false">Que me conozcan</button>
+      <button class="chip" data-tipo="fecha" aria-pressed="false">Una fecha especial</button>
+    </div>
+  </div>
+  <div class="grupo">
+    <label for="p-idea">Cuéntanos en corto</label>
+    <textarea class="campo" id="p-idea" rows="3" maxlength="400" placeholder="Ej. Martes de tacos al 2×1, de 6 a 10 de la noche"></textarea>
+  </div>
+  <div class="grupo">
+    <h2 class="sub">¿Para cuándo lo necesitas?</h2>
+    <div class="tres">
+      <button class="chip" data-fecha="semana" aria-pressed="true">Esta semana</button>
+      <button class="chip" data-fecha="proxima" aria-pressed="false">La próxima</button>
+      <button class="chip" data-fecha="dia" aria-pressed="false">Tengo fecha</button>
+    </div>
+    <div class="grupo" id="p-dia-g" hidden>
+      <label for="p-dia">¿Qué día?</label>
+      <input class="campo" type="date" id="p-dia">
+    </div>
+  </div>
+  <div class="aviso"><svg class="ic" aria-hidden="true" style="margin-top:1px"><use href="#i-reloj"/></svg><p class="mini gris">Lo entregamos de 48 a 72 horas después de recibir tu material.</p></div>
+  <div class="empuja">
+    <p class="error" id="p-error" role="alert" hidden></p>
+    <button class="btn" data-act="a-material">Seguir con las fotos <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+  </div>
+</section>
+
+<!-- 4. Subir material -->
+<style>
+.logo-t{width:56px;height:56px;border-radius:50%;background:var(--linea);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.logo-t img,.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.foto{position:relative;aspect-ratio:1/1;border-radius:14px;background:var(--linea);overflow:hidden}
+.foto button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;display:flex;align-items:flex-start;justify-content:flex-end;padding:5px}
+.foto button span,.quita{width:26px;height:26px;border-radius:50%;background:var(--tinta);color:#fff;display:flex;align-items:center;justify-content:center}
+.foto .ic,.quita .ic{width:13px;height:13px;stroke-width:3.4}
+.mas{aspect-ratio:1/1;border-radius:14px;border:2px dashed var(--tinta);background:none;display:flex;align-items:center;justify-content:center;padding:0}
+.ancho{min-height:64px;border-radius:14px;border:2px dashed var(--tinta);background:none;display:flex;align-items:center;gap:12px;padding:10px 16px;text-align:left;width:100%}
+.archivo{background:#fff;border-radius:14px;padding:0 0 0 14px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.archivo>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.archivo button{width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;padding:0}
+.tip{background:var(--lima);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+</style>
+<section class="vista" id="v-material" hidden>
+  <div class="grupo" style="gap:12px">
+    <div class="fila">
+      <button class="redondo" data-act="a-pedir" aria-label="Volver al paso 1"><svg class="ic" aria-hidden="true"><use href="#i-atras"/></svg></button>
+      <b style="font-size:14px">Paso 2 de 2</b><span style="width:44px"></span>
+    </div>
+    <div class="barra" aria-hidden="true"><span class="on"></span><span class="on"></span></div>
+  </div>
+  <h1 class="anton" style="font-size:44px">Tu material</h1>
+  <div class="tarjeta" style="flex-direction:row;align-items:center;gap:14px;padding:14px">
+    <span class="logo-t" id="m-logo"></span>
+    <div style="flex:1;min-width:0"><b>Tu logo</b><p class="mini gris" id="m-logo-txt" style="font-size:13px">Súbelo una vez y queda guardado.</p></div>
+    <button class="chip" data-act="logo" id="m-logo-btn" style="font-size:14px;font-weight:700">Subir</button>
+  </div>
+  <div class="grupo">
+    <div class="fila" style="align-items:baseline"><h2 class="sub">Fotos</h2><span class="mini gris" id="m-cuenta" style="font-size:13px;font-weight:600">0 de 5</span></div>
+    <div class="fotos" id="m-fotos"></div>
+    <p class="mini gris" style="font-size:13px">De 3 a 5 fotos claras de tu negocio o de lo que vendes.</p>
+  </div>
+  <div class="grupo">
+    <div class="fila" style="align-items:baseline"><h2 class="sub">Videos</h2><span class="mini gris" style="font-size:13px;font-weight:600">Opcional</span></div>
+    <div class="grupo" id="m-videos" style="gap:8px"></div>
+    <button class="ancho" data-act="video" id="m-video-btn">
+      <svg class="ic" aria-hidden="true" style="width:26px;height:26px;stroke-width:2.2"><use href="#i-video"/></svg>
+      <span><b style="display:block;font-size:15px">Agregar un video</b><span class="mini gris" style="font-size:13px">Con video tuyo queda con más vida.</span></span>
+    </button>
+  </div>
+  <div class="tip"><svg aria-hidden="true" style="width:22px;height:22px;flex-shrink:0;margin-top:1px"><use href="#i-chispa"/></svg><p class="mini">Con buena luz y de cerca. Entre más claras tus fotos, mejor queda tu video.</p></div>
+  <div class="empuja">
+    <p class="error" id="m-error" role="alert" hidden></p>
+    <button class="btn" data-act="enviar">Enviar mi pedido <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+  </div>
+</section>
+
+<!-- 5. Un pedido: avance, muestra y video final -->
+<style>
+.player{position:relative;width:min(100%,270px);aspect-ratio:9/16;border-radius:20px;background:var(--tinta);overflow:hidden;margin:0 auto}
+.player video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.poster{position:absolute;inset:0;background:#F2B705;padding:16px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.poster .anton{font-size:40px;overflow-wrap:anywhere}
+.poster .agua{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-28deg);font-family:Anton,Impact,sans-serif;font-size:60px;letter-spacing:.06em;line-height:1;color:rgba(255,255,255,.8);pointer-events:none}
+.lista{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:600}
+.lista li{display:flex;gap:8px;align-items:flex-start}
+.lista .ic{width:18px;height:18px;stroke-width:3.2;margin-top:2px}
+.panel{border:2px dashed var(--tinta);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.texto{background:none;border:0;min-height:44px;font-weight:600;font-size:15px;text-decoration:underline;align-self:center}
+summary{list-style:none;font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+details[open] summary .ic{transform:rotate(90deg)}
+.minis{display:flex;gap:6px;flex-wrap:wrap}.minis .foto{width:56px}
+</style>
+<section class="vista" id="v-pedido" hidden>
+  <div class="fila">
+    <button class="redondo" data-act="inicio" aria-label="Volver al inicio"><svg class="ic" aria-hidden="true"><use href="#i-atras"/></svg></button>
+    <div style="text-align:center"><h1 id="d-titulo" style="margin:0;font-size:16px;font-weight:700"></h1><span class="mini gris" id="d-fecha" style="font-size:13px"></span></div>
+    <span style="width:44px"></span>
+  </div>
+  <div class="tarjeta" style="padding:16px 8px"><ol class="pasos" id="d-pasos"></ol></div>
+  <div class="grupo" id="d-cuerpo" style="gap:16px"></div>
+  <details class="tarjeta" style="padding:6px 18px;gap:0">
+    <summary>Lo que pediste <svg class="ic" aria-hidden="true"><use href="#i-sig"/></svg></summary>
+    <div class="grupo" id="d-resumen" style="padding:4px 0 12px"></div>
+  </details>
+  <div class="panel" id="d-panel" hidden></div>
+</section>
+
+</div>
+
+<!-- Hojas y avisos -->
+<style>
+.velo{position:fixed;inset:0;background:rgba(18,14,18,.72);display:flex;flex-direction:column;justify-content:flex-end;z-index:5}
+.hoja{background:var(--papel);border-radius:28px 28px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;width:100%;max-width:480px;margin:0 auto;max-height:92dvh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tinta);color:#fff;border-radius:18px;padding:12px 18px;font-size:14px;font-weight:600;z-index:9;width:max-content;max-width:calc(100% - 32px);text-align:center;box-shadow:0 0 0 2px var(--lima)}
+.modo{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:12px 14px;border:0;border-radius:18px;background:#fff;text-align:left}
+.sw{width:52px;height:30px;border-radius:99px;border:2px solid var(--tinta);background:#fff;position:relative;flex-shrink:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--tinta);transition:transform .15s}
+[aria-checked=true] .sw{background:var(--lima)}[aria-checked=true] .sw::after{transform:translateX(22px)}
+</style>
+<div class="velo" id="h-cambios" hidden>
+  <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="hc-t">
+    <div class="fila">
+      <h2 class="anton" id="hc-t" style="font-size:30px">¿Qué le cambiamos?</h2>
+      <button class="redondo" data-act="cerrar" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="chips">
+      <button class="chip" data-cambio="Cambiar un texto" aria-pressed="false">Cambiar un texto</button>
+      <button class="chip" data-cambio="Otra foto" aria-pressed="false">Otra foto</button>
+      <button class="chip" data-cambio="Otra música" aria-pressed="false">Otra música</button>
+      <button class="chip" data-cambio="Corregir un dato" aria-pressed="false">Corregir un dato</button>
+    </div>
+    <div class="grupo" style="gap:8px">
+      <label for="hc-texto">Cuéntanos el detalle</label>
+      <textarea class="campo" id="hc-texto" rows="3" maxlength="500" placeholder="Ej. El horario es de 6 a 11, no de 6 a 10"></textarea>
+    </div>
+    <p class="mini gris" style="font-size:13px">Junta todo en un solo mensaje: va incluida una ronda de cambios.</p>
+    <p class="error" id="hc-error" role="alert" hidden></p>
+    <button class="btn" data-act="enviar-cambios">Enviar cambios</button>
+  </div>
+</div>
+<div class="velo" id="h-cuenta" hidden>
+  <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="hq-t">
+    <div class="fila" style="align-items:flex-start">
+      <div><h2 class="anton" id="hq-t" style="font-size:30px;overflow-wrap:anywhere"></h2><p class="mini gris" id="hq-tel" style="margin-top:6px"></p></div>
+      <button class="redondo" data-act="cerrar" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <button class="modo" id="hq-modo" role="switch" aria-checked="true" data-act="modo">
+      <span style="flex:1"><b style="display:block">Modo Chispa</b><span class="mini gris" style="font-size:13px;display:block;margin-top:2px">Para probar: te deja hacer lo que haría Chispa en cada pedido. Tus clientes no lo verán.</span></span>
+      <span class="sw" aria-hidden="true"></span>
+    </button>
+    <button class="btn linea" data-act="salir">Salir</button>
+    <button class="texto" data-act="borrar-todo">Borrar todo y empezar de nuevo</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div id="fiesta" aria-hidden="true" hidden><svg viewBox="0 0 100 100"><path d="M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26" fill="none" stroke="#120E12" stroke-width="10" stroke-linecap="round"/></svg><p class="anton"></p></div>
+<span class="solo-voz" id="voz" role="status"></span>
+<input type="file" id="in-logo" accept="image/*" hidden>
+<input type="file" id="in-fotos" accept="image/*" multiple hidden>
+<input type="file" id="in-video" accept="video/*" hidden>
+<input type="file" id="in-muestra" accept="video/*" hidden>
+<input type="file" id="in-final" accept="video/*" hidden>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- Datos ---------- */
+const CLAVE = 'chispa.studio.v1';
+const MAX_FOTOS = 5, MAX_VIDEOS = 2, MAX_MB = 100;
+const TIPOS = {
+  promo:   'Video de promoción',
+  nuevo:   'Video de producto nuevo',
+  conocer: 'Video de presentación',
+  fecha:   'Video de fecha especial'
+};
+const PASOS = ['Recibido', 'En edición', 'Muestra lista', 'Entregado'];
+const ESTADOS = {            // nombre corto y paso en el que va
+  recibido:  ['Recibido', 0],
+  edicion:   ['En edición', 1],
+  muestra:   ['Muestra lista', 2],
+  aprobado:  ['Esperando pago', 2],
+  entregado: ['Entregado', 3]
+};
+const VISTAS = ['entrar', 'inicio', 'pedir', 'material', 'pedido'];
+
+const borradorNuevo = () => ({ tipo: 'promo', idea: '', fecha: 'semana', dia: '', fotos: [], videos: [] });
+let S = { cuenta: null, logo: null, pedidos: [], borrador: borradorNuevo(), ver: null, modoChispa: true };
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ic = (n) => '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+
+function guardar() {
+  try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch (e) { /* sin almacenamiento: sigue en memoria */ }
+}
+function cargar() {
+  try {
+    const d = JSON.parse(localStorage.getItem(CLAVE) || 'null');
+    if (d && typeof d === 'object') S = Object.assign(S, d);
+  } catch (e) { /* nada guardado */ }
+  if (!S.borrador) S.borrador = borradorNuevo();
+  if (!Array.isArray(S.pedidos)) S.pedidos = [];
+}
+
+/* ---------- Archivos (fotos y videos) guardados en este teléfono ---------- */
+const Archivos = (() => {
+  const ram = new Map();
+  let abierta;
+  const base = () => abierta || (abierta = new Promise((ok, no) => {
+    try {
+      const r = indexedDB.open('chispa-studio', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('archivos');
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => no(r.error);
+    } catch (e) { no(e); }
+  }));
+  const tx = async (modo, fn) => {
+    const d = await base();
+    return new Promise((ok, no) => {
+      const t = d.transaction('archivos', modo);
+      const r = fn(t.objectStore('archivos'));
+      t.oncomplete = () => ok(r && r.result);
+      t.onerror = () => no(t.error);
+    });
+  };
+  return {
+    async poner(blob) {
+      const id = 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      ram.set(id, blob);
+      try { await tx('readwrite', (s) => s.put(blob, id)); } catch (e) { /* queda en memoria */ }
+      return id;
+    },
+    async leer(id) {
+      if (ram.has(id)) return ram.get(id);
+      try {
+        const b = await tx('readonly', (s) => s.get(id));
+        if (b) ram.set(id, b);
+        return b || null;
+      } catch (e) { return null; }
+    },
+    async quitar(id) {
+      ram.delete(id);
+      try { await tx('readwrite', (s) => s.delete(id)); } catch (e) { /* ya no estaba */ }
+    },
+    async vaciar() {
+      ram.clear();
+      try { await tx('readwrite', (s) => s.clear()); } catch (e) { /* nada que borrar */ }
+    }
+  };
+})();
+
+const urls = {};
+async function urlDe(id) {
+  if (!id) return '';
+  if (urls[id]) return urls[id];
+  const b = await Archivos.leer(id);
+  if (!b) return '';
+  try { return (urls[id] = URL.createObjectURL(b)); } catch (e) { return ''; }
+}
+async function pintarArchivos(raiz) {
+  for (const el of raiz.querySelectorAll('[data-blob]')) {
+    const id = el.dataset.blob;
+    el.removeAttribute('data-blob');
+    const u = await urlDe(id);
+    if (u) el.src = u; else el.hidden = true;
+  }
+}
+
+/* ---------- Utilidades ---------- */
+const iniciales = (n) => (n.trim().split(/\s+/).slice(0, 2).map((p) => p[0] || '').join('') || 'CS').toUpperCase();
+const telBonito = (t) => t.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
+const fechaLarga = (ms) => new Date(ms).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' });
+const hoyISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const megas = (b) => (b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB');
+const pedidoVisto = () => S.pedidos.find((p) => p.id === S.ver) || null;
+function cuandoTexto(p) {
+  if (p.fecha === 'semana') return 'Esta semana';
+  if (p.fecha === 'proxima') return 'La próxima semana';
+  if (!p.dia) return 'Con fecha';
+  const [a, m, d] = p.dia.split('-').map(Number);
+  return 'Para el ' + new Date(a, m - 1, d).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' });
+}
+function error(id, texto) {
+  const el = $(id);
+  el.textContent = texto || '';
+  el.hidden = !texto;
+}
+let relojToast;
+function toast(texto) {
+  const t = $('toast');
+  t.textContent = texto;
+  t.hidden = false;
+  clearTimeout(relojToast);
+  relojToast = setTimeout(() => { t.hidden = true; }, 3400);
+}
+const pocoMovimiento = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+let relojFiesta;
+function festejar(titulo, corto) {
+  if (pocoMovimiento()) return toast(corto);
+  const f = $('fiesta');
+  f.querySelectorAll('i').forEach((i) => i.remove());
+  f.querySelector('p').textContent = titulo;
+  for (let k = 0; k < 16; k++) {
+    const i = document.createElement('i');
+    i.style.setProperty('--a', (k * 22.5 + Math.random() * 14 - 7).toFixed(1) + 'deg');
+    i.style.setProperty('--d', Math.round(180 + Math.random() * 200) + 'px');
+    i.style.animationDelay = (0.14 + Math.random() * 0.14).toFixed(2) + 's';
+    if (k % 3 === 0) i.style.background = 'var(--rosa)';
+    f.insertBefore(i, f.firstChild);
+  }
+  f.hidden = true; void f.offsetWidth; f.hidden = false;
+  $('voz').textContent = corto;
+  clearTimeout(relojFiesta);
+  relojFiesta = setTimeout(() => { f.hidden = true; }, 1850);
+}
+function dosPasos(btn, hacer) {
+  if (btn.dataset.seguro) { hacer(); return; }
+  btn.dataset.seguro = '1';
+  const antes = btn.textContent;
+  btn.textContent = '¿Seguro? Toca otra vez';
+  setTimeout(() => { if (btn.isConnected && btn.dataset.seguro) { delete btn.dataset.seguro; btn.textContent = antes; } }, 4000);
+}
+
+/* ---------- Navegación ---------- */
+let vistaAnterior = '';
+function vistaActual() {
+  let v = location.hash.slice(1);
+  if (!VISTAS.includes(v)) v = 'inicio';
+  if (!S.cuenta) return 'entrar';
+  if (v === 'entrar') v = 'inicio';
+  if (v === 'pedido' && !pedidoVisto()) v = 'inicio';
+  return v;
+}
+function ir(v) {
+  if (location.hash.slice(1) === v) pintar(); else location.hash = v;
+}
+function pintar() {
+  const v = vistaActual();
+  for (const n of VISTAS) $('v-' + n).hidden = n !== v;
+  if (v === 'inicio') pintarInicio();
+  if (v === 'pedir') pintarPedir(v !== vistaAnterior);
+  if (v === 'material') pintarMaterial();
+  if (v === 'pedido') pintarPedido();
+  if (v !== vistaAnterior) { window.scrollTo(0, 0); vistaAnterior = v; animarEntrada(); colorBarra(v); }
+}
+function animarEntrada() {
+  const el = $('v-' + vistaAnterior);
+  if (!el) return;
+  el.classList.remove('entra'); void el.offsetWidth; el.classList.add('entra');
+}
+function colorBarra(v) {
+  const m = document.querySelector('meta[name=theme-color]');
+  if (m) m.content = v === 'entrar' ? '#FF2E93' : '#F7F5F0';
+}
+
+/* ---------- Inicio ---------- */
+function pasosHTML(p) {
+  const paso = ESTADOS[p.estado][1];
+  return PASOS.map((nombre, k) => {
+    const ya = p.estado === 'entregado' || k < paso || (p.estado === 'aprobado' && k === paso);
+    const clase = ya ? 'ya' : (k === paso ? 'hoy' : '');
+    return '<li class="' + clase + '"' + (clase === 'hoy' ? ' aria-current="step"' : '') + '><i>' + (ya ? ic('check') : '') + '</i>' + nombre + '</li>';
+  }).join('');
+}
+const etiqueta = (p) => (p.estado === 'edicion' && p.pend ? 'Aplicando cambios' : ESTADOS[p.estado][0]);
+function tarjetaPedido(p) {
+  const boton = p.estado === 'muestra'
+    ? '<button class="btn lima" data-act="ver" data-id="' + p.id + '" style="min-height:50px;font-size:16px">' + ic('play') + 'Ver mi muestra</button>'
+    : '<button class="btn linea" data-act="ver" data-id="' + p.id + '" style="min-height:50px;font-size:16px">Ver pedido</button>';
+  return '<article class="tarjeta"><div class="fila"><b style="font-size:17px">' + esc(TIPOS[p.tipo]) + '</b><span class="pill">' + etiqueta(p) + '</span></div>'
+    + '<ol class="pasos">' + pasosHTML(p) + '</ol>' + boton + '</article>';
+}
+function pintarInicio() {
+  $('i-hola').textContent = S.cuenta.negocio;
+  $('i-avatar').textContent = iniciales(S.cuenta.negocio);
+  pintarAvisoInstalar();
+  const enProceso = S.pedidos.filter((p) => p.estado !== 'entregado');
+  const listos = S.pedidos.filter((p) => p.estado === 'entregado');
+  $('i-proceso').innerHTML = enProceso.length
+    ? enProceso.map(tarjetaPedido).join('')
+    : '<p class="vacio">Aún no tienes pedidos en proceso. Pide un video y aquí verás cómo va.</p>';
+  $('i-listos-g').hidden = !listos.length;
+  $('i-listos').innerHTML = listos.map((p) =>
+    '<button class="tarjeta listo" data-act="ver" data-id="' + p.id + '"><span class="mini-v" aria-hidden="true">' + ic('play') + '</span>'
+    + '<span style="flex:1;min-width:0"><b style="display:block">' + esc(TIPOS[p.tipo]) + '</b><span class="mini gris" style="font-size:13px">Entregado · listo para descargar</span></span>' + ic('sig') + '</button>').join('');
+}
+
+/* ---------- Paso 1: pedir ---------- */
+function pintarPedir(entrando) {
+  const b = S.borrador;
+  document.querySelectorAll('[data-tipo]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.tipo === b.tipo)));
+  document.querySelectorAll('[data-fecha]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.fecha === b.fecha)));
+  $('p-dia-g').hidden = b.fecha !== 'dia';
+  $('p-dia').min = hoyISO();
+  if (entrando) { $('p-idea').value = b.idea; $('p-dia').value = b.dia; error('p-error'); }
+}
+function aMaterial() {
+  const b = S.borrador;
+  if (b.idea.trim().length < 5) return error('p-error', 'Cuéntanos en una frase qué quieres anunciar.');
+  if (b.fecha === 'dia' && !b.dia) return error('p-error', 'Elige el día en que lo necesitas.');
+  error('p-error');
+  ir('material');
+}
+
+/* ---------- Paso 2: material ---------- */
+let recien = new Set();
+function pintarMaterial() {
+  const b = S.borrador;
+  $('m-logo').innerHTML = S.logo ? '<img alt="Tu logo" data-blob="' + S.logo + '">' : ic('foto');
+  $('m-logo-txt').textContent = S.logo ? 'Ya lo tenemos guardado.' : 'Súbelo una vez y queda guardado.';
+  $('m-logo-btn').textContent = S.logo ? 'Cambiar' : 'Subir';
+  $('m-cuenta').textContent = b.fotos.length + ' de ' + MAX_FOTOS;
+  $('m-fotos').innerHTML = b.fotos.map((id, k) =>
+    '<div class="foto' + (recien.has(id) ? ' nueva' : '') + '"><img alt="Foto ' + (k + 1) + '" data-blob="' + id + '"><button data-act="quitar-foto" data-id="' + id + '" aria-label="Quitar foto ' + (k + 1) + '"><span>' + ic('x') + '</span></button></div>').join('')
+    + (b.fotos.length < MAX_FOTOS ? '<button class="mas" data-act="fotos" aria-label="Agregar fotos"><svg class="ic" aria-hidden="true" style="width:26px;height:26px"><use href="#i-mas"/></svg></button>' : '');
+  $('m-videos').innerHTML = b.videos.map((v) =>
+    '<div class="archivo">' + ic('video') + '<span>' + esc(v.nombre) + '</span><small class="gris">' + megas(v.peso) + '</small><button data-act="quitar-video" data-id="' + v.id + '" aria-label="Quitar ' + esc(v.nombre) + '"><span class="quita">' + ic('x') + '</span></button></div>').join('');
+  $('m-video-btn').hidden = b.videos.length >= MAX_VIDEOS;
+  pintarArchivos($('v-material'));
+  recien = new Set();
+}
+async function alElegirLogo(input) {
+  const f = input.files[0];
+  input.value = '';
+  if (!f || !f.type.startsWith('image/')) return;
+  const viejo = S.logo;
+  S.logo = await Archivos.poner(f);
+  if (viejo) Archivos.quitar(viejo);
+  guardar(); pintarMaterial();
+}
+async function alElegirFotos(input) {
+  const elegidas = Array.from(input.files).filter((f) => f.type.startsWith('image/'));
+  input.value = '';
+  const caben = MAX_FOTOS - S.borrador.fotos.length;
+  for (const f of elegidas.slice(0, caben)) { const id = await Archivos.poner(f); S.borrador.fotos.push(id); recien.add(id); }
+  if (elegidas.length > caben) toast('Máximo ' + MAX_FOTOS + ' fotos por video.');
+  error('m-error'); guardar(); pintarMaterial();
+}
+async function alElegirVideo(input) {
+  const f = input.files[0];
+  input.value = '';
+  if (!f || !f.type.startsWith('video/')) return;
+  if (f.size > MAX_MB * 1048576) return toast('En esta versión de prueba, máximo ' + MAX_MB + ' MB por video.');
+  S.borrador.videos.push({ id: await Archivos.poner(f), nombre: f.name, peso: f.size });
+  error('m-error'); guardar(); pintarMaterial();
+}
+function enviarPedido() {
+  const b = S.borrador;
+  if (b.fotos.length < 3 && !b.videos.length) return error('m-error', 'Sube al menos 3 fotos o un video para poder armarlo.');
+  const p = { id: 'p' + Date.now().toString(36), tipo: b.tipo, idea: b.idea.trim(), fecha: b.fecha, dia: b.dia, fotos: b.fotos, videos: b.videos,
+    estado: 'recibido', creado: Date.now(), muestra: null, final: null, cambios: [], ronda: false, pend: false };
+  S.pedidos.unshift(p);
+  S.borrador = borradorNuevo();
+  S.ver = p.id;
+  guardar();
+  ir('pedido');
+  festejar('¡Pedido enviado!', 'Pedido enviado.');
+}
+
+/* ---------- Un pedido ---------- */
+function reproductor(p, cual) {
+  const v = cual === 'final' ? p.final : p.muestra;
+  if (!v) return '';
+  if (v === 'ejemplo') {
+    return '<div class="player" role="img" aria-label="Video de ejemplo"><div class="poster"><span class="pill t">Ejemplo, sin video real</span>'
+      + '<div class="anton">' + esc(S.cuenta.negocio) + '</div>' + (cual === 'final' ? '' : '<div class="agua" aria-hidden="true">CHISPA</div>') + '</div></div>';
+  }
+  return '<div class="player"><video controls playsinline preload="metadata"' + (cual === 'final' ? '' : ' controlslist="nodownload" disablepictureinpicture') + ' data-blob="' + v + '"></video></div>';
+}
+const aviso = (titulo, texto) => '<div class="tarjeta" style="gap:8px"><h2 class="anton" style="font-size:30px">' + titulo + '</h2><p class="mini" style="font-size:15px">' + texto + '</p></div>';
+function cuerpoPedido(p) {
+  if (p.estado === 'recibido') return aviso('Ya lo recibimos', 'Revisamos tu material y empezamos a editar. Aquí mismo vas a ver cómo va.');
+  if (p.estado === 'edicion' && p.pend) return aviso('Aplicando tus cambios', 'En cuanto esté la nueva versión, la ves aquí.');
+  if (p.estado === 'edicion') return aviso('Estamos editando', 'Lo entregamos de 48 a 72 horas después de recibir tu material.');
+  if (p.estado === 'muestra') {
+    return reproductor(p, 'muestra')
+      + '<p class="mini gris" style="text-align:center">Trae marca de agua porque es muestra. Te llega limpia cuando la pagas.</p>'
+      + '<button class="btn lima" data-act="aprobar">' + ic('check') + 'Me gusta, lo quiero</button>'
+      + (p.ronda
+        ? '<p class="mini gris" style="text-align:center;font-size:13px">Ya usaste tu ronda de cambios. Si necesitas otro, escríbenos y lo cotizamos antes.</p>'
+        : '<button class="btn linea" data-act="cambios">Pedir cambios</button><p class="mini gris" style="text-align:center;font-size:13px">Va incluida una ronda de cambios.</p>');
+  }
+  if (p.estado === 'aprobado') {
+    return aviso('¡Qué bueno que te gustó!', 'Te mandamos los datos de pago por WhatsApp. Cuando llegue tu pago, aquí aparece tu video sin marca de agua.') + reproductor(p, 'muestra');
+  }
+  return '<h2 class="anton" style="font-size:44px">Listo para publicar</h2>' + reproductor(p, 'final')
+    + '<ul class="lista"><li>' + ic('check') + 'Sin marca de agua</li><li>' + ic('check') + 'Vertical, para reels e historias</li><li>' + ic('check') + 'Es tuyo para siempre</li></ul>'
+    + '<button class="btn" data-act="descargar">' + ic('descarga') + 'Descargar video</button>'
+    + '<button class="btn linea" data-act="pedir">Pedir otro video</button>';
+}
+function panelChispa(p) {
+  let h = '<b>Panel de Chispa</b><span class="mini gris" style="font-size:13px">Solo para probar: aquí haces lo que haría Chispa. Se quita desde tu cuenta.</span>';
+  if (p.estado === 'recibido') h += '<button class="btn" data-act="c-edicion">Pasar a En edición</button>';
+  if (p.estado === 'edicion') h += '<button class="btn" data-act="c-muestra">Subir la muestra (con marca)</button><button class="btn linea" data-act="c-ejemplo">Usar una muestra de ejemplo</button>';
+  if (p.estado === 'muestra') h += '<p class="mini">Esperando a que el cliente apruebe o pida cambios.</p>';
+  if (p.estado === 'aprobado') h += '<button class="btn" data-act="c-final">Subir video final (ya pagó)</button><button class="btn linea" data-act="c-pagado">Marcar pagado sin subir video</button>';
+  if (p.estado === 'entregado') h += '<p class="mini">Pedido cerrado.</p>';
+  return h + '<button class="texto" data-act="c-borrar">Borrar este pedido</button>';
+}
+function pintarPedido() {
+  const p = pedidoVisto();
+  if (p.estado === 'entregado' && !p.festejado) { p.festejado = true; guardar(); festejar('¡Tu video está listo!', 'Tu video está listo.'); }
+  $('d-titulo').textContent = TIPOS[p.tipo];
+  $('d-fecha').textContent = 'Pedido el ' + fechaLarga(p.creado);
+  $('d-pasos').innerHTML = pasosHTML(p);
+  $('d-cuerpo').innerHTML = cuerpoPedido(p);
+  $('d-resumen').innerHTML = '<p class="mini">' + esc(p.idea) + '</p><p class="mini gris">' + esc(cuandoTexto(p)) + '</p>'
+    + (p.fotos.length ? '<div class="minis">' + p.fotos.map((id, k) => '<div class="foto"><img alt="Foto ' + (k + 1) + '" data-blob="' + id + '"></div>').join('') + '</div>' : '')
+    + p.videos.map((v) => '<p class="mini gris">Video: ' + esc(v.nombre) + '</p>').join('')
+    + p.cambios.map((c) => '<p class="mini"><b>Cambios que pediste:</b> ' + esc([c.tipos.join(', '), c.texto].filter(Boolean).join('. ')) + '</p>').join('');
+  $('d-panel').hidden = !S.modoChispa;
+  $('d-panel').innerHTML = S.modoChispa ? panelChispa(p) : '';
+  pintarArchivos($('v-pedido'));
+}
+function cambiarEstado(p, cambios, aviso) {
+  Object.assign(p, cambios);
+  guardar(); pintarPedido(); window.scrollTo(0, 0);
+  if (aviso) toast(aviso);
+}
+async function alElegirEntrega(input, cual) {
+  const f = input.files[0];
+  input.value = '';
+  const p = pedidoVisto();
+  if (!p || !f || !f.type.startsWith('video/')) return;
+  if (f.size > MAX_MB * 1048576) return toast('En esta versión de prueba, máximo ' + MAX_MB + ' MB por video.');
+  const viejo = p[cual];
+  const id = await Archivos.poner(f);
+  if (viejo && viejo !== 'ejemplo') Archivos.quitar(viejo);
+  if (cual === 'muestra') cambiarEstado(p, { muestra: id, estado: 'muestra', pend: false }, 'Muestra lista para el cliente.');
+  else cambiarEstado(p, { final: id, estado: 'entregado' }, '');
+}
+
+/* ---------- Descarga ---------- */
+async function descargar() {
+  const p = pedidoVisto();
+  if (!p || !p.final) return;
+  if (p.final === 'ejemplo') return toast('El ejemplo no trae archivo. Sube un video final para probar la descarga.');
+  const blob = await Archivos.leer(p.final);
+  if (!blob) return toast('No encontramos el archivo en este teléfono.');
+  const ext = /webm/.test(blob.type) ? 'webm' : /quicktime/.test(blob.type) ? 'mov' : 'mp4';
+  const nombre = (S.cuenta.negocio.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'video') + '-chispa.' + ext;
+  try {
+    const a = document.createElement('a');
+    a.href = await urlDe(p.final); a.download = nombre;
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('Descargando tu video.');
+  } catch (e) { toast('No se pudo descargar. Mantén presionado el video y elige guardar.'); }
+}
+
+/* ---------- Ponerla en la pantalla de inicio ---------- */
+let invitacion = null;
+const yaInstalada = () => !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+function pintarAvisoInstalar() {
+  const ver = !S.sinAviso && !yaInstalada();
+  $('i-instala').hidden = !ver;
+  if (!ver) return;
+  const ua = navigator.userAgent;
+  $('i-instala-btn').hidden = !invitacion;
+  $('i-instala-txt').textContent = invitacion ? 'Se abre como cualquier app, sin buscar el link.'
+    : /FBAN|FBAV|Instagram|Line\//.test(ua) ? 'Ábrela en Safari o en Chrome para poder agregarla.'
+    : /iPhone|iPad|iPod/.test(ua) ? 'En Safari toca Compartir y luego «Agregar a inicio».'
+    : 'En el menú de tu navegador elige «Agregar a pantalla de inicio» o «Instalar app».';
+}
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); invitacion = e; if (S.cuenta) pintarAvisoInstalar(); });
+window.addEventListener('appinstalled', () => { invitacion = null; if (S.cuenta) pintarAvisoInstalar(); });
+async function instalar() {
+  if (!invitacion) return;
+  invitacion.prompt();
+  try { await invitacion.userChoice; } catch (e) { /* cerró el aviso */ }
+  invitacion = null;
+  pintarAvisoInstalar();
+}
+
+/* ---------- Hojas ---------- */
+let quienAbrio = null;
+function abrirHoja(id) {
+  quienAbrio = document.activeElement;
+  $(id).hidden = false;
+  const primero = $(id).querySelector('button, textarea, input');
+  if (primero) primero.focus();
+}
+function cerrarHojas() {
+  $('h-cambios').hidden = true; $('h-cuenta').hidden = true;
+  if (quienAbrio && quienAbrio.isConnected) quienAbrio.focus();
+  quienAbrio = null;
+}
+function abrirCambios() {
+  document.querySelectorAll('[data-cambio]').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+  $('hc-texto').value = ''; error('hc-error');
+  abrirHoja('h-cambios');
+}
+function enviarCambios() {
+  const tipos = Array.from(document.querySelectorAll('[data-cambio][aria-pressed=true]')).map((c) => c.dataset.cambio);
+  const texto = $('hc-texto').value.trim();
+  if (!tipos.length && !texto) return error('hc-error', 'Dinos qué quieres cambiar.');
+  const p = pedidoVisto();
+  p.cambios.push({ ts: Date.now(), tipos: tipos, texto: texto });
+  cerrarHojas();
+  cambiarEstado(p, { ronda: true, pend: true, estado: 'edicion' }, 'Cambios enviados.');
+}
+function abrirCuenta() {
+  $('hq-t').textContent = S.cuenta.negocio;
+  $('hq-tel').textContent = '+52 ' + telBonito(S.cuenta.tel);
+  $('hq-modo').setAttribute('aria-checked', String(!!S.modoChispa));
+  abrirHoja('h-cuenta');
+}
+
+/* ---------- Acciones ---------- */
+const ACCIONES = {
+  inicio: () => ir('inicio'),
+  pedir: () => ir('pedir'),
+  'a-pedir': () => ir('pedir'),
+  'a-material': aMaterial,
+  ver: (b) => { S.ver = b.dataset.id; guardar(); ir('pedido'); },
+  logo: () => $('in-logo').click(),
+  fotos: () => $('in-fotos').click(),
+  video: () => $('in-video').click(),
+  'quitar-foto': (b) => { S.borrador.fotos = S.borrador.fotos.filter((id) => id !== b.dataset.id); Archivos.quitar(b.dataset.id); guardar(); pintarMaterial(); },
+  'quitar-video': (b) => { S.borrador.videos = S.borrador.videos.filter((v) => v.id !== b.dataset.id); Archivos.quitar(b.dataset.id); guardar(); pintarMaterial(); },
+  enviar: enviarPedido,
+  aprobar: () => cambiarEstado(pedidoVisto(), { estado: 'aprobado' }, 'Listo. Te escribimos por WhatsApp.'),
+  cambios: abrirCambios,
+  'enviar-cambios': enviarCambios,
+  descargar: descargar,
+  cuenta: abrirCuenta,
+  cerrar: cerrarHojas,
+  modo: (b) => { S.modoChispa = !S.modoChispa; b.setAttribute('aria-checked', String(S.modoChispa)); guardar(); },
+  salir: () => { S.cuenta = null; guardar(); cerrarHojas(); ir('entrar'); },
+  'borrar-todo': (b) => dosPasos(b, async () => {
+    await Archivos.vaciar();
+    S = { cuenta: null, logo: null, pedidos: [], borrador: borradorNuevo(), ver: null, modoChispa: true };
+    guardar(); cerrarHojas(); ir('entrar');
+  }),
+  instalar: instalar,
+  'sin-aviso': () => { S.sinAviso = true; guardar(); pintarAvisoInstalar(); },
+  'c-edicion': () => cambiarEstado(pedidoVisto(), { estado: 'edicion' }),
+  'c-muestra': () => $('in-muestra').click(),
+  'c-ejemplo': () => cambiarEstado(pedidoVisto(), { muestra: 'ejemplo', estado: 'muestra', pend: false }, 'Muestra de ejemplo lista.'),
+  'c-final': () => $('in-final').click(),
+  'c-pagado': () => { const p = pedidoVisto(); cambiarEstado(p, { final: p.final || 'ejemplo', estado: 'entregado' }, ''); },
+  'c-borrar': (b) => dosPasos(b, () => {
+    const p = pedidoVisto();
+    [].concat(p.fotos, p.videos.map((v) => v.id), [p.muestra, p.final]).forEach((id) => { if (id && id !== 'ejemplo') Archivos.quitar(id); });
+    S.pedidos = S.pedidos.filter((x) => x.id !== p.id); S.ver = null;
+    guardar(); ir('inicio');
+  })
+};
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act],[data-tipo],[data-fecha],[data-cambio]');
+  if (!b) { if (e.target.classList && e.target.classList.contains('velo')) cerrarHojas(); return; }
+  if (b.dataset.tipo) { S.borrador.tipo = b.dataset.tipo; guardar(); error('p-error'); pintarPedir(false); return; }
+  if (b.dataset.fecha) { S.borrador.fecha = b.dataset.fecha; guardar(); error('p-error'); pintarPedir(false); return; }
+  if (b.dataset.cambio) { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); error('hc-error'); return; }
+  const hacer = ACCIONES[b.dataset.act];
+  if (hacer) hacer(b);
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarHojas(); });
+$('p-idea').addEventListener('input', (e) => { S.borrador.idea = e.target.value; guardar(); error('p-error'); });
+$('hc-texto').addEventListener('input', () => error('hc-error'));
+$('f-entrar').addEventListener('input', () => error('e-error'));
+$('p-dia').addEventListener('input', (e) => { S.borrador.dia = e.target.value; guardar(); error('p-error'); });
+$('in-logo').addEventListener('change', (e) => alElegirLogo(e.target));
+$('in-fotos').addEventListener('change', (e) => alElegirFotos(e.target));
+$('in-video').addEventListener('change', (e) => alElegirVideo(e.target));
+$('in-muestra').addEventListener('change', (e) => alElegirEntrega(e.target, 'muestra'));
+$('in-final').addEventListener('change', (e) => alElegirEntrega(e.target, 'final'));
+$('f-entrar').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const negocio = $('e-negocio').value.trim();
+  const tel = $('e-tel').value.replace(/\D/g, '').slice(-10);
+  if (negocio.length < 2) return error('e-error', 'Escribe el nombre de tu negocio.');
+  if (tel.length !== 10) return error('e-error', 'Escribe tu número a 10 dígitos.');
+  error('e-error');
+  S.cuenta = { negocio: negocio, tel: tel };
+  guardar();
+  e.target.reset();
+  ir('inicio');
+});
+window.addEventListener('hashchange', pintar);
+
+/* ---------- Arranque ---------- */
+cargar();
+pintar();
+const splash = $('splash');
+let sinSplash = false;
+function quitarSplash() {
+  if (sinSplash) return;
+  sinSplash = true;
+  if (splash) splash.remove();
+}
+if (splash) {
+  splash.addEventListener('animationend', (e) => { if (e.animationName === 's-fuera') quitarSplash(); });
+  setTimeout(animarEntrada, pocoMovimiento() ? 0 : 1450);
+  setTimeout(quitarSplash, pocoMovimiento() ? 350 : 2300);
+}
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* sin permiso: sigue igual */ }
+if ('serviceWorker' in navigator) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+})();
+</script>
+</body>
+</html>
