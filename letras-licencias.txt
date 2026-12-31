@@ -1,0 +1,130 @@
+LETRAS DEL TALLER CHISPA
+
+Todas tienen licencia libre: se pueden usar en trabajos que se cobran. No se pueden vender las letras sueltas como producto.
+Vienen de Google Fonts (github.com/google/fonts). Aquí van recortadas a los caracteres del español.
+SIL Open Font License 1.1: https://openfontlicense.org | Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0
+El programa usa mp4-muxer (Vanilagy, licencia MIT) para escribir los videos.
+
+Anton | Vernon Adams | OFL | Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
+Archivo Black | Omnibus-Type | OFL | Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack)
+Bowlby One | Vernon Adams | OFL | Copyright (c) 2011 by vernon adams (vern@newtypography.co.uk),
+Dela Gothic One | artakana | OFL | Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)
+Titan One | Rodrigo Fuenzalida | OFL | Copyright (c) 2011, Rodrigo Fuenzalida (www.rfuenzalida.com|hello@rfuenzalida.com),
+Rubik | Hubert and Fischer, Meir Sadan, Cyreal, Daniel Grumer, Omaima Dajani | OFL | Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/rubik)
+Passion One | Fontstage | OFL | Copyright (c) 2011 Fontstage (info@fontstage.com), with Reserved Font Names, 'Passion'
+Paytone One | Vernon Adams | OFL | Copyright 2011 The Paytone Project Authors (https://github.com/googlefonts/paytoneFont),
+Bebas Neue | Ryoichi Tsunekawa | OFL | Copyright © 2010 by Dharma Type.
+League Gothic | Tyler Finck, Caroline Hadilaksono, Micah Rich | OFL | Copyright 2010 The League Gothic Project Authors (https://github.com/theleagueof/league-gothic)
+Oswald | Vernon Adams, Kalapi Gajjar, Cyreal | OFL | Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
+Fjalla One | Sorkin Type, Irina Smirnova | OFL | Copyright 2012 The Fjalla One Project Authors (https://github.com/SorkinType/FjallaOne)
+Big Shoulders | Patric King | OFL | Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)
+Six Caps | Vernon Adams | OFL | Copyright (c) 2011, Vernon Adams (vern@newtypography.co.uk),
+Antonio | Vernon Adams | OFL | Copyright 2013 The Antonio Project Authors (https://github.com/googlefonts/antonioFont)
+Knewave | Tyler Finck | OFL | Copyright (c) 2010, Tyler Finck <hello@sursly.com>, with Reserved Font Name: "Knewave".
+Lobster | Impallari Type | OFL | Copyright 2010 The Lobster Project Authors (https://github.com/impallari/The-Lobster-Font), with Reserved Font Name "Lobster".
+Oleo Script Swash Caps | soytutype fonts | OFL | Copyright (c) 2012, Soytutype (contact@soytutype.com.ar|soytutype@gmail.com), with Reserved Font Name "Oleo Script"
+Kaushan Script | Impallari Type | OFL | Copyright (c) 2011, Pablo Impallari (www.impallari.com|impallari@gmail.com),
+Sansita Swashed | Omnibus-Type | OFL | Copyright 2020 The Sansita Swashed Project Authors (https://github.com/Omnibus-Type/Sansita-Swashed)
+Racing Sans One | Impallari Type | OFL | Copyright (c) 2012, Pablo Impallari (www.impallari.com|impallari@gmail.com),Rodrigo Fuenzalida (www.rfuenzalida.com|hello@rfuenzalida.com), with Reser
+Yellowtail | Astigmatic | Apache 2.0 | Apache License
+Galindo | Astigmatic | OFL | Copyright (c) 2012, Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Names "Galindo"
+Permanent Marker | Font Diner | Apache 2.0 | Apache License
+Pacifico | Vernon Adams, Jacques Le Bailly, Botjo Nikoltchev, Ani Petrova | OFL | Copyright 2018 The Pacifico Project Authors (https://github.com/googlefonts/Pacifico)
+Shrikhand | Jonny Pinhorn | OFL | Copyright (c) 2015 Jonny Pinhorn (jonpinhorn.typedesign@gmail.com)
+Caprasimo | The DocRepair Project, Phaedra Charles, Flavia Zimbardi | OFL | Copyright 2023 The Caprasimo Project Authors (https://github.com/docrepair-fonts/caprasimo-fonts).
+Bagel Fat One | Kyungwon Kim, JAMO | OFL | Copyright 2022 The Bagel Fat Project Authors (https://github.com/JAMO-TYPEFACE/BagelFat)
+Chango | Fontstage | OFL | Copyright (c) 2011 Fontstage (info@fontstage.com), with Reserved Font Names, 'Chango'
+Rammetto One | Vernon Adams | OFL | Copyright 2011 The Rammetto Project Authors (https://github.com/googlefonts/RammettoFont), with Reserved Font Name Rammetto.
+Modak | Ek Type | OFL | Copyright (c) 2015 Ek Type (www.ektype.in)
+Chicle | Sudtipos | OFL | Copyright (c) 2011 Angel Koziupa (sudtipos@sudtipos.com),
+Gasoek One | Jiashuo Zhang, JAMO | OFL | Copyright 2022 The Gasoek Project Authors (https://github.com/JAMO-TYPEFACE/Gasoek)
+Fascinate | Astigmatic | OFL | Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI)
+Playfair Display | Claus Eggers Sørensen | OFL | Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display"
+Playfair Display Italic | Claus Eggers Sørensen | OFL | Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display"
+Instrument Serif | Rodrigo Fuenzalida, Jordan Egstad | OFL | Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+Instrument Serif Italic | Rodrigo Fuenzalida, Jordan Egstad | OFL | Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+Bodoni Moda | Owen Earl | OFL | Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+DM Serif Display | Colophon Foundry | OFL | Copyright 2014-2018 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United
+Abril Fatface | TypeTogether | OFL | Copyright (c) 2011, TypeTogether (www.type-together.com), 
+Cinzel | Natanael Gama | OFL | Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
+Cormorant Italic | Christian Thalmann | OFL | Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+Italiana | Santiago Orozco | OFL | Copyright (c) 2011, Santiago Orozco (hi@typemade.mx), with Reserved Font Name "Italiana".
+Fredoka | Milena Brandão, Hafontia | OFL | Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
+Lilita One | Juan Montoreano | OFL | Copyright (c) 2011 Juan Montoreano (juan@remolacha.biz), 
+Baloo 2 | Ek Type | OFL | ﻿Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+Chewy | Sideshow | Apache 2.0 | Apache License
+Sniglet | Multiple Designers | OFL | Copyright (c) 2008, Haley Fiege (haley@kingdomofawesome.com), Copyright (c) 2012, Brenda Gallo (gbrenda1987@gmail.com), Copyright (c) 2013, Pablo Impa
+Varela Round | Joe Prince | OFL | Copyright 2023 The Varela Round Project Authors (https://github.com/alefalefalef/Varela-Round-Hebrew/), with Reserved Font Names 'Varela' and ‘Varela 
+DynaPuff | Toshi Omagari, Jennifer Daniel | OFL | Copyright 2021 The DynaPuff Project Authors (https://github.com/googlefonts/dynapuff)
+Caveat | Impallari Type | OFL | Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+Reenie Beanie | James Grieshaber | OFL | Copyright (c) 2010, James Grieshaber (james@typeco.com)
+Gochi Hand | HT Fonts | OFL | Copyright (c) 2011, Juan Pablo del Peral (juandelperal@htfonts.com), 
+Covered By Your Grace | Kimberly Geswein | OFL | Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com)
+Shadows Into Light | Kimberly Geswein | OFL | Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com)
+Rock Salt | Sideshow | Apache 2.0 | Apache License
+Patrick Hand | Patrick Wagesreiter | OFL | Copyright (c) 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)
+Great Vibes | Robert Leuschke | OFL | Copyright 2015 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
+Pinyon Script | Nicole Fally | OFL | Copyright 2024 The Pinyon Project Authors (https://github.com/SorkinType/Pinyon)
+Parisienne | Astigmatic | OFL | Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI)
+Sacramento | Astigmatic | OFL | Copyright (c) 2012, Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Names 'Sacramento'
+Allura | Robert Leuschke | OFL | Copyright 2010 The Allura Project Authors (https://github.com/googlefonts/allura)
+Dancing Script | Impallari Type | OFL | Copyright 2016 The Dancing Script Project Authors (https://github.com/googlefonts/DancingScript), with Reserved Font Name 'Dancing Script'.
+Poppins | Indian Type Foundry, Jonny Pinhorn, Ninad Kale | OFL | Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+Poppins Black | Indian Type Foundry, Jonny Pinhorn, Ninad Kale | OFL | Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+Inter | Rasmus Andersson | OFL | Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+Outfit | Smartsheet Inc, Rodrigo Fuenzalida | OFL | Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+Outfit Gruesa | Smartsheet Inc, Rodrigo Fuenzalida | OFL | Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+Syne | Bonjour Monde, Lucas Descroix, George Triantafyllakos | OFL | Copyright 2017 The Syne Project Authors (https://gitlab.com/bonjour-monde/fonderie/syne-typeface)
+Space Grotesk | Florian Karsten | OFL | Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+Unbounded | NaN | OFL | Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
+Bricolage Grotesque | Mathieu Triay | OFL | Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+Sora | Jonathan Barnbrook, Julián Moncada | OFL | Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
+Tilt Neon | Andy Clymer | OFL | Copyright 2019 The Tilt Project Authors (https://github.com/googlefonts/Tilt-Fonts)
+Orbitron | Matt McInerney | OFL | Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron), with Reserved Font Name: "Orbitron"
+Audiowide | Astigmatic | OFL | Copyright (c) 2012, Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Names "Audiowide"
+Michroma | Vernon Adams | OFL | Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font)
+Press Start 2P | CodeMan38 | OFL | Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), with Reserved Font Name "Press Start 2P".
+VT323 | Peter Hull | OFL | Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)
+Silkscreen | Jason Kottke | OFL | Copyright 2001 The Silkscreen Project Authors (https://github.com/googlefonts/silkscreen)
+Pixelify Sans | Stefie Justprince | OFL | Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans)
+Jersey 10 | Sarah Cadigan-Fried | OFL | Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
+Special Elite | Astigmatic | Apache 2.0 | Apache License
+Space Mono | Colophon Foundry | OFL | Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono)
+Courier Prime | Alan Dague-Greene | OFL | Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime).
+Cutive Mono | Vernon Adams | OFL | Copyright 2012 The Cutive Project Authors (https://github.com/googlefonts/cutivemono)
+Rye | Nicole Fally | OFL | Copyright (c) 2011 by Sorkin Type Co (www.sorkintype.com),
+Sancreek | Vernon Adams | OFL | Copyright 2011 The Sancreek Project Authors (https://github.com/googlefonts/sancreek)
+Smokum | Astigmatic | Apache 2.0 | Apache License
+Bevan | Vernon Adams | OFL | Copyright 2016 The Bevan Project Authors (https://github.com/googlefonts/BevanFont)
+Alfa Slab One | JM Solé | OFL | Copyright 2016 The Alfa Slab One Project Authors (http://www.jmsole.cl | info@jmsole.cl), with Reserved Font Name "Alfa Slab".
+Ultra | Astigmatic | Apache 2.0 | Apache License
+Graduate | Eduardo Tunni | OFL | Copyright 2012 The Graduate Project Authors (https://github.com/etunni/graduate) with Reserved Font Name "Graduate"
+Black Ops One | James Grieshaber, Eben Sorkin | OFL | Copyright 2022 The Black-Ops Project Authors (https://github.com/googlefonts/googlefonts-project-template)
+Saira Stencil One | Hector Gatti, Omnibus-Type | OFL | Copyright 2019 The Saira Stencil Project Authors (https://github.com/Omnibus-Type/Saira/SairaStencil)
+Stardos Stencil | Vernon Adams | OFL | Copyright (c) 2011 by vernon adams (vern@newtypography.co.uk),
+Allerta Stencil | Matt McInerney | OFL | Copyright (c) 2010, Matt McInerney (matt@pixelspread.com),
+Pirata One | Rodrigo Fuenzalida, Nicolas Massi | OFL | Copyright (c) 2012, Rodrigo Fuenzalida, Nicolas Massi (www.taip.com.ar / abc.taip.com.ar), with Reserved Font Name 'Pirata'
+Grenze Gotisch | Omnibus-Type | OFL | Copyright 2020 The Grenze Gotisch Project Authors (https://github.com/Omnibus-Type/Grenze-Gotisch)
+New Rocker | Impallari Type | OFL | Copyright (c) 2011, Pablo Impallari (www.impallari.com|impallari@gmail.com),
+Metal Mania | Open Window | OFL | Copyright (c) 2012 by Open Window (dathanboardman@gmail.com) with Reseved Font Name "Metal Mania"
+Creepster | Sideshow | OFL | Copyright (c) 2011, Font Diner, Inc (diner@fontdiner.com),
+Nosifer | Typomondo | OFL | Copyright (c) 2011, Typomondo,
+Rubik Wet Paint | NaN, Luke Prowse | OFL | Copyright 2020 The Rubik Filtered Project Authors (https://https://github.com/NaN-xyz/Rubik-Filtered)
+Bubblegum Sans | Sudtipos | OFL | Copyright (c) 2011 Angel Koziupa (sudtipos@sudtipos.com), 
+Fuzzy Bubbles | Robert Leuschke | OFL | Copyright 2005 The Fuzzy Bubbles Project Authors (https://github.com/googlefonts/fuzzy-bubbles)
+Schoolbell | Font Diner | Apache 2.0 | Apache License
+Cabin Sketch | Impallari Type | OFL | Copyright 2011 The Cabin Project Authors (impallari@gmail.com), with Reserved Font Name "Cabin", "Cabin Sketch".
+Fredericka the Great | Tart Workshop | OFL | Copyright (c) 2011, Tart Workshop (a DBA of Font Diner, Inc) (www.fontdiner.com),
+Rubik Bubbles | NaN, Luke Prowse | OFL | Copyright 2020 The Rubik Filtered Project Authors (https://https://github.com/NaN-xyz/Rubik-Filtered)
+Bangers | Vernon Adams | OFL | Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)
+Luckiest Guy | Astigmatic | Apache 2.0 | Apache License
+Carter One | Vernon Adams | OFL | Copyright (c) 2011, Vernon Adams (vern@newtypography.co.uk),
+Comic Neue | Craig Rozynski, Hrant Papazian | OFL | Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue)
+Mountains of Christmas | Tart Workshop | Apache 2.0 | Apache License
+Kranky | Sideshow | Apache 2.0 | Apache License
+Emilys Candy | Neapolitan | OFL | Copyright (c) 2012, Font Diner (www.fontdiner.com),
+Bungee | David Jonathan Ross | OFL | Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)
+Bungee Shade | David Jonathan Ross | OFL | Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)
+Rubik Glitch | NaN, Luke Prowse | OFL | Copyright 2020 The Rubik Filtered Project Authors (https://https://github.com/NaN-xyz/Rubik-Filtered)
+Londrina Shadow | Marcelo Magalhães | OFL | Copyright 2011 The Londrina Shadow Authors (https://github.com/marcelommp/Londrina-Typeface), with Reserved Font Name "Londrina Shadow"
+Rubik Doodle Shadow | NaN, Luke Prowse | OFL | Copyright 2020 The Rubik Filtered Project Authors (https://https://github.com/NaN-xyz/Rubik-Filtered)
