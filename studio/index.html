@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="Chispa Studio">
 <meta property="og:description" content="Pide los videos de tu negocio, mira tu muestra y descárgala lista para publicar.">
-<meta property="og:image" content="https://fpyolq.github.io/og-chispa-2027.png">
-<meta property="og:url" content="https://fpyolq.github.io/studio/">
+<meta property="og:image" content="https://chispastudiomx.com/og-chispa-2027.png">
+<meta property="og:url" content="https://chispastudiomx.com/studio/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-180.png">
@@ -601,7 +601,8 @@ a.chip{display:inline-flex;align-items:center;color:var(--tinta)}
 const NUBE_URL = 'https://ohzffiswisiczjxepvuu.supabase.co';
 const NUBE_LLAVE = 'sb_publishable_rX1fPIQYI6XVi9BKJuyx2w_x9N76JAn';
 const WHATS = '526442107795';
-const LINK = 'https://fpyolq.github.io/studio/';
+const LINK = 'https://chispastudiomx.com/studio/';
+const LINK_CORREO = 'https://fpyolq.github.io/studio/';   // el que ya está autorizado en la nube; manda solo al dominio nuevo
 const CLAVE = 'chispa.studio.v2';
 const LLAVE_AVISOS = 'BDMeF81JDQa4OcVNAv41lziF2cmwOMyE4sLVCHzp9dEjuj7cbct3fd1oGEjcLB05KisE1cHAjfKAbsQ18F2Z4LU';   // pública: solo sirve para recibir avisos de esta app
 const MAX_FOTOS = 5, MAX_VIDEOS = 2, MAX_MB = 50;
@@ -650,7 +651,7 @@ const nube = window.supabase.createClient(NUBE_URL, NUBE_LLAVE);
 const bien = (r) => { if (r.error) throw r.error; return r.data; };
 const Nube = {
   sesion: async () => bien(await nube.auth.getSession()).session,
-  registrar: (correo, clave, telefono) => nube.auth.signUp({ email: correo, password: clave, options: { data: { telefono: telefono }, emailRedirectTo: LINK } }),
+  registrar: (correo, clave, telefono) => nube.auth.signUp({ email: correo, password: clave, options: { data: { telefono: telefono }, emailRedirectTo: LINK_CORREO } }),
   entrar: (correo, clave) => nube.auth.signInWithPassword({ email: correo, password: clave }),
   salir: () => nube.auth.signOut(),
   perfil: async (id) => bien(await nube.from('perfiles').select('*').eq('id', id).maybeSingle()),

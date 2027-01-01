@@ -84,7 +84,7 @@ $('#avn').textContent=TRABAJOS[0][0]+'. Échale un vistazo.';$('#avi').src='m/'+
 const TABS=$$('#tabs button');function tab(id,foco){TABS.forEach(b=>{const si=b.id==='tab-'+id;b.setAttribute('aria-selected',si);b.tabIndex=si?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!si;if(si&&foco){b.focus();b.scrollIntoView({block:'nearest',inline:'center'})}})}
 TABS.forEach((b,k)=>{b.onclick=()=>tab(b.id.slice(4));b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();tab(TABS[(k+d+TABS.length)%TABS.length].id.slice(4),true)}}});tab('videos');
 // Los links viejos siguen funcionando: #planes, #fotos, #videos, #precios, #usa, #invitaciones
-const lleva=()=>{const h=location.hash.slice(1),t={planes:'planes',fotos:'posts',posts:'posts',videos:'videos',tambien:'web',web:'web',precios:'videos',usa:'videos',eeuu:'videos'}[h];if(t){tab(t);$('#servicios').scrollIntoView()}else if(h==='invitaciones')location.href='https://fpyolq.github.io/si-voy/'};addEventListener('hashchange',lleva);if(location.hash)setTimeout(lleva,60);
+const lleva=()=>{const h=location.hash.slice(1),t={planes:'planes',fotos:'posts',posts:'posts',videos:'videos',tambien:'web',web:'web',precios:'videos',usa:'videos',eeuu:'videos'}[h];if(t){tab(t);$('#servicios').scrollIntoView()}else if(h==='invitaciones')location.href='https://chispastudiomx.com/si-voy/'};addEventListener('hashchange',lleva);if(location.hash)setTimeout(lleva,60);
 
 // ===== ayudante: dos preguntas =====
 const gd=$('#guia'),PR={
