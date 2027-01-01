@@ -104,9 +104,30 @@ nav{display:flex;gap:26px}nav a{font-weight:600;font-size:16px;text-decoration:n
 .fiestas{background:var(--hondo);color:#fff;padding:40px 0}.fiestas .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:10px 50px}#arbol{width:100%;height:min(80svh,640px);cursor:pointer;touch-action:pan-y}.fiestas .gr{margin:16px 0 26px;color:#E6EEE9}.acts{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:820px){.fiestas .in{grid-template-columns:minmax(0,1fr)}#arbol{height:56svh}.fiestas{padding-bottom:60px}}
 /* rosca de Reyes */
-#roscav{width:100%;max-width:500px;height:auto;display:block;margin:0 auto;overflow:visible;touch-action:manipulation}
-.reb{cursor:pointer;transition:transform .5s cubic-bezier(.3,1.7,.5,1);outline:none}.reb.ab{transform:translate(var(--dx),var(--dy))}.reb:focus-visible .pan{stroke:#fff;stroke-width:5}
-.reb:hover:not(.ab){transform:translate(calc(var(--dx)*.22),calc(var(--dy)*.22))}.monito{opacity:0;transition:opacity .3s .25s}.monito.ve{opacity:1}
+#roscav{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;overflow:visible;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#roscav .hoyo{fill:var(--hondo)}
+.bri{fill:#F2C14E;transform-origin:0 0;animation:rk-bri 2.6s calc(var(--n)*-.41s) ease-in-out infinite}
+@keyframes rk-bri{0%,100%{transform:scale(.35);opacity:.35}50%{transform:scale(1);opacity:1}}
+.reb{cursor:pointer;outline:none;transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+.reb .toca{fill:transparent}
+.so{fill:#000;opacity:.3;transition:transform .55s cubic-bezier(.3,1.6,.5,1),opacity .4s}
+.reb.ab{transform:translate(var(--dx),var(--dy)) rotate(var(--g));cursor:default}
+.so.ab{transform:translate(calc(var(--dx)*1.12),calc(var(--dy)*1.12 + 5px)) rotate(var(--g));opacity:.38}
+.reb:focus-visible .toca{fill:#fff6;stroke:#fff;stroke-width:4}
+@media(hover:hover){.reb:hover:not(.ab){transform:translate(calc(var(--dx)*.2),calc(var(--dy)*.2))}}
+.ola .reb:not(.ab){animation:rk-ola .6s calc(var(--n)*70ms + .25s) cubic-bezier(.3,1.5,.5,1)}
+@keyframes rk-ola{45%{transform:translate(calc(var(--dx)*.28),calc(var(--dy)*.28))}}
+.premio{pointer-events:none}
+.premio .luz,.premio .rayos,.monito{opacity:0;transform:scale(0);transform-origin:0 0}
+.ya .premio .luz{opacity:1;transform:none;transition:transform .6s .2s cubic-bezier(.2,1.4,.4,1),opacity .4s .2s}
+.ya .premio .rayos{opacity:1;transform:none;transition:transform .7s .3s cubic-bezier(.2,1.4,.4,1),opacity .3s .3s;animation:rk-gira 14s .3s linear infinite}
+.ya .monito{opacity:1;animation:rk-sale .9s .3s cubic-bezier(.3,1.5,.5,1) both,rk-baila 1.8s 1.2s ease-in-out infinite}
+@keyframes rk-sale{0%{transform:scale(0) rotate(-200deg)}70%{transform:scale(1.62) rotate(10deg)}100%{transform:scale(1.45)}}
+@keyframes rk-baila{0%,100%{transform:scale(1.45) rotate(-6deg)}50%{transform:scale(1.45) rotate(6deg) translateY(-3px)}}
+@keyframes rk-gira{to{transform:rotate(360deg)}}
+.vuela rect{animation:rk-vuela 1s cubic-bezier(.2,.7,.4,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes rk-vuela{0%{opacity:1}70%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 40px)) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){.reb,.so{transition:none}.bri{animation:none}.ya .monito{animation:none;transform:scale(1.45)}.ya .premio .rayos{animation:none}}
 .suerte{min-height:1.5em;margin:0 0 18px;font:700 19px/1.35 Inter,sans-serif;color:var(--ac)}
 
 /* dudas */
