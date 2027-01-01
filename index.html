@@ -2,30 +2,29 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<script>if(location.protocol==='http:'&&/(^|\.)chispastudiomx\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5))</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chispa Studio · Videos y publicaciones para negocios</title>
 <meta name="description" content="Videos, publicaciones y planes mensuales para negocios. Ves tu muestra antes de pagar. Escribe el nombre de tu negocio y mira tu anuncio en segundos.">
 <meta name="theme-color" content="#17131A">
-<link rel="canonical" href="https://chispastudiomx.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Chispa Studio","description":"Videos, publicaciones y manejo de redes para negocios de México y Estados Unidos.","url":"https://chispastudiomx.com/","logo":"https://chispastudiomx.com/studio/icono-512.png","image":"https://chispastudiomx.com/og-chispa-pino.png","telephone":"+526442107795","address":{"@type":"PostalAddress","addressLocality":"Ciudad Obregón","addressRegion":"Sonora","addressCountry":"MX"},"areaServed":[{"@type":"Country","name":"México"},{"@type":"Country","name":"Estados Unidos"}],"knowsLanguage":"es","sameAs":["https://www.instagram.com/chispa.estudioo/","https://www.tiktok.com/@chispa.studioo"]}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chispa Studio · Videos y publicaciones para negocios">
 <meta property="og:description" content="Ves tu muestra antes de pagar. Pide la tuya por WhatsApp.">
-<meta property="og:image" content="https://chispastudiomx.com/og-chispa-pino.png">
-<meta property="og:url" content="https://chispastudiomx.com/">
+<meta property="og:image" content="https://fpyolq.github.io/og-chispa-2027.png">
+<meta property="og:url" content="https://fpyolq.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 108 108'%3E%3Crect x='-4' y='-4' width='108' height='108' rx='26' fill='%230E3B2C'/%3E%3Cg stroke='%23fff' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="f-archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="chispa.css?v=3101">
-<script>/* Lo navideño se pone solo del 1 de diciembre al 6 de enero, hora de Sonora. Para probar: ?navidad=1 o ?navidad=0 */
-(()=>{const d=new Date(Date.now()-252e5),m=d.getUTCMonth(),q=new URLSearchParams(location.search).get('navidad');if(q?q==='1':m===11||(m===0&&d.getUTCDate()<7)){document.documentElement.classList.add('navi');document.querySelector('[name=theme-color]').content='#0E3B2C'}})()</script>
+<link rel="stylesheet" href="chispa.css">
+<script>/* Temporadas, hora de Sonora: lo navideño va todo diciembre y el Día de Reyes del 1 al 6 de enero. Se quitan solas. Para probar: ?navidad=1, ?reyes=1 o ?navidad=0 */
+(()=>{const d=new Date(Date.now()-252e5),m=d.getUTCMonth(),P=new URLSearchParams(location.search),q=P.get('navidad'),r=P.get('reyes'),R=document.documentElement,T=document.querySelector('[name=theme-color]');
+const reyes=r?r==='1':!q&&m===0&&d.getUTCDate()<7,navi=!reyes&&(q?q==='1':m===11);
+if(reyes){R.classList.add('reyes');T.content='#1B1440'}else if(navi){R.classList.add('navi');T.content='#0E3B2C'}})()</script>
 </head>
 <body>
 
 <header id="arriba"><div class="in">
   <a class="logo" href="#inicio" aria-label="Chispa, inicio"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg>chispa</a>
-  <nav aria-label="Secciones"><a href="#trabajos">Trabajos</a><a href="#taller">Haz tu anuncio</a><a href="#servicios">Qué hacemos</a><a href="#pasos">Cómo funciona</a><a href="#dudas">Dudas</a></nav>
+  <nav aria-label="Secciones"><a href="#trabajos">Trabajos</a><a href="#taller">Haz tu anuncio</a><a href="#precios">Precios</a><a href="#pasos">Cómo funciona</a><a href="#dudas">Dudas</a></nav>
   <a class="btn chico" data-wa="Hola Chispa, quiero una cotización para mi negocio." href="https://wa.me/526442107795" target="_blank" rel="noopener">Cotizar</a>
 </div></header>
 
@@ -37,6 +36,13 @@
     <g class="b2"><use href="#pino" transform="translate(-30 118) scale(1.35)"/><use href="#pino" transform="translate(250 160) scale(1.15)"/><use href="#pino" transform="translate(600 176) scale(1.05)"/><use href="#pino" transform="translate(930 152) scale(1.2)"/><use href="#pino" transform="translate(1250 116) scale(1.4)"/></g>
     <path class="n1" d="M0 336C210 296 420 372 700 340S1190 300 1440 344V420H0Z"/>
     <path class="n2" d="M0 378C260 344 520 402 800 376S1240 356 1440 384V420H0Z"/>
+  </svg>
+  <svg class="desierto" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><g id="rey"><path class="rc" d="M20 62h7v42h-7zM33 62h7v42h-7zM72 62h7v42h-7zM85 62h7v42h-7z"/><ellipse class="rc" cx="56" cy="58" rx="40" ry="17"/><ellipse class="rc" cx="54" cy="42" rx="15" ry="13"/><path class="rc" d="M84 62C99 60 100 42 102 27l9-3c1 15-3 38-17 46z"/><ellipse class="rc" cx="113" cy="22" rx="11" ry="6.5"/><path class="rc" d="M106 17l2-8 4 7zM17 56c-9 2-10 12-8 22l4-1c-1-8 0-14 6-15z"/><path class="rm" d="M34 46h40l4 16H30z"/><path class="rc" d="M40 46 54 8l14 38z"/><circle class="rc" cx="54" cy="6" r="7"/><path class="ro" d="M46 0v-9l4 5 4-6 4 6 4-5v9z"/></g></defs>
+    <path class="d1" d="M0 292C210 244 400 326 640 284S1120 246 1440 300V420H0Z"/>
+    <g class="caravana"><use href="#rey" transform="translate(556 262) scale(.82)"/><use href="#rey" transform="translate(690 252) scale(.9)"/><use href="#rey" transform="translate(834 258) scale(.82)"/></g>
+    <path class="d2" d="M0 356C240 322 520 382 800 352S1240 334 1440 368V420H0Z"/>
+    <path class="d3" d="M0 392C260 370 520 408 800 390S1240 374 1440 396V420H0Z"/>
   </svg>
   <canvas id="nieve" aria-hidden="true"></canvas>
   <div class="in">
@@ -55,6 +61,28 @@
   </div>
 </section>
 
+<section class="regalo" id="regalo" hidden><div class="in">
+  <button type="button" class="caja" id="caja" aria-expanded="false" aria-controls="dentro" aria-label="Abrir el regalo">
+    <svg viewBox="0 0 320 300" aria-hidden="true">
+      <ellipse cx="160" cy="284" rx="132" ry="12" fill="#0E3B2C" opacity=".12"/>
+      <g class="cuerpo"><path d="M44 128H276V270a10 10 0 0 1-10 10H54a10 10 0 0 1-10-10Z" fill="#C8202F"/><path d="M196 128H276V270a10 10 0 0 1-10 10H196Z" fill="#A91624"/><path d="M138 128H182V280H138Z" fill="#17644A"/><path d="M168 128H182V280H168Z" fill="#0E4835"/></g>
+      <g class="luzr" stroke="#F2C14E" stroke-width="7" stroke-linecap="round"><path d="M160 96V58M104 106L82 74M216 106L238 74M66 118L36 100M254 118L284 100"/></g>
+      <g class="tapa"><rect x="30" y="92" width="260" height="44" rx="9" fill="#D92B3A"/><path d="M200 92h81a9 9 0 0 1 9 9v26a9 9 0 0 1-9 9h-81Z" fill="#B81A29"/><path d="M136 92H184V136H136Z" fill="#1B7053"/><path d="M170 92H184V136H170Z" fill="#125039"/>
+        <path d="M156 84C128 30 72 22 70 52c-2 26 46 40 86 34ZM164 84c28-54 84-62 86-32 2 26-46 40-86 34Z" fill="#1B7053"/><path d="M148 78C128 52 98 44 94 54c-3 10 26 24 54 24ZM172 78c20-26 50-34 54-24 3 10-26 24-54 24Z" fill="#0E3B2C"/><rect x="144" y="66" width="32" height="28" rx="9" fill="#228863"/></g>
+    </svg><span>Toca para abrirlo</span></button>
+  <div>
+    <h2>Precios de fin de año</h2>
+    <p class="gr">Se acaban el 31 de diciembre a medianoche.</p>
+    <p class="reloj" id="reloj" role="timer"></p>
+    <div class="dentro" id="dentro">
+      <a data-wa="Hola Chispa, quiero el video promocional en $199 de fin de año." href="https://wa.me/526442107795" target="_blank" rel="noopener"><span>1 video promocional</span><s>$300</s><b>$199</b></a>
+      <a data-wa="Hola Chispa, quiero el paquete de 4 videos en $675 de fin de año." href="https://wa.me/526442107795" target="_blank" rel="noopener"><span>Paquete de 4 videos</span><s>$1,090</s><b>$675</b></a>
+      <a data-wa="Hola Chispa, quiero el paquete de 8 videos en $1,290 de fin de año." href="https://wa.me/526442107795" target="_blank" rel="noopener"><span>Paquete de 8 videos</span><s>$1,990</s><b>$1,290</b></a>
+      <a data-wa="Hola Chispa, quiero el paquete de 12 videos en $1,790 de fin de año." href="https://wa.me/526442107795" target="_blank" rel="noopener"><span>Paquete de 12 videos</span><s>$2,790</s><b>$1,790</b></a>
+    </div>
+  </div>
+</div></section>
+
 <section class="ideas" id="ideas"><div class="in">
   <div class="tit"><h2>¿Qué vendes?</h2><p class="gr">Toca tu giro y te damos la primera frase de tu video.</p></div>
   <div class="fila-chips" id="giros" role="group" aria-label="Elige tu giro"></div>
@@ -70,21 +98,14 @@
   <div class="in flechas"><button type="button" id="ant" aria-label="Ver los videos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="sig" aria-label="Ver más videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 
-<section class="entera" id="avisos"><div class="in">
-  <div><h2>Entérate primero</h2><p class="gr">¿Quieres saber cuando estrenemos un video o haya una oferta? Mándanos un mensaje y te avisamos por WhatsApp.</p>
-    <a class="btn" data-wa="Hola Chispa, quiero que me avisen por WhatsApp cuando haya videos nuevos y ofertas." href="https://wa.me/526442107795" target="_blank" rel="noopener">Quiero que me avisen</a>
-    <p class="mini">Para dejar de recibirlos, respóndenos BAJA. <a href="legal.html#privacidad">Así cuidamos tus datos</a>.</p></div>
-  <div class="aviso" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg><p><b>Chispa estrenó un video</b><span id="avn"></span></p><img id="avi" alt="" loading="lazy"></div>
-</div></section>
-
 <section class="taller" id="taller"><div class="in">
   <div class="tit"><h2>Haz tu propio anuncio</h2><p class="gr">Toca un ejemplo y ponle lo tuyo: 123 letras, 32 movimientos, 27 cambios de escena y tus fotos.</p></div>
   <div class="ejs" id="ejs"><button type="button" class="ej" data-anuncio="Tacos Beto, asada a $25, pastor a $22, 2x1 los martes, rojo con amarillo"><span class="tel"><video data-v="taller-tacos" poster="v-taller-tacos.jpg" muted loop playsinline preload="none" aria-label="Anuncio de ejemplo de una taquería"></video></span><b>Comida</b></button><button type="button" class="ej" data-anuncio="Estética Lupita, uñas a $250, corte a $120, colores rosa y vino, elegante"><span class="tel"><video data-v="taller-unas" poster="v-taller-unas.jpg" muted loop playsinline preload="none" aria-label="Anuncio de ejemplo de una estética"></video></span><b>Belleza</b></button><button type="button" class="ej" data-anuncio="Gym Titán, mensualidad a $450, primera clase gratis, colores negro y limón"><span class="tel"><video data-v="taller-gym" poster="v-taller-gym.jpg" muted loop playsinline preload="none" aria-label="Anuncio de ejemplo de un gimnasio"></video></span><b>Deporte</b></button><button type="button" class="ej" data-anuncio="Boutique Alma, vestidos a $390, blusas a $180, 20% en rebajas, colores lila y morado"><span class="tel"><video data-v="taller-tienda" poster="v-taller-tienda.jpg" muted loop playsinline preload="none" aria-label="Anuncio de ejemplo de una tienda"></video></span><b>Tienda</b></button></div>
   <div class="ley"><p class="gr">Guardarlo es gratis y lleva la marca de Chispa. Sin marca y en Full HD se paga, y te confirmamos el precio por WhatsApp.</p><button type="button" class="btn" id="vacio">Empezar el mío</button></div>
 </div></section>
 
-<section class="precios" id="servicios"><div class="in">
-  <div class="tit"><h2>Qué hacemos</h2><p class="gr">Escoge lo que necesitas y te mandamos el precio por WhatsApp, en pesos o en dólares.</p></div>
+<section class="precios" id="precios"><div class="in">
+  <div class="tit"><h2>Precios</h2><p class="gr">En pesos mexicanos. Te confirmamos el total por WhatsApp antes de empezar.</p></div>
   <div class="tabs" role="tablist" aria-label="Qué necesitas" id="tabs">
     <button type="button" role="tab" id="tab-videos" aria-controls="pan-videos">Videos</button><button type="button" role="tab" id="tab-posts" aria-controls="pan-posts">Publicaciones</button><button type="button" role="tab" id="tab-planes" aria-controls="pan-planes">Mis redes al mes</button><button type="button" role="tab" id="tab-web" aria-controls="pan-web">Página web</button>
   </div>
@@ -92,8 +113,8 @@
   <div class="pan" role="tabpanel" id="pan-videos" aria-labelledby="tab-videos">
     <div class="arma">
       <div><h3 id="lq">¿Cuántos videos quieres?</h3><div class="cuantos" id="cuantos" role="group" aria-labelledby="lq"></div>
-        <div class="mes" id="mes" aria-hidden="true"></div><p class="mini">Tú eliges los días. Este es un ejemplo.</p></div>
-      <div class="total" aria-live="polite"><p>Tu paquete</p><p class="cifra"><b id="tt"></b></p><p id="ritmo"></p><p>Cada video dura hasta 35 segundos e incluye una ronda de cambios.</p><a class="btn" id="tw" href="https://wa.me/526442107795" target="_blank" rel="noopener">Pedir precio</a></div>
+        <div class="mes" id="mes" aria-hidden="true"></div><p class="mini" id="ritmo"></p></div>
+      <div class="total" aria-live="polite"><p id="tn"></p><p class="cifra"><b id="tt"></b><s id="ts"></s></p><p id="tc"></p><a class="btn" id="tw" href="https://wa.me/526442107795" target="_blank" rel="noopener"></a></div>
     </div>
     <h3>Tipos de video</h3>
     <div class="lista" id="tipos"></div>
@@ -126,13 +147,20 @@
     <div class="acts"><a class="btn" data-wa="Hola Chispa, quiero un video para empezar el año con mi negocio." href="https://wa.me/526442107795" target="_blank" rel="noopener">Quiero mi video</a><button type="button" class="btn linea" id="musica" aria-pressed="false">Ponle música</button></div></div>
 </div></section>
 
+<section class="fiestas" id="rosca" hidden><div class="in">
+  <svg id="roscav" viewBox="-215 -160 430 320" role="group" aria-label="Rosca de Reyes. Toca una rebanada para partirla."></svg>
+  <div><h2>Feliz Día de Reyes</h2><p class="gr">Parte la rosca: toca una rebanada. Si te sale el monito, a ti te tocan los tamales.</p>
+    <p class="suerte" id="suerte" aria-live="polite"></p>
+    <div class="acts"><a class="btn" data-wa="Hola Chispa, quiero un video para mi negocio." href="https://wa.me/526442107795" target="_blank" rel="noopener">Quiero mi video</a><button type="button" class="btn linea" id="otrarosca" hidden>Otra rosca</button></div></div>
+</div></section>
+
 <section class="dudas" id="dudas"><div class="in"><div class="tit"><h2>Dudas</h2><p class="gr">Lo que casi todos nos preguntan.</p></div><div id="faq"></div></div></section>
 </main>
 
 <footer><div class="in">
   <p class="cierra">¿Lo platicamos?</p>
   <a class="btn" data-wa="Hola Chispa, quiero una cotización para mi negocio." href="https://wa.me/526442107795" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-  <div class="pies"><span>Chispa Studio, Ciudad Obregón, Sonora</span><a href="https://www.instagram.com/chispa.estudioo/" target="_blank" rel="noopener">@chispa.estudioo</a><span>WhatsApp +52 644 210 7795</span><a href="https://chispastudiomx.com/si-voy/">¿Buscas una invitación digital?</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#terminos">Términos</a><a href="legal.html#cookies">Cookies</a><button type="button" id="pausa" aria-pressed="false">Pausar movimiento</button></div>
+  <div class="pies"><span>Chispa Studio, Ciudad Obregón, Sonora</span><a href="https://www.instagram.com/chispa.estudioo/" target="_blank" rel="noopener">@chispa.estudioo</a><span>WhatsApp 644 210 7795</span><a href="https://fpyolq.github.io/si-voy/">¿Buscas una invitación digital?</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#terminos">Términos</a><a href="legal.html#cookies">Cookies</a><button type="button" id="pausa" aria-pressed="false">Pausar movimiento</button></div>
 </div></footer>
 
 <div class="barra" id="barra"><a class="btn" data-wa="Hola Chispa, quiero una cotización para mi negocio." href="https://wa.me/526442107795" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
@@ -187,7 +215,7 @@
   <button type="button" class="rd" id="cierra" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </dialog>
 <script src="pide.js"></script>
-<script src="chispa.js?v=3102"></script>
+<script src="chispa.js"></script>
 <script src="crea.js"></script>
 </body>
 </html>
