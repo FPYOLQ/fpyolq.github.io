@@ -1733,9 +1733,7 @@ const As = (() => {
     responde('Los cambios se piden cuando tu muestra está lista: va incluida una ronda. Si es algo urgente, escríbele a Chispa.', [hablar(), { t: 'Otra cosa', fn: () => responde('Claro. ¿Qué necesitas?') }]);
   }
   function precios() {
-    responde(new Date() >= new Date(2027, 0, 1)
-      ? 'Un video cuesta $300. Para publicar todo el mes hay paquetes: 4 videos en $1,090, 8 en $1,990 y 12 en $2,790.'
-      : 'Un video cuesta $199 hasta el 31 de diciembre; desde enero, $300. También hay paquetes de 4, 8 y 12 videos.');
+    responde('El precio depende de lo que necesites. Chispa te lo manda por WhatsApp, en pesos o en dólares, antes de empezar. Puede ser un solo video o un paquete de 4, 8 o 12 al mes.', [{ t: 'Pedir precio', href: wa(WHATS, 'Hola Chispa, quiero el precio de un video para mi negocio.') }, { t: 'Otra cosa', fn: () => responde('Claro. ¿Qué necesitas?') }]);
   }
   return {
     abrir(cancelarId) {

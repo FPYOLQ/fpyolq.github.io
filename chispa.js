@@ -1,25 +1,21 @@
 {
 // ============================================================
-//  LOS PRECIOS SE CAMBIAN AQUÍ. La página los usa en todos lados.
+//  LO QUE OFRECE CHISPA. Los precios no van aquí: se mandan por WhatsApp.
 // ============================================================
-const FIN = new Date('2027-01-01T00:00:00-07:00');           // cuándo se acaba la oferta
-const VIDEO = {normal: 300, oferta: 199};                    // un video promocional
-const PAQUETE = {4: {normal: 1090, oferta: 675}, 8: {normal: 1990, oferta: 1290}, 12: {normal: 2790, oferta: 1790}};
-const DOLARES = {1: 50, 4: 180, 8: 340, 12: 480};            // lo mismo, para negocios de Estados Unidos
 const TIPOS = [
-  ['Promocional', 'Guion, voz, tu logo animado y tus productos recortados. Hasta 35 segundos.', 'promo'],
-  ['Reel editado', 'Tus clips con gancho, subtítulos, música y efectos. Hasta 30 segundos.', 249],
-  ['Animado', 'Personajes y escenarios creados para tu marca, con guion y voz. Hasta 60 segundos.', 599]];
+  ['Promocional', 'Guion, voz, tu logo animado y tus productos recortados. Hasta 35 segundos.'],
+  ['Reel editado', 'Tus clips con gancho, subtítulos, música y efectos. Hasta 30 segundos.'],
+  ['Animado', 'Personajes y escenarios creados para tu marca, con guion y voz. Hasta 60 segundos.']];
 const POSTS = [
-  ['Publicación', 'Tu foto editada, con tu logo, tu texto y tus colores.', 120],
-  ['Carrusel', 'Hasta 7 láminas para explicar, comparar o enseñar tu lista de precios.', 249]];
+  ['Publicación', 'Tu foto editada, con tu logo, tu texto y tus colores.'],
+  ['Carrusel', 'Hasta 7 láminas para explicar, comparar o enseñar varios productos.']];
 const WEB = [
-  ['Página web', 'Para que te encuentren y te pidan sin preguntar todo por mensaje.', 'Desde $2,490'],
-  ['Logo animado', 'Tu logo de siempre con movimiento, o una marca desde cero.', 'Se cotiza']];
+  ['Página web', 'Para que te encuentren y te pidan sin preguntar todo por mensaje.'],
+  ['Logo animado', 'Tu logo de siempre con movimiento, o una marca desde cero.']];
 const PLANES = [
-  ['Impulso', 1490, 'Te lo damos listo y tú lo subes.', 8, 2, 4, ['Textos y hashtags para cada pieza', 'Facebook e Instagram']],
-  ['Crece', 2490, 'Nosotros publicamos y contestamos.', 12, 4, 12, ['Contestamos comentarios y mensajes', 'Facebook, Instagram y TikTok', 'Reporte cada mes']],
-  ['Domina', 3990, 'Lo de Crece, con el doble de video y tus anuncios.', 12, 8, 16, ['Configuramos tus anuncios (la inversión va aparte)', 'Facebook, Instagram y TikTok', 'Reporte cada 15 días']]];
+  ['Impulso', 'Te lo damos listo y tú lo subes.', 8, 2, 4, ['Textos y hashtags para cada pieza', 'Facebook e Instagram']],
+  ['Crece', 'Nosotros publicamos y contestamos.', 12, 4, 12, ['Contestamos comentarios y mensajes', 'Facebook, Instagram y TikTok', 'Reporte cada mes']],
+  ['Domina', 'Lo de Crece, con el doble de video y tus anuncios.', 12, 8, 16, ['Configuramos tus anuncios (la inversión va aparte)', 'Facebook, Instagram y TikTok', 'Reporte cada 15 días']]];
 /* Trabajos, el más nuevo primero. Para agregar uno: sube m/NOMBRE.mp4 y m/NOMBRE.jpg y ponlo hasta arriba. */
 const TRABAJOS = [['Politha', 'Roscas de Reyes', 'politha'], ['MC Panadería', 'Pan artesanal', 'mc'], ['Reto Reyes', 'Entrenador', 'reto'], ['Cocinas y Más', 'Animado', 'cocinas2'], ['Carnicería San Carlos', 'Promocional', 'sancarlos'], ['Style Store', 'Animado', 'style'], ['Reyes Boxing', 'Gimnasio de box', 'reyes'], ['Ludwig Academia de Artes', 'Animado', 'ludwig'], ['Cocinas y Más', 'En cámara', 'estudio'], ['Little by Little', 'Escuela de inglés', 'little'], ['Danzzar Studio', 'Academia de danza', 'danzzar'], ['Cocos Los Marces', 'Nueva sucursal', 'cocos']];
 /* Ideas: giro, primera frase, lo que sigue, lo que cierra, video de ejemplo y de quién es */
@@ -34,6 +30,7 @@ const IDEAS = [
   ['Consultorio', 'Ya van tres veces que dices “mañana saco la cita”.', 'Qué revisan, cuánto tardan y qué te llevas.', 'Días, horario y botón para agendar.', 'ludwig', 'Ludwig Academia de Artes']];
 const DUDAS = [
   ['¿Lo veo antes de pagar?', 'Sí. Te mandamos la muestra con marca de agua. Cuando la apruebas y pagas, te llega limpia y lista para publicar.'],
+  ['¿Cuánto cuesta?', 'Depende de lo que necesites. Escríbenos por WhatsApp y te mandamos el total, en pesos o en dólares, antes de empezar.'],
   ['¿En cuánto tiempo lo entregan?', 'Un video o una publicación suelta, entre 48 y 72 horas desde que nos mandas tu material. En los paquetes tú eliges si salen uno, dos o tres por semana.'],
   ['¿Cómo se paga?', 'En México, con transferencia, depósito en OXXO o efectivo. En Estados Unidos, en dólares, con una transferencia ACH desde tu banco. Los planes se pagan mes a mes.'],
   ['¿Y si quiero cambios?', 'Cada pieza incluye una ronda de cambios. En los planes ves todo antes de que se publique.'],
@@ -44,8 +41,7 @@ const DUDAS = [
 
 // ===== base =====
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement,NAVI=R.classList.contains('navi');
-const pesos=n=>'$'+n.toLocaleString('en-US'),wa=t=>'https://wa.me/526442107795?text='+encodeURIComponent(t);
-const oferta=()=>new Date()<FIN;
+const wa=t=>'https://wa.me/526442107795?text='+encodeURIComponent(t);
 let negocio='';const conNombre=t=>t+(negocio?` Mi negocio es ${negocio}.`:'');
 const ligas=()=>$$('[data-wa]').forEach(a=>a.href=wa(conNombre(a.dataset.wa)));
 const SIN=matchMedia('(prefers-reduced-motion: reduce)').matches;let quieto=SIN;
@@ -55,16 +51,6 @@ const abre=(a,t)=>{a.dataset.wa=t;a.href=wa(conNombre(t))};
 const ver=new IntersectionObserver(E=>E.forEach(({target:v,isIntersecting:si})=>{v.cerca=si;mueve(v)}),{threshold:.25});
 const mueve=v=>{if(v.cerca&&!quieto){if(!v.src&&v.dataset.v)v.src='v-'+v.dataset.v+'.mp4';v.play().catch(()=>{})}else v.pause()};
 const LOOPS=$$('.tel video');LOOPS.forEach(v=>{v.muted=true;ver.observe(v)});
-
-// ===== regalo =====
-const rg=$('#regalo');
-if(oferta()){rg.hidden=false;const c=$('#caja');
-  const destapa=()=>{rg.classList.add('ab');c.setAttribute('aria-expanded','true')};c.onclick=destapa;if(SIN)destapa();
-  // si nadie lo toca, se abre solo cuando lleva un rato a la vista
-  let k;const mira=new IntersectionObserver(([e])=>{clearTimeout(k);if(e.isIntersecting)k=setTimeout(()=>{destapa();mira.disconnect()},2600)},{threshold:.5});mira.observe(rg);
-  const dos=n=>String(n).padStart(2,'0');
-  const tic=()=>{const f=FIN-Date.now(),s=Math.floor(f/1000);if(f<=0){clearInterval(rj);rg.hidden=true;pintaPrecios();return}const d=Math.floor(s/86400);$('#reloj').textContent='Quedan '+(d?d+(d===1?' día, ':' días, '):'')+dos(Math.floor(s/3600)%24)+':'+dos(Math.floor(s/60)%60)+':'+dos(s%60)};
-  const rj=setInterval(tic,1000);setTimeout(tic)}
 
 // ===== ideas por giro =====
 let gi=0;function idea(n){gi=n;const[g,h,p,c,v,q]=IDEAS[n];[...$('#giros').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===n));
@@ -80,33 +66,25 @@ $$('.reel').forEach(c=>{const v=c.querySelector('video');c.querySelector('button
 const pasa=d=>$('#reels').scrollBy({left:d*Math.min(500,innerWidth*.7),behavior:SIN?'auto':'smooth'});$('#ant').onclick=()=>pasa(-1);$('#sig').onclick=()=>pasa(1);
 $('#reels').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(e.target.tagName==='VIDEO')return;e.preventDefault();pasa(e.key==='ArrowRight'?1:-1)}};
 
-// ===== precios =====
-const renglon=([n,d,p],msg)=>`<a data-wa="${msg(n)}" href="#" target="_blank" rel="noopener"><strong>${n}</strong><b>${typeof p==='number'?pesos(p):p}</b><span>${d}</span></a>`;
-let cu=4;const CHIS='<svg viewBox="0 0 22 22"><path d="M4 2v18L19 11z"/></svg>';
+// ===== qué hacemos =====
+const renglon=([n,d],msg)=>`<a data-wa="${msg(n)}" href="#" target="_blank" rel="noopener"><strong>${n}</strong><b class="pp">Pedir precio</b><span>${d}</span></a>`;
+const CHIS='<svg viewBox="0 0 22 22"><path d="M4 2v18L19 11z"/></svg>';
 const DIAS={1:[4],4:[3,10,17,24],8:[1,4,8,11,15,18,22,25],12:[1,3,5,8,10,12,15,17,19,22,24,26]},RITMO={1:'Lo publicas el día que más te convenga.',4:'Uno por semana durante un mes.',8:'Dos por semana durante un mes.',12:'Tres por semana durante un mes.'};
-function cuantos(n){cu=n;const of=oferta(),p=n===1?VIDEO:PAQUETE[n],hoy=of?p.oferta:p.normal,suelto=(of?VIDEO.oferta:VIDEO.normal)*n;
-  [...$('#cuantos').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
-  $('#mes').innerHTML=Array.from({length:28},(_,i)=>DIAS[n].includes(i)?`<i class="si">${CHIS}</i>`:'<i></i>').join('');$('#ritmo').textContent=RITMO[n];
-  $('#tn').textContent=n===1?'1 video promocional':`${n} videos promocionales`;$('#tt').textContent=pesos(hoy);$('#ts').textContent=of?pesos(p.normal):'';$('#ts').hidden=!of;
-  $('#tc').textContent=n===1?(of?'Precio hasta el 31 de diciembre.':'Con una ronda de cambios.'):`Cada video te sale en ${pesos(Math.round(hoy/n))}. Te ahorras ${pesos(suelto-hoy)} contra pedirlos sueltos.`;
-  $('#tw').textContent=n===1?'Quiero mi video':`Quiero los ${n} videos`;abre($('#tw'),n===1?`Hola Chispa, quiero un video promocional en ${pesos(hoy)}.`:`Hola Chispa, quiero el paquete de ${n} videos en ${pesos(hoy)}.`)}
+function cuantos(n){[...$('#cuantos').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
+  $('#mes').innerHTML=Array.from({length:28},(_,i)=>DIAS[n].includes(i)?`<i class="si">${CHIS}</i>`:'<i></i>').join('');$('#ritmo').textContent=RITMO[n];$('#tt').textContent=n===1?'1 video':`${n} videos`;
+  abre($('#tw'),n===1?'Hola Chispa, quiero el precio de un video promocional para mi negocio.':`Hola Chispa, quiero el precio del paquete de ${n} videos.`)}
 $('#cuantos').innerHTML=[1,4,8,12].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');$('#cuantos').onclick=e=>{const n=e.target.dataset.n;if(n)cuantos(+n)};
-function pintaPrecios(){const of=oferta();
-  $('#tipos').innerHTML=TIPOS.map(([n,d,p])=>renglon([n,d,p==='promo'?(of?`<s>${pesos(VIDEO.normal)}</s>${pesos(VIDEO.oferta)}`:pesos(VIDEO.normal)):p],x=>`Hola Chispa, quiero un video ${x.toLowerCase()}.`)).join('');
-  $('#lposts').innerHTML=POSTS.map(r=>renglon(r,x=>`Hola Chispa, quiero ${x==='Carrusel'?'un carrusel':'una publicación'} para mi negocio.`)).join('');
-  $('#lweb').innerHTML=WEB.map(r=>renglon(r,x=>`Hola Chispa, quiero cotizar ${x==='Página web'?'una página web':'un logo animado'}.`)).join('');
-  $('#planes').innerHTML=PLANES.map(([n,c,t,p,v,h,inc])=>`<article class="plan"><h3>${n}</h3><p>${t}</p><p class="pr">${pesos(c)} <small>al mes</small></p><div class="piezas"><div><b>${p}</b>publicaciones</div><div><b>${v}</b>videos</div><div><b>${h}</b>historias</div></div><ul>${inc.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" data-wa="Hola Chispa, me interesa el plan ${n}." href="#" target="_blank" rel="noopener">Quiero ${n}</a></article>`).join('');
-  cuantos(cu);ligas()}
-pintaPrecios();
+$('#tipos').innerHTML=TIPOS.map(r=>renglon(r,x=>`Hola Chispa, quiero el precio de un video ${x.toLowerCase()}.`)).join('');
+$('#lposts').innerHTML=POSTS.map(r=>renglon(r,x=>`Hola Chispa, quiero el precio de ${x==='Carrusel'?'un carrusel':'una publicación'} para mi negocio.`)).join('');
+$('#lweb').innerHTML=WEB.map(r=>renglon(r,x=>`Hola Chispa, quiero el precio de ${x==='Página web'?'una página web':'un logo animado'}.`)).join('');
+$('#planes').innerHTML=PLANES.map(([n,t,p,v,h,inc])=>`<article class="plan"><h3>${n}</h3><p>${t}</p><div class="piezas"><div><b>${p}</b>publicaciones</div><div><b>${v}</b>videos</div><div><b>${h}</b>historias</div></div><ul>${inc.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" data-wa="Hola Chispa, quiero el precio del plan ${n}." href="#" target="_blank" rel="noopener">Pedir precio de ${n}</a></article>`).join('');
+cuantos(4);
+// el aviso de ejemplo usa el trabajo más nuevo
+$('#avn').textContent=TRABAJOS[0][0]+'. Échale un vistazo.';$('#avi').src='m/'+TRABAJOS[0][2]+'.jpg';
 const TABS=$$('#tabs button');function tab(id,foco){TABS.forEach(b=>{const si=b.id==='tab-'+id;b.setAttribute('aria-selected',si);b.tabIndex=si?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!si;if(si&&foco){b.focus();b.scrollIntoView({block:'nearest',inline:'center'})}})}
 TABS.forEach((b,k)=>{b.onclick=()=>tab(b.id.slice(4));b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();tab(TABS[(k+d+TABS.length)%TABS.length].id.slice(4),true)}}});tab('videos');
-// Dólares: salen solos si el teléfono tiene hora de Estados Unidos, o con el link fpyolq.github.io/#usa
-$('#lusd').innerHTML=Object.entries(DOLARES).map(([n,c])=>{n=+n;const u=c/n;return renglon([n===1?'1 video':`${n} videos al mes`,n===1?'Hasta 35 segundos, con guion, voz, tu logo animado y tus productos.':`${RITMO[n].replace(' durante un mes','')} Cada uno te sale en $${u%1?u.toFixed(2):u}.`,`$${c} <small>USD</small>`],()=>n===1?'Hola Chispa, mi negocio está en Estados Unidos y quiero un video en $50 dólares.':`Hola Chispa, mi negocio está en Estados Unidos y quiero el paquete de ${n} videos en $${c} dólares.`)}).join('');
-function pais(p){const us=p==='us';$$('#pais button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));$('#enmx').hidden=us;$('#enus').hidden=!us;$('#enque').textContent=us?'En dólares. Te confirmamos el total por WhatsApp antes de empezar.':'En pesos mexicanos. Te confirmamos el total por WhatsApp antes de empezar.'}
-$('#pais').onclick=e=>{const p=e.target.dataset.p;if(p)pais(p)};
-try{if(/^(America\/(New_York|Detroit|Chicago|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Menominee|Indiana|Kentucky|North_Dakota)|Pacific\/Honolulu)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone))pais('us')}catch(e){}
-// Los links viejos de Instagram siguen funcionando: #planes, #fotos, #videos, #invitaciones
-const lleva=()=>{const h=location.hash.slice(1),t={planes:'planes',fotos:'posts',posts:'posts',videos:'videos',tambien:'web',web:'web'}[h];if(h==='usa'||h==='eeuu'){pais('us');$('#precios').scrollIntoView()}else if(t){pais('mx');tab(t);$('#precios').scrollIntoView()}else if(h==='invitaciones')location.href='https://fpyolq.github.io/si-voy/'};addEventListener('hashchange',lleva);if(location.hash)setTimeout(lleva,60);
+// Los links viejos siguen funcionando: #planes, #fotos, #videos, #precios, #usa, #invitaciones
+const lleva=()=>{const h=location.hash.slice(1),t={planes:'planes',fotos:'posts',posts:'posts',videos:'videos',tambien:'web',web:'web',precios:'videos',usa:'videos',eeuu:'videos'}[h];if(t){tab(t);$('#servicios').scrollIntoView()}else if(h==='invitaciones')location.href='https://fpyolq.github.io/si-voy/'};addEventListener('hashchange',lleva);if(location.hash)setTimeout(lleva,60);
 
 // ===== ayudante: dos preguntas =====
 const gd=$('#guia'),PR={
@@ -115,12 +93,12 @@ const gd=$('#guia'),PR={
   especial:['¿Ya tienes videos grabados?',[['Sí, tengo clips','r:reel'],['Solo fotos','r:1'],['Nada todavía','r:animado']]],
   redes:['¿Quién sube el contenido?',[['Yo lo subo','r:Impulso'],['Súbanlo ustedes','r:Crece'],['Ustedes, y también mis anuncios','r:Domina']]]};
 function pregunta(k){const o=$('#go');o.textContent='';if(k.startsWith('r:'))return respuesta(k.slice(2));const[t,ops]=PR[k];$('#gt').textContent=t;ops.forEach(([x,s])=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>pregunta(s);o.append(b)});o.firstChild.focus()}
-function respuesta(r){const o=$('#go'),of=oferta();let t,d,m,ir;
-  if(+r){const n=+r,p=(n===1?VIDEO:PAQUETE[n])[of?'oferta':'normal'];t=n===1?'Un video promocional':`El paquete de ${n} videos`;d=`${pesos(p)}. ${RITMO[n]}`;m=n===1?`Hola Chispa, quiero un video promocional en ${pesos(p)}.`:`Hola Chispa, quiero el paquete de ${n} videos en ${pesos(p)}.`;ir=()=>{tab('videos');cuantos(n)}}
-  else if(r==='web'){t='Una página web';d='Desde $2,490, con tus productos y botón para pedir por WhatsApp.';m='Hola Chispa, quiero cotizar una página web.';ir=()=>tab('web')}
-  else if(r==='reel'||r==='animado'){const x=TIPOS[r==='reel'?1:2];t=r==='reel'?'Un reel editado':'Un video animado';d=`${pesos(x[2])}. ${x[1]}`;m=`Hola Chispa, quiero ${r==='reel'?'un reel editado con mis clips':'un video animado'}.`;ir=()=>tab('videos')}
-  else{const x=PLANES.find(p=>p[0]===r);t='El plan '+r;d=`${pesos(x[1])} al mes. ${x[3]} publicaciones, ${x[4]} videos y ${x[5]} historias. ${x[2]}`;m=`Hola Chispa, me interesa el plan ${r}.`;ir=()=>tab('planes')}
-  $('#gt').textContent=t;const p=document.createElement('p'),a=document.createElement('a'),b=document.createElement('button');p.textContent=d;a.className='btn';a.target='_blank';a.rel='noopener';a.textContent='Pedirlo por WhatsApp';abre(a,m);b.type='button';b.textContent='Ver el detalle';b.onclick=()=>{gd.close();ir();$('#precios').scrollIntoView()};o.append(p,a,b);a.focus()}
+function respuesta(r){const o=$('#go');let t,d,m,ir;
+  if(+r){const n=+r;t=n===1?'Un video promocional':`El paquete de ${n} videos`;d=`${RITMO[n]} Con guion, voz, tu logo animado y tus productos.`;m=n===1?'Hola Chispa, quiero el precio de un video promocional para mi negocio.':`Hola Chispa, quiero el precio del paquete de ${n} videos.`;ir=()=>{tab('videos');cuantos(n)}}
+  else if(r==='web'){t='Una página web';d='Con tus productos y botón para pedir por WhatsApp.';m='Hola Chispa, quiero el precio de una página web.';ir=()=>tab('web')}
+  else if(r==='reel'||r==='animado'){const x=TIPOS[r==='reel'?1:2];t=r==='reel'?'Un reel editado':'Un video animado';d=x[1];m=`Hola Chispa, quiero el precio de ${r==='reel'?'un reel editado con mis clips':'un video animado'}.`;ir=()=>tab('videos')}
+  else{const x=PLANES.find(p=>p[0]===r);t='El plan '+r;d=`Cada mes: ${x[2]} publicaciones, ${x[3]} videos y ${x[4]} historias. ${x[1]}`;m=`Hola Chispa, quiero el precio del plan ${r}.`;ir=()=>tab('planes')}
+  $('#gt').textContent=t;const p=document.createElement('p'),a=document.createElement('a'),b=document.createElement('button');p.textContent=d;a.className='btn';a.target='_blank';a.rel='noopener';a.textContent='Pedir precio';abre(a,m);b.type='button';b.textContent='Ver el detalle';b.onclick=()=>{gd.close();ir();$('#servicios').scrollIntoView()};o.append(p,a,b);a.focus()}
 $('#ayuda').onclick=()=>{gd.showModal();pregunta('inicio')};$('#gx').onclick=()=>gd.close();gd.onclick=e=>{if(e.target===gd)gd.close()};
 
 // ===== dudas, barra de abajo y pausa =====
