@@ -230,3 +230,23 @@ footer{background:var(--hondo);color:#fff;padding:clamp(56px,7vw,90px) 0 110px}.
 @media(max-width:820px){#cu-abre svg{display:none}#cu-abre{margin-right:-14px;padding:0 14px}}
 @media(max-width:359px){#cu-abre span{display:none}#cu-abre svg{display:block}#cu-abre{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){.palanca i,.palanca i::after{transition:none}}
+
+/* paquetes combinados, pedir en la app, opiniones y premio de la rosca */
+.piezas.rp{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr)}
+.suma{margin:18px 0 14px}
+.suma div{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--raya);font-weight:700}
+.suma span{margin-right:auto}
+.suma b{min-width:1.5em;text-align:center;font:400 26px/1 Archivo,sans-serif}
+.suma button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--suave);color:var(--tinta);font:700 22px/1 Inter,sans-serif;cursor:pointer}
+.suma button:hover{box-shadow:inset 0 0 0 2px var(--tinta)}
+.btn.no{opacity:.55;pointer-events:none}
+.pidelo{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 40px;margin-top:clamp(30px,4vw,48px);padding:clamp(22px,3vw,32px);border-radius:20px;background:var(--hondo);color:#fff}
+.pidelo div{flex:1 1 300px}
+.pidelo h3{font-size:22px}
+.pidelo p{margin-top:6px;color:#E6EEE9;max-width:52ch}
+.pidelo .btn:focus-visible{outline-color:#fff}
+.reel blockquote{margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--gris)}
+.reel cite{display:block;margin-top:4px;font-style:normal;font-weight:700;color:var(--tinta)}
+.fiestas .mini{margin-top:14px;color:#D9D4EA}
+.fiestas .gr b{color:var(--ac)}
+@media(max-width:820px){.barra{display:flex;gap:10px}.barra .btn{flex:1;width:auto;padding:0 12px}.pidelo .btn{width:100%}}

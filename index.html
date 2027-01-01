@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 108 108'%3E%3Crect x='-4' y='-4' width='108' height='108' rx='26' fill='%230E3B2C'/%3E%3Cg stroke='%23fff' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="f-archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="chispa.css?v=0103">
+<link rel="stylesheet" href="chispa.css?v=0104">
 <script>/* Temporadas, hora de Sonora: lo navideño va todo diciembre y el Día de Reyes del 1 al 6 de enero. Se quitan solas. Para probar: ?navidad=1, ?reyes=1 o ?navidad=0 */
 (()=>{const d=new Date(Date.now()-252e5),m=d.getUTCMonth(),P=new URLSearchParams(location.search),q=P.get('navidad'),r=P.get('reyes'),R=document.documentElement,T=document.querySelector('[name=theme-color]');
 const reyes=r?r==='1':!q&&m===0&&d.getUTCDate()<7,navi=!reyes&&(q?q==='1':m===11);
@@ -117,7 +117,7 @@ if(reyes){R.classList.add('reyes');T.content='#1B1440'}else if(navi){R.classList
 <section class="precios" id="servicios"><div class="in">
   <div class="tit"><h2>Qué hacemos</h2><p class="gr">Escoge lo que necesitas y te mandamos el precio por WhatsApp, en pesos o en dólares.</p></div>
   <div class="tabs" role="tablist" aria-label="Qué necesitas" id="tabs">
-    <button type="button" role="tab" id="tab-videos" aria-controls="pan-videos">Videos</button><button type="button" role="tab" id="tab-posts" aria-controls="pan-posts">Publicaciones</button><button type="button" role="tab" id="tab-planes" aria-controls="pan-planes">Mis redes al mes</button><button type="button" role="tab" id="tab-web" aria-controls="pan-web">Página web</button>
+    <button type="button" role="tab" id="tab-videos" aria-controls="pan-videos">Videos</button><button type="button" role="tab" id="tab-paquetes" aria-controls="pan-paquetes">Paquetes</button><button type="button" role="tab" id="tab-posts" aria-controls="pan-posts">Publicaciones</button><button type="button" role="tab" id="tab-planes" aria-controls="pan-planes">Mis redes al mes</button><button type="button" role="tab" id="tab-web" aria-controls="pan-web">Página web</button>
   </div>
 
   <div class="pan" role="tabpanel" id="pan-videos" aria-labelledby="tab-videos">
@@ -128,6 +128,10 @@ if(reyes){R.classList.add('reyes');T.content='#1B1440'}else if(navi){R.classList
     </div>
     <h3>Tipos de video</h3>
     <div class="lista" id="tipos"></div>
+  </div>
+
+  <div class="pan" role="tabpanel" id="pan-paquetes" aria-labelledby="tab-paquetes" hidden>
+    <div class="planes" id="paquetes"></div><p class="mini">Cada pieza incluye una ronda de cambios.</p>
   </div>
 
   <div class="pan" role="tabpanel" id="pan-posts" aria-labelledby="tab-posts" hidden>
@@ -149,6 +153,7 @@ if(reyes){R.classList.add('reyes');T.content='#1B1440'}else if(navi){R.classList
 <section class="pasos" id="pasos"><div class="in">
   <div class="tit"><h2>Cómo funciona</h2></div>
   <ol><li><h3>Nos escribes por WhatsApp</h3><p>Nos cuentas qué quieres y nos mandas tus fotos y tu logo.</p></li><li><h3>Te mandamos una muestra</h3><p>La ves antes de pagar. Trae marca de agua.</p></li><li><h3>Te gusta, pagas y la recibes</h3><p>Te llega limpia y lista para publicar.</p></li></ol>
+  <div class="pidelo"><div><h3>¿Ya sabes lo que quieres?</h3><p>Pide tu video desde la app: cuentas tu idea, mandas tus fotos y ves cómo va tu pedido.</p></div><a class="btn" href="studio/">Pide tu video</a></div>
 </div></section>
 
 <section class="fiestas" id="fiestas" hidden><div class="in">
@@ -159,9 +164,10 @@ if(reyes){R.classList.add('reyes');T.content='#1B1440'}else if(navi){R.classList
 
 <section class="fiestas" id="rosca" hidden><div class="in">
   <svg id="roscav" viewBox="-228 -184 456 370" role="group" aria-label="Rosca de Reyes. Toca una rebanada para partirla."></svg>
-  <div><h2>Feliz Día de Reyes</h2><p class="gr">Parte la rosca: toca una rebanada. Si te sale el monito, a ti te tocan los tamales.</p>
+  <div><h2>Feliz Día de Reyes</h2><p class="gr">Parte la rosca y busca el monito. Quien lo encuentra se lleva <b>10% en su primer video</b>.</p>
     <p class="suerte" id="suerte" aria-live="polite"></p>
-    <div class="acts"><a class="btn" data-wa="Hola Chispa, quiero un video para mi negocio." href="https://wa.me/526442107795" target="_blank" rel="noopener">Quiero mi video</a><button type="button" class="btn linea" id="otrarosca" hidden>Otra rosca</button></div></div>
+    <div class="acts"><a class="btn" data-wa="Hola Chispa, quiero un video para mi negocio." href="https://wa.me/526442107795" target="_blank" rel="noopener">Quiero mi video</a><button type="button" class="btn linea" id="otrarosca" hidden>Otra rosca</button></div>
+    <p class="mini">Vale hasta el 7 de enero de 2027, al pedir tu primer video con Chispa.</p></div>
 </div></section>
 
 <section class="dudas" id="dudas"><div class="in"><div class="tit"><h2>Dudas</h2><p class="gr">Lo que casi todos nos preguntan.</p></div><div id="faq"></div></div></section>
@@ -173,7 +179,7 @@ if(reyes){R.classList.add('reyes');T.content='#1B1440'}else if(navi){R.classList
   <div class="pies"><span>Chispa Studio, Ciudad Obregón, Sonora</span><a href="https://www.instagram.com/chispa.estudioo/" target="_blank" rel="noopener">@chispa.estudioo</a><span>WhatsApp +52 644 210 7795</span><a href="https://chispastudiomx.com/si-voy/">¿Buscas una invitación digital?</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#terminos">Términos</a><a href="legal.html#cookies">Cookies</a><button type="button" id="pausa" aria-pressed="false">Pausar movimiento</button></div>
 </div></footer>
 
-<div class="barra" id="barra"><a class="btn" data-wa="Hola Chispa, quiero una cotización para mi negocio." href="https://wa.me/526442107795" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+<div class="barra" id="barra"><a class="btn linea" href="studio/">Pide tu video</a><a class="btn" data-wa="Hola Chispa, quiero una cotización para mi negocio." href="https://wa.me/526442107795" target="_blank" rel="noopener">WhatsApp</a></div>
 
 <dialog id="guia" aria-labelledby="gt"><button type="button" class="rd" id="gx" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 id="gt"></h2><div id="go"></div></dialog>
 
@@ -253,7 +259,7 @@ if(reyes){R.classList.add('reyes');T.content='#1B1440'}else if(navi){R.classList
   </div>
 </dialog>
 <script src="pide.js"></script>
-<script src="chispa.js?v=0103"></script>
+<script src="chispa.js?v=0104"></script>
 <script src="crea.js"></script>
 <script src="cuenta.js?v=0102"></script>
 </body>

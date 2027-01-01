@@ -16,7 +16,12 @@ const PLANES = [
   ['Impulso', 'Te lo damos listo y tú lo subes.', 8, 2, 4, ['Textos y hashtags para cada pieza', 'Facebook e Instagram']],
   ['Crece', 'Nosotros publicamos y contestamos.', 12, 4, 12, ['Contestamos comentarios y mensajes', 'Facebook, Instagram y TikTok', 'Reporte cada mes']],
   ['Domina', 'Lo de Crece, con el doble de video y tus anuncios.', 12, 8, 16, ['Configuramos tus anuncios (la inversión va aparte)', 'Facebook, Instagram y TikTok', 'Reporte cada 15 días']]];
-/* Trabajos, el más nuevo primero. Para agregar uno: sube m/NOMBRE.mp4 y m/NOMBRE.jpg y ponlo hasta arriba. */
+const PAQUETES = [
+  ['Paquete 1', '6 piezas listas para publicar.', 2, 3, 1],
+  ['Paquete 2', '10 piezas listas para publicar.', 3, 5, 2]];
+/* Trabajos, el más nuevo primero. Para agregar uno: sube m/NOMBRE.mp4 y m/NOMBRE.jpg y ponlo hasta arriba.
+   Opinión del cliente (solo si es real, copiada tal cual y con su permiso): va como 4.º dato, y quién la dijo como 5.º.
+   Ejemplo: ['Negocio', 'Tipo de video', 'archivo', 'Lo que escribió el cliente', 'Nombre, del negocio'] */
 const TRABAJOS = [['Politha', 'Roscas de Reyes', 'politha'], ['MC Panadería', 'Pan artesanal', 'mc'], ['Reto Reyes', 'Entrenador', 'reto'], ['Cocinas y Más', 'Animado', 'cocinas2'], ['Carnicería San Carlos', 'Promocional', 'sancarlos'], ['Style Store', 'Animado', 'style'], ['Reyes Boxing', 'Gimnasio de box', 'reyes'], ['Ludwig Academia de Artes', 'Animado', 'ludwig'], ['Cocinas y Más', 'En cámara', 'estudio'], ['Little by Little', 'Escuela de inglés', 'little'], ['Danzzar Studio', 'Academia de danza', 'danzzar'], ['Cocos Los Marces', 'Nueva sucursal', 'cocos']];
 /* Ideas: giro, primera frase, lo que sigue, lo que cierra, video de ejemplo y de quién es */
 const IDEAS = [
@@ -61,7 +66,7 @@ $('#giros').innerHTML=IDEAS.map(([g],n)=>`<button type="button" data-n="${n}">${
 $('#giros').onclick=e=>{const n=e.target.dataset.n;if(n){idea(+n);e.target.scrollIntoView({block:'nearest',inline:'center',behavior:SIN?'auto':'smooth'})}};idea(0);
 
 // ===== trabajos =====
-$('#reels').innerHTML=TRABAJOS.map(([n,t,f])=>`<div class="reel"><div class="v"><video src="m/${f}.mp4" poster="m/${f}.jpg" preload="none" playsinline></video><button type="button" aria-label="Ver el video de ${n}, ${t}"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 1v20L20 11z"/></svg></button></div><p>${n}<small>${t}</small></p></div>`).join('');
+$('#reels').innerHTML=TRABAJOS.map(([n,t,f,o,q])=>`<div class="reel"><div class="v"><video src="m/${f}.mp4" poster="m/${f}.jpg" preload="none" playsinline></video><button type="button" aria-label="Ver el video de ${n}, ${t}"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 1v20L20 11z"/></svg></button></div><p>${n}<small>${t}</small></p>${o?`<blockquote>“${o}”<cite>${q||n}</cite></blockquote>`:''}</div>`).join('');
 $$('.reel').forEach(c=>{const v=c.querySelector('video');c.querySelector('button').onclick=()=>{$$('.reel video').forEach(o=>o!==v&&o.pause());v.controls=true;c.classList.add('on');v.play().catch(()=>{});v.focus()};v.onended=()=>{v.controls=false;c.classList.remove('on')}});
 const pasa=d=>$('#reels').scrollBy({left:d*Math.min(500,innerWidth*.7),behavior:SIN?'auto':'smooth'});$('#ant').onclick=()=>pasa(-1);$('#sig').onclick=()=>pasa(1);
 $('#reels').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(e.target.tagName==='VIDEO')return;e.preventDefault();pasa(e.key==='ArrowRight'?1:-1)}};
@@ -78,13 +83,19 @@ $('#tipos').innerHTML=TIPOS.map(r=>renglon(r,x=>`Hola Chispa, quiero el precio d
 $('#lposts').innerHTML=POSTS.map(r=>renglon(r,x=>`Hola Chispa, quiero el precio de ${x==='Carrusel'?'un carrusel':'una publicación'} para mi negocio.`)).join('');
 $('#lweb').innerHTML=WEB.map(r=>renglon(r,x=>`Hola Chispa, quiero el precio de ${x==='Página web'?'una página web':'un logo animado'}.`)).join('');
 $('#planes').innerHTML=PLANES.map(([n,t,p,v,h,inc])=>`<article class="plan"><h3>${n}</h3><p>${t}</p><div class="piezas"><div><b>${p}</b>publicaciones</div><div><b>${v}</b>videos</div><div><b>${h}</b>historias</div></div><ul>${inc.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" data-wa="Hola Chispa, quiero el precio del plan ${n}." href="#" target="_blank" rel="noopener">Pedir precio de ${n}</a></article>`).join('');
+// paquetes que combinan reels, publicaciones e historias; el tercero se arma a la medida
+const PZ=[['reel','reels'],['publicación','publicaciones'],['historia','historias']],dice=v=>{const p=v.map((n,k)=>n?n+' '+PZ[k][n===1?0:1]:'').filter(Boolean);return p.length>1?p.slice(0,-1).join(', ')+' y '+p[p.length-1]:p[0]||''};
+$('#paquetes').innerHTML=PAQUETES.map(([n,t,...v])=>`<article class="plan"><h3>${n}</h3><p>${t}</p><div class="piezas rp">${v.map((x,k)=>`<div><b>${x}</b>${PZ[k][x===1?0:1]}</div>`).join('')}</div><a class="btn" data-wa="Hola Chispa, quiero el precio del paquete de ${dice(v)}." href="#" target="_blank" rel="noopener">Pedir precio</a></article>`).join('')
+  +`<article class="plan"><h3>A tu medida</h3><p>Tú dices cuántas piezas quieres.</p><div class="suma">${PZ.map((z,k)=>`<div><span>${z[1][0].toUpperCase()+z[1].slice(1)}</span><button type="button" data-k="${k}" data-d="-1" aria-label="Menos ${z[1]}">−</button><b id="pm${k}" aria-live="polite"></b><button type="button" data-k="${k}" data-d="1" aria-label="Más ${z[1]}">+</button></div>`).join('')}</div><a class="btn" id="pmw" href="#" target="_blank" rel="noopener">Pedir precio</a></article>`;
+const MIO=[1,1,1];function medida(){MIO.forEach((n,k)=>$('#pm'+k).textContent=n);const a=$('#pmw'),hay=MIO.some(Boolean);a.classList.toggle('no',!hay);a.setAttribute('aria-disabled',!hay);a.textContent=hay?'Pedir precio':'Elige al menos una pieza';abre(a,hay?`Hola Chispa, quiero el precio de un paquete de ${dice(MIO)}.`:'Hola Chispa, quiero armar un paquete a mi medida.')}
+$('#paquetes').onclick=e=>{const b=e.target.closest('[data-d]');if(b){const k=+b.dataset.k;MIO[k]=Math.max(0,Math.min(12,MIO[k]+ +b.dataset.d));medida()}};medida();
 cuantos(4);
 // el aviso de ejemplo usa el trabajo más nuevo
 $('#avn').textContent=TRABAJOS[0][0]+'. Échale un vistazo.';$('#avi').src='m/'+TRABAJOS[0][2]+'.jpg';
 const TABS=$$('#tabs button');function tab(id,foco){TABS.forEach(b=>{const si=b.id==='tab-'+id;b.setAttribute('aria-selected',si);b.tabIndex=si?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!si;if(si&&foco){b.focus();b.scrollIntoView({block:'nearest',inline:'center'})}})}
 TABS.forEach((b,k)=>{b.onclick=()=>tab(b.id.slice(4));b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();tab(TABS[(k+d+TABS.length)%TABS.length].id.slice(4),true)}}});tab('videos');
-// Los links viejos siguen funcionando: #planes, #fotos, #videos, #precios, #usa, #invitaciones
-const lleva=()=>{const h=location.hash.slice(1),t={planes:'planes',fotos:'posts',posts:'posts',videos:'videos',tambien:'web',web:'web',precios:'videos',usa:'videos',eeuu:'videos'}[h];if(t){tab(t);$('#servicios').scrollIntoView()}else if(h==='invitaciones')location.href='https://chispastudiomx.com/si-voy/'};addEventListener('hashchange',lleva);if(location.hash)setTimeout(lleva,60);
+// Los links viejos siguen funcionando: #planes, #paquetes, #fotos, #videos, #precios, #usa, #invitaciones
+const lleva=()=>{const h=location.hash.slice(1),t={planes:'planes',paquetes:'paquetes',fotos:'posts',posts:'posts',videos:'videos',tambien:'web',web:'web',precios:'videos',usa:'videos',eeuu:'videos'}[h];if(t){tab(t);$('#servicios').scrollIntoView()}else if(h==='invitaciones')location.href='https://chispastudiomx.com/si-voy/'};addEventListener('hashchange',lleva);if(location.hash)setTimeout(lleva,60);
 
 // ===== ayudante: dos preguntas =====
 const gd=$('#guia'),PR={
@@ -207,11 +218,14 @@ if(REYES){const TAU=Math.PI*2,azar=n=>{const v=Math.sin(n*127.1+3.7)*43758.5453;
       for(let k=0;k<n;k++){const a=Math.random()*TAU,r=fiesta?70+Math.random()*130:18+Math.random()*34,w=fiesta?5+Math.random()*5:2+Math.random()*3;h+=`<rect x="${f(x-w/2)}" y="${f(y-w/2)}" width="${f(w)}" height="${f(fiesta?w*.55:w)}" rx="${fiesta?1:w/2}" fill="${C[k%C.length]}" style="--x:${f(Math.cos(a)*r)}px;--y:${f(Math.sin(a)*r*.8-(fiesta?30:6))}px;--r:${f(Math.random()*720-360)}deg;animation-duration:${f((fiesta?1.1:.6)+Math.random()*.6)}s"/>`}
       g.innerHTML=h;setTimeout(()=>{if(g.innerHTML===h)g.innerHTML=''},2200)}
     function parte(e){const r=e.target.closest&&e.target.closest('.reb');if(!r||r.classList.contains('ab'))return;const i=+r.dataset.i,m=en((i+.5)*L/N,0);sv.classList.remove('ola');r.classList.add('ab');sv.querySelectorAll('.so')[i].classList.add('ab');abiertas++;
-      if(i===cual){sv.classList.add('ya');vuela(0,0,true);di.textContent='¡Te salió el monito! Te tocan los tamales el 2 de febrero.';ot.hidden=false}
+      if(i===cual){sv.classList.add('ya');vuela(0,0,true);di.textContent='¡Te salió el monito! Ganaste 10% en tu primer video. Y sí, también te tocan los tamales.';ot.hidden=false;premia()}
       else{vuela(m[0],m[1]);di.textContent=sv.classList.contains('ya')?'Esa ya no traía nada. El monito ya salió.':['Sin monito. Prueba otra rebanada.','Nada por aquí. ¿Otra?','Te salvaste. ¿Le sigues?'][abiertas%3]}}
     sv.addEventListener('click',parte);sv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();parte(e)}});ot.onclick=hornea;hornea();
     new IntersectionObserver(([e],o)=>{if(e.isIntersecting){vista=true;ola();o.disconnect()}},{threshold:.5}).observe(sv);
   }
+  // el monito trae premio: 10% en el primer video. Vale hasta el 7 de enero de 2027 (lo decidió Luis)
+  const pb=$('#rosca .acts a'),premia=()=>{pb.textContent='Reclamar mi 10%';abre(pb,'Hola Chispa, me salió el monito en la rosca de su página y quiero mi 10% en mi primer video.');try{localStorage.setItem('chispa.monito','1')}catch(e){}};
+  try{if(localStorage.getItem('chispa.monito'))premia()}catch(e){}
   rosca($('#roscav'),$('#suerte'),$('#otrarosca'));$('#rosca').hidden=false;
   $('#neg').placeholder='Tacos Beto, asada a $25, con estrellas'}
 }
