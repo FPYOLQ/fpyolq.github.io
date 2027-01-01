@@ -40,7 +40,7 @@ const DUDAS = [
   ['¿Trabajan con negocios de otras ciudades?', 'Sí, en México y en Estados Unidos. Todo se hace en línea y por WhatsApp.']];
 
 // ===== base =====
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement,NAVI=R.classList.contains('navi');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement,NAVI=R.classList.contains('navi'),REYES=R.classList.contains('reyes');
 const wa=t=>'https://wa.me/526442107795?text='+encodeURIComponent(t);
 let negocio='';const conNombre=t=>t+(negocio?` Mi negocio es ${negocio}.`:'');
 const ligas=()=>$$('[data-wa]').forEach(a=>a.href=wa(conNombre(a.dataset.wa)));
@@ -146,4 +146,30 @@ if(NAVI){const TAU=Math.PI*2,LUZ=['#F2C14E','#FFFFFF','#E5404E'],azar=n=>{const 
   const calla=()=>{if(!suena)return;const o=document.hidden||document.querySelector('dialog[open]')||$$('.reel video').some(v=>!v.paused);o?au.pause():au.play().catch(()=>{})};
   ['play','pause','ended'].forEach(e=>document.addEventListener(e,x=>x.target.closest&&x.target.closest('.reel')&&calla(),true));document.addEventListener('visibilitychange',calla);$$('dialog').forEach(d=>new MutationObserver(calla).observe(d,{attributes:true,attributeFilter:['open']}));
   $('#neg').placeholder='Tacos Beto, asada a $25, navideño y con nieve'}
+
+// ============================================================
+//  Día de Reyes: del 1 al 6 de enero. Se quita solo el 7.
+// ============================================================
+if(REYES){const TAU=Math.PI*2,azar=n=>{const v=Math.sin(n*127.1+3.7)*43758.5453;return v-Math.floor(v)};
+  $('.logo').insertAdjacentHTML('beforeend','<svg class="gorro corona" viewBox="0 0 64 46" aria-hidden="true"><path d="M6 42 3 11l15 13L32 3l14 21 15-13-3 31z" fill="#F2C14E"/><circle cx="3" cy="9" r="4" fill="#F2C14E"/><circle cx="32" cy="4" r="4" fill="#F2C14E"/><circle cx="61" cy="9" r="4" fill="#F2C14E"/><rect x="6" y="35" width="52" height="8" rx="2" fill="#E0A82E"/></svg>');
+  // cielo de la portada: estrellas que titilan y la estrella que guía
+  const nv=$('#nieve'),g=nv.getContext('2d');let NW=0,NH=0,F=[],ve=true;
+  function mide(){const d=Math.min(devicePixelRatio||1,1.5);NW=nv.clientWidth;NH=nv.clientHeight;nv.width=NW*d;nv.height=NH*d;g.setTransform(d,0,0,d,0,0);const n=NW<821?44:110;F=Array.from({length:n},(_,i)=>({x:azar(i),y:azar(i+99)*.78,r:.7+azar(i+7)*1.6,f:azar(i+3)*TAU,v:.6+azar(i+31)*1.7,o:azar(i+5)>.8}))}
+  function cielo(t){g.clearRect(0,0,NW,NH);F.forEach(o=>{g.globalAlpha=.22+.62*(.5+.5*Math.sin(t/1000*o.v+o.f));g.fillStyle=o.o?'#F2C14E':'#fff';g.beginPath();g.arc(o.x*NW,o.y*NH,o.r,0,TAU);g.fill()});
+    const ch=NW<821,x=NW*(ch?.87:.94),y=ch?40:70,r=(ch?15:22)*(1+.07*Math.sin(t/650)),h=g.createRadialGradient(x,y,0,x,y,r*5);h.addColorStop(0,'rgba(242,193,78,.5)');h.addColorStop(1,'rgba(242,193,78,0)');g.globalAlpha=1;g.fillStyle=h;g.beginPath();g.arc(x,y,r*5,0,TAU);g.fill();
+    g.fillStyle='#FFE9A8';g.beginPath();for(let k=0;k<16;k++){const a=k*TAU/16-TAU/4,q=k%2?r*.24:k===8?r*3.4:k%8===0?r*2:k%4===0?r*1.5:r*.7;g[k?'lineTo':'moveTo'](x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath();g.fill()}
+  function anda(t){if(ve&&!quieto&&!document.hidden)cielo(t);requestAnimationFrame(anda)}
+  mide();cielo(0);new IntersectionObserver(([e])=>ve=e.isIntersecting).observe(nv);if(!SIN)requestAnimationFrame(anda);addEventListener('resize',()=>{mide();cielo(0)});
+  // la rosca: ocho rebanadas, una trae el monito
+  const sec=$('#rosca'),sv=$('#roscav'),di=$('#suerte'),ot=$('#otrarosca'),N=8,ATE=['#D6263C','#2E9E5B','#F2C14E','#F7EFE2'],gr=a=>a*Math.PI/180,pt=(a,rx,ry)=>(Math.cos(gr(a))*rx).toFixed(1)+' '+(Math.sin(gr(a))*ry).toFixed(1);let cual=0,abiertas=0;
+  function hornea(){cual=Math.floor(Math.random()*N);abiertas=0;di.textContent='';ot.hidden=true;let s='<ellipse cx="6" cy="16" rx="188" ry="132" fill="#000" opacity=".22"/>';
+    for(let i=0;i<N;i++){const a0=i*45+1.6-90,a1=(i+1)*45-1.6-90,am=(a0+a1)/2,c=ATE[i%4],mx=Math.cos(gr(am))*124,my=Math.sin(gr(am))*82;
+      s+=`<g class="reb" data-i="${i}" role="button" tabindex="0" aria-label="Rebanada ${i+1}" style="--dx:${(Math.cos(gr(am))*30).toFixed(1)}px;--dy:${(Math.sin(gr(am))*24).toFixed(1)}px"><path class="pan" d="M${pt(a0,178,126)}A178 126 0 0 1 ${pt(a1,178,126)}L${pt(a1,74,44)}A74 44 0 0 0 ${pt(a0,74,44)}Z" fill="#D8923F" stroke="#A9652A" stroke-width="3" stroke-linejoin="round"/><path d="M${pt(a0+4,164,114)}A164 114 0 0 1 ${pt(a1-4,164,114)}" fill="none" stroke="#F0BE76" stroke-width="9" stroke-linecap="round" opacity=".75"/><rect x="-11" y="-30" width="22" height="60" rx="10" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="2" transform="translate(${mx.toFixed(1)} ${my.toFixed(1)}) rotate(${(am+90).toFixed(1)})"/><circle cx="${(mx*.74).toFixed(1)}" cy="${(my*.74).toFixed(1)}" r="3.4" fill="#FFF7E8"/><circle cx="${(mx*1.2).toFixed(1)}" cy="${(my*1.2).toFixed(1)}" r="3" fill="#FFF7E8"/><g class="monito" transform="translate(${(mx*.86).toFixed(1)} ${(my*.86).toFixed(1)})"><ellipse cx="0" cy="6" rx="9" ry="13" fill="#fff" stroke="#C9C2B4" stroke-width="2"/><circle cx="0" cy="-11" r="8" fill="#fff" stroke="#C9C2B4" stroke-width="2"/></g></g>`}
+    sv.innerHTML=s}
+  function parte(e){const r=e.target.closest&&e.target.closest('.reb');if(!r||r.classList.contains('ab'))return;r.classList.add('ab');abiertas++;const si=+r.dataset.i===cual;
+    if(si){r.querySelector('.monito').classList.add('ve');di.textContent='¡Te salió el monito! Te tocan los tamales el 2 de febrero.';ot.hidden=false}
+    else if(sv.querySelector('.monito.ve'))di.textContent='Esa ya no traía nada. El monito ya salió.';
+    else di.textContent=['Sin monito. Prueba otra rebanada.','Nada por aquí. ¿Otra?','Te salvaste. ¿Le sigues?'][abiertas%3]}
+  sv.addEventListener('click',parte);sv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();parte(e)}});ot.onclick=hornea;hornea();sec.hidden=false;
+  $('#neg').placeholder='Tacos Beto, asada a $25, con estrellas'}
 }
