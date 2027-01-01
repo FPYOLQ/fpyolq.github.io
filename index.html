@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 108 108'%3E%3Crect x='-4' y='-4' width='108' height='108' rx='26' fill='%230E3B2C'/%3E%3Cg stroke='%23fff' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="f-archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="chispa.css?v=0101">
+<link rel="stylesheet" href="chispa.css?v=0102">
 <script>/* Temporadas, hora de Sonora: lo navideño va todo diciembre y el Día de Reyes del 1 al 6 de enero. Se quitan solas. Para probar: ?navidad=1, ?reyes=1 o ?navidad=0 */
 (()=>{const d=new Date(Date.now()-252e5),m=d.getUTCMonth(),P=new URLSearchParams(location.search),q=P.get('navidad'),r=P.get('reyes'),R=document.documentElement,T=document.querySelector('[name=theme-color]');
 const reyes=r?r==='1':!q&&m===0&&d.getUTCDate()<7,navi=!reyes&&(q?q==='1':m===11);
@@ -28,6 +28,7 @@ if(reyes){R.classList.add('reyes');T.content='#1B1440'}else if(navi){R.classList
 <header id="arriba"><div class="in">
   <a class="logo" href="#inicio" aria-label="Chispa, inicio"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg>chispa</a>
   <nav aria-label="Secciones"><a href="#trabajos">Trabajos</a><a href="#taller">Haz tu anuncio</a><a href="#servicios">Qué hacemos</a><a href="#pasos">Cómo funciona</a><a href="#dudas">Dudas</a></nav>
+  <button type="button" class="btn chico linea" id="cu-abre" aria-label="Entrar o crear cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg><span>Entrar</span></button>
   <a class="btn chico" data-wa="Hola Chispa, quiero una cotización para mi negocio." href="https://wa.me/526442107795" target="_blank" rel="noopener">Cotizar</a>
 </div></header>
 
@@ -80,9 +81,30 @@ if(reyes){R.classList.add('reyes');T.content='#1B1440'}else if(navi){R.classList
 </section>
 
 <section class="entera" id="avisos"><div class="in">
-  <div><h2>Entérate primero</h2><p class="gr">¿Quieres saber cuando estrenemos un video o haya una oferta? Mándanos un mensaje y te avisamos por WhatsApp.</p>
-    <a class="btn" data-wa="Hola Chispa, quiero que me avisen por WhatsApp cuando haya videos nuevos y ofertas." href="https://wa.me/526442107795" target="_blank" rel="noopener">Quiero que me avisen</a>
-    <p class="mini">Para dejar de recibirlos, respóndenos BAJA. <a href="legal.html#privacidad">Así cuidamos tus datos</a>.</p></div>
+  <div><h2>Entérate primero</h2>
+    <div id="av-fuera">
+      <p class="gr">Cuando estrenemos un video o haya una oferta, te llega un aviso a tu teléfono. Es para quienes tienen cuenta: la misma de la app Chispa Studio.</p>
+      <button type="button" class="btn" id="av-entrar">Entrar o crear cuenta</button>
+      <p class="mini">Es gratis y los apagas cuando quieras. <a href="legal.html#privacidad">Así cuidamos tus datos</a>.</p>
+    </div>
+    <div id="av-dentro" hidden>
+      <p class="gr" id="av-hola"></p>
+      <button type="button" class="palanca" id="av-sw" role="switch" aria-checked="false"><i></i><b>Avísame de novedades</b></button>
+      <p class="mini" id="av-nota" role="status"></p>
+      <button type="button" class="btn chico linea" id="av-aqui" hidden>Permitir aquí</button>
+      <a class="btn chico linea" id="av-app" href="studio/" hidden>Abrir la app</a>
+    </div>
+    <details class="manda" id="av-admin" hidden><summary>Mandar una novedad</summary>
+      <form id="ad-forma" novalidate>
+        <label class="campo">Título<input id="ad-t" maxlength="60" placeholder="Estrenamos un video" autocomplete="off"></label>
+        <label class="campo">Mensaje<textarea id="ad-c" maxlength="140" rows="2" placeholder="Mira cómo quedó. Échale un vistazo."></textarea></label>
+        <label class="campo">Al tocarlo abre<select id="ad-u"><option value="#trabajos">Los trabajos</option><option value="#taller">Haz tu anuncio</option><option value="#servicios">Qué hacemos</option><option value="">El inicio de la página</option><option value="studio/">La app</option></select></label>
+        <p class="mini" id="ad-n"></p>
+        <div class="fila"><button type="button" class="btn chico linea" id="ad-prueba">Probar en el mío</button><button class="btn chico" id="ad-manda">Mandar a todos</button></div>
+        <p class="mini" id="ad-nota" role="status"></p>
+      </form>
+    </details>
+  </div>
   <div class="aviso" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M72 50H96M50 72V96M28 50H4M50 28V4M64 64L74 74M36 64L26 74M36 36L26 26M64 36L74 26" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg><p><b>Chispa estrenó un video</b><span id="avn"></span></p><img id="avi" alt="" loading="lazy"></div>
 </div></section>
 
@@ -202,8 +224,37 @@ if(reyes){R.classList.add('reyes');T.content='#1B1440'}else if(navi){R.classList
   <div class="hoja" id="hoja" hidden><div class="hojin" role="dialog" aria-label="Guardar tu anuncio"><button type="button" class="rd" id="cierrahoja" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="hojac" tabindex="-1"></div></div></div>
   <button type="button" class="rd" id="cierra" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </dialog>
+<dialog id="mi-cuenta" aria-labelledby="cu-titulo"><button type="button" class="rd" id="cu-cierra" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div id="cu-form">
+    <h2 id="cu-titulo">Entra a tu cuenta</h2>
+    <p class="mini" id="cu-sub">Es la misma cuenta de la app Chispa Studio.</p>
+    <form id="cu-forma" novalidate>
+      <div class="dos" id="cu-nombres" hidden>
+        <label class="campo">Nombre<input id="cu-nombre" name="nombre" autocomplete="given-name" maxlength="40"></label>
+        <label class="campo">Apellido<input id="cu-apellido" name="apellido" autocomplete="family-name" maxlength="40"></label>
+      </div>
+      <label class="campo" id="cu-tel-g" hidden>WhatsApp, a 10 dígitos<input id="cu-tel" name="telefono" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16"></label>
+      <label class="campo">Correo<input id="cu-correo" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120"></label>
+      <label class="campo"><span id="cu-clave-txt">Contraseña</span><input id="cu-clave" name="password" type="password" autocomplete="current-password" maxlength="72"></label>
+      <label class="acepto" id="cu-acepto-g" hidden><input type="checkbox" id="cu-acepto"><span>Acepto el <a href="legal.html#privacidad" target="_blank" rel="noopener">aviso de privacidad</a></span></label>
+      <p class="error" id="cu-error" role="alert" hidden></p>
+      <p class="mini" id="cu-info" role="status" hidden></p>
+      <button class="btn" id="cu-btn">Entrar</button>
+    </form>
+    <button type="button" class="enl" id="cu-cambia">¿No tienes cuenta? Créala aquí</button>
+    <a class="enl" id="cu-olvide" href="https://wa.me/526442107795" target="_blank" rel="noopener">Olvidé mi contraseña</a>
+  </div>
+  <div id="cu-dentro" hidden>
+    <h2 id="cu-quien">Tu cuenta</h2>
+    <p class="mini" id="cu-correo-txt"></p>
+    <button type="button" class="btn" id="cu-avisos">Avísame de novedades</button>
+    <a class="btn linea" href="studio/">Abrir la app y pedir mi video</a>
+    <button type="button" class="enl" id="cu-salir">Salir de mi cuenta</button>
+  </div>
+</dialog>
 <script src="pide.js"></script>
 <script src="chispa.js?v=0101"></script>
 <script src="crea.js"></script>
+<script src="cuenta.js?v=0102"></script>
 </body>
 </html>
