@@ -85,6 +85,10 @@ nav{display:flex;gap:26px}nav a{font-weight:600;font-size:16px;text-decoration:n
 .nose{margin-top:30px;font-weight:600}.nose button{border:0;background:none;padding:10px 0;font-weight:700;color:var(--marca);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:820px){.arma,.dos,.planes{grid-template-columns:minmax(0,1fr)}.total .btn,.plan .btn{width:100%}.plan>p{min-height:0}}
 
+.pais{display:inline-flex;gap:4px;margin-top:20px;padding:4px;border-radius:14px;background:var(--raya)}.pais button{min-height:46px;padding:0 20px;border:0;border-radius:10px;background:none;font-weight:700;font-size:16px;color:var(--tinta)}.pais [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0003}
+.usd .lista{margin-top:16px}.usd .lista a:last-child{border-bottom:0}.usd .lista small{font:600 15px/1 Inter,sans-serif;letter-spacing:0;color:var(--gris)}.usd .total{gap:12px}.usd .total p:first-child{font-size:24px;line-height:1.25}
+@media(max-width:820px){.pais{display:flex}.pais button{flex:1;padding:0 8px}}
+
 /* pasos */
 .pasos ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px}.pasos li{border-top:3px solid var(--marca);padding-top:20px}.pasos li p{color:var(--gris);margin-top:8px}
 @media(max-width:820px){.pasos ol{grid-template-columns:minmax(0,1fr)}}

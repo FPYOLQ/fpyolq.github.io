@@ -5,6 +5,7 @@
 const FIN = new Date('2027-01-01T00:00:00-07:00');           // cuándo se acaba la oferta
 const VIDEO = {normal: 300, oferta: 199};                    // un video promocional
 const PAQUETE = {4: {normal: 1090, oferta: 675}, 8: {normal: 1990, oferta: 1290}, 12: {normal: 2790, oferta: 1790}};
+const DOLARES = {1: 50, 4: 180, 8: 340, 12: 480};            // lo mismo, para negocios de Estados Unidos
 const TIPOS = [
   ['Promocional', 'Guion, voz, tu logo animado y tus productos recortados. Hasta 35 segundos.', 'promo'],
   ['Reel editado', 'Tus clips con gancho, subtítulos, música y efectos. Hasta 30 segundos.', 249],
@@ -34,12 +35,12 @@ const IDEAS = [
 const DUDAS = [
   ['¿Lo veo antes de pagar?', 'Sí. Te mandamos la muestra con marca de agua. Cuando la apruebas y pagas, te llega limpia y lista para publicar.'],
   ['¿En cuánto tiempo lo entregan?', 'Un video o una publicación suelta, entre 48 y 72 horas desde que nos mandas tu material. En los paquetes tú eliges si salen uno, dos o tres por semana.'],
-  ['¿Cómo se paga?', 'Con transferencia, depósito en OXXO o efectivo. Los planes se pagan mes a mes.'],
+  ['¿Cómo se paga?', 'En México, con transferencia, depósito en OXXO o efectivo. En Estados Unidos, en dólares, con una transferencia ACH desde tu banco. Los planes se pagan mes a mes.'],
   ['¿Y si quiero cambios?', 'Cada pieza incluye una ronda de cambios. En los planes ves todo antes de que se publique.'],
   ['¿Qué necesitan de mí?', 'Fotos o videos de tu negocio, tu logo y tus precios o promociones. Si no tienes buen material, lo vemos contigo.'],
   ['¿Dónde lo puedo publicar?', 'Donde quieras y las veces que quieras. Cuando lo pagas, es para tu negocio.'],
   ['¿Tengo que darles mi contraseña?', 'No. Nos agregas como administradores desde Meta Business y nos quitas cuando quieras.'],
-  ['¿Trabajan con negocios de otras ciudades?', 'Sí. Todo se hace en línea y por WhatsApp.']];
+  ['¿Trabajan con negocios de otras ciudades?', 'Sí, en México y en Estados Unidos. Todo se hace en línea y por WhatsApp.']];
 
 // ===== base =====
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement,NAVI=R.classList.contains('navi');
@@ -99,8 +100,13 @@ function pintaPrecios(){const of=oferta();
 pintaPrecios();
 const TABS=$$('#tabs button');function tab(id,foco){TABS.forEach(b=>{const si=b.id==='tab-'+id;b.setAttribute('aria-selected',si);b.tabIndex=si?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!si;if(si&&foco){b.focus();b.scrollIntoView({block:'nearest',inline:'center'})}})}
 TABS.forEach((b,k)=>{b.onclick=()=>tab(b.id.slice(4));b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();tab(TABS[(k+d+TABS.length)%TABS.length].id.slice(4),true)}}});tab('videos');
+// Dólares: salen solos si el teléfono tiene hora de Estados Unidos, o con el link fpyolq.github.io/#usa
+$('#lusd').innerHTML=Object.entries(DOLARES).map(([n,c])=>{n=+n;const u=c/n;return renglon([n===1?'1 video':`${n} videos al mes`,n===1?'Hasta 35 segundos, con guion, voz, tu logo animado y tus productos.':`${RITMO[n].replace(' durante un mes','')} Cada uno te sale en $${u%1?u.toFixed(2):u}.`,`$${c} <small>USD</small>`],()=>n===1?'Hola Chispa, mi negocio está en Estados Unidos y quiero un video en $50 dólares.':`Hola Chispa, mi negocio está en Estados Unidos y quiero el paquete de ${n} videos en $${c} dólares.`)}).join('');
+function pais(p){const us=p==='us';$$('#pais button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));$('#enmx').hidden=us;$('#enus').hidden=!us;$('#enque').textContent=us?'En dólares. Te confirmamos el total por WhatsApp antes de empezar.':'En pesos mexicanos. Te confirmamos el total por WhatsApp antes de empezar.'}
+$('#pais').onclick=e=>{const p=e.target.dataset.p;if(p)pais(p)};
+try{if(/^(America\/(New_York|Detroit|Chicago|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Menominee|Indiana|Kentucky|North_Dakota)|Pacific\/Honolulu)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone))pais('us')}catch(e){}
 // Los links viejos de Instagram siguen funcionando: #planes, #fotos, #videos, #invitaciones
-const lleva=()=>{const h=location.hash.slice(1),t={planes:'planes',fotos:'posts',posts:'posts',videos:'videos',tambien:'web',web:'web'}[h];if(t){tab(t);$('#precios').scrollIntoView()}else if(h==='invitaciones')location.href='https://fpyolq.github.io/si-voy/'};addEventListener('hashchange',lleva);if(location.hash)setTimeout(lleva,60);
+const lleva=()=>{const h=location.hash.slice(1),t={planes:'planes',fotos:'posts',posts:'posts',videos:'videos',tambien:'web',web:'web'}[h];if(h==='usa'||h==='eeuu'){pais('us');$('#precios').scrollIntoView()}else if(t){pais('mx');tab(t);$('#precios').scrollIntoView()}else if(h==='invitaciones')location.href='https://fpyolq.github.io/si-voy/'};addEventListener('hashchange',lleva);if(location.hash)setTimeout(lleva,60);
 
 // ===== ayudante: dos preguntas =====
 const gd=$('#guia'),PR={
